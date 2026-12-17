@@ -58,6 +58,7 @@ Articles in the co-authored section were written with AI assistance: Vijay provi
 ## Selected projects
 
 - [model-audit](https://vijay.eu/projects/model-audit/): July 2026. A Claude Code skill and plugin that reports model IDs recorded in local session transcripts.
+- [Apex Alpine](https://vijay.eu/projects/apex-alpine/): A 3D Alpine prototype race and solo time trial with keyboard and touch controls.
 - [Retro Racer](https://vijay.eu/projects/retro-racer/): June 2026. A browser-based 3D racing game with traffic, real car models, and timed laps.
 - [Tesla Wrap Maker](https://vijay.eu/projects/tesla-wrap/): May 2026. Design Tesla wraps, export PNGs for Paint Shop, and preview supported models in 3D.
 - [Note Quest](https://vijay.eu/projects/note-quest/): February 2026. A music-reading quiz for learning notes on the grand staff, with ten difficulty levels.

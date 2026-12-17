@@ -1,0 +1,13 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Apex Alpine · Vijay Kodam</title><meta name=description content="Drive an endurance prototype around Lac Verdan, a 3.61 km Alpine circuit with forest switchbacks and a lakeside descent. Race five rivals over two laps or chase your best time on a solo run."><link rel=canonical href=https://vijay.eu/projects/apex-alpine/><link rel=icon href=/images/favicon-32x32.png><link rel=stylesheet href=/apex-alpine/game.css><script type=importmap>{"imports":{"three":"/tesla-wrap/3d/vendor/three/three.module.js","utils":"/tesla-wrap/3d/vendor/three/addons/utils/BufferGeometryUtils.js"}}</script></head><body><canvas tabindex=-1 id=scene aria-label="Alpine racing circuit"></canvas><main id=menu><a href=/projects/>← Projects</a><section><div class=label><i></i> ENDURANCE &nbsp; / &nbsp; ROUND 01</div><h1>APEX<br><em>ALPINE</em></h1><p id=info role=status>Preparing circuit…</p><div id=choices hidden><button id=race>Quick race <b>2 laps ↗</b></button>
+<button id=solo>Time trial <b>1 lap ↗</b></button></div><button id=resume hidden>Resume</button>
+<button id=retry hidden>Race again</button>
+<button id=home hidden>Main menu</button></section><small>WASD / Arrows to drive · Space to slide · R to recover · C camera · P pause · F fullscreen</small></main><aside id=hud hidden><div id=stats></div><svg id="map" viewBox="-600 -600 1200 1200" aria-label="Track map"/><div id=dash><strong id=speed></strong> KM/H &nbsp; <b id=gear></b><div id=rpm></div></div><div id=message></div><div id=lights hidden><span></span><span></span><span></span></div><div id=touch><div><button data-key=ArrowLeft aria-label=Left>◀</button><button data-key=ArrowRight aria-label=Right>▶</button></div><div><button data-key=Space>Slide</button><button data-key=ArrowDown>Brake</button><button data-key=ArrowUp>Gas</button></div></div></aside><nav><button id=sound title="Music and engine on. Switch to effects only." aria-label="Music and engine on. Switch to effects only.">Mix</button>
+<button id=full aria-label=Fullscreen>⛶</button>
+<button id=view hidden>Cam</button>
+<button id=reset hidden>Reset</button>
+<button id=pause aria-label=Pause hidden>Ⅱ</button></nav><script type=module>
+      import("/apex-alpine/game.js").catch(error=>{
+       document.getElementById('info').textContent='Unable to load the circuit. Check WebGL and reload.'
+       console.error(error)
+      })
+    </script></body></html>
