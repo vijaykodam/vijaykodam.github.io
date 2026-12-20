@@ -7,6 +7,12 @@
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+html,
+body {
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 [hidden] {
   display: none !important;
@@ -18,7 +24,6 @@ body {
   font:
     16px Plex,
     sans-serif;
-  overflow: hidden;
   --lime: #d2ff43;
   --pad: max(12px, env(safe-area-inset-left), env(safe-area-inset-right));
   --top: max(10px, env(safe-area-inset-top));
@@ -153,7 +158,7 @@ aside {
 }
 #map {
   left: var(--pad);
-  top: 105px;
+  top: calc(var(--top) + 95px);
   width: clamp(90px, 14vw, 200px);
   filter: drop-shadow(0 1px 3px #111);
 }
@@ -176,21 +181,34 @@ strong {
 }
 #touch {
   display: none;
-  bottom: max(12px, env(safe-area-inset-bottom));
+  bottom: var(--bottom);
   left: var(--pad);
   right: var(--pad);
   justify-content: space-between;
 }
 #touch div {
   display: flex;
-  gap: 4px;
+  gap: 6px;
 }
 #touch button {
-  width: min(17vw, 92px);
-  height: clamp(56px, 13vh, 86px);
+  width: clamp(44px, min(21vw, 24vh), 92px);
+  height: var(--pedal-height);
   font-size: 14px;
 }
+#touch div:first-child button {
+  font-size: 22px;
+}
+#touch [data-key='Space'] {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  right: 0;
+  height: 44px;
+}
 @media (pointer: coarse), (max-width: 760px) {
+  #hud {
+    --bottom: max(12px, env(safe-area-inset-bottom));
+    --pedal-height: clamp(56px, 13vh, 86px);
+  }
   #touch {
     display: flex;
   }
@@ -200,9 +218,7 @@ strong {
   }
   #dash {
     right: var(--pad);
-    bottom: calc(
-      max(12px, env(safe-area-inset-bottom)) + clamp(56px, 13vh, 86px) + 8px
-    );
+    bottom: calc(var(--bottom) + var(--pedal-height) + 56px);
     font-size: 11px;
     padding: 4px 8px;
   }
@@ -214,7 +230,7 @@ strong {
     padding: 6px;
   }
   #map {
-    top: 78px;
+    top: calc(var(--top) + 60px);
   }
 }
 @media (max-width: 550px), (max-aspect-ratio: 1/1) and (min-height: 521px) {
@@ -222,7 +238,7 @@ strong {
     background: linear-gradient(#071421bb, transparent 55%, #071421ba);
   }
   section {
-    width: min(90vw, 440px);
+    width: min(100%, 440px);
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -239,6 +255,16 @@ strong {
     width: 148px;
     justify-content: flex-end;
   }
+  #dash {
+    top: calc(var(--top) + 100px);
+    bottom: auto;
+  }
+}
+@media (max-width: 550px) and (orientation: portrait) {
+  #message {
+    top: max(27%, calc(var(--top) + 148px));
+    font-size: clamp(20px, 6vw, 32px);
+  }
 }
 @media (max-height: 520px) {
   h1 {
@@ -246,7 +272,7 @@ strong {
     margin: 0.12em 0;
   }
   section {
-    width: 46vw;
+    width: min(100%, max(260px, 46vw));
     padding: 0;
   }
   p {
@@ -258,28 +284,19 @@ strong {
     margin-top: 3px;
   }
   main {
-    padding-bottom: 4px;
+    padding-bottom: max(4px, env(safe-area-inset-bottom));
   }
   small,
   .label {
     display: none;
   }
 }
-@media (max-height: 520px) and (min-width: 551px) {
-  #touch button {
-    width: 12vw;
-    max-width: 84px;
+@media (max-height: 520px) and (orientation: portrait) {
+  section {
+    width: 100%;
   }
-  #touch [data-key='Space'] {
-    position: absolute;
-    bottom: calc(100% + 6px);
-    right: 0;
-    height: 44px;
-  }
-  #dash {
-    bottom: calc(
-      max(12px, env(safe-area-inset-bottom)) + clamp(56px, 13vh, 86px) + 56px
-    );
+  p {
+    margin-top: auto;
   }
 }
 @media (max-height: 400px) {
@@ -357,10 +374,15 @@ main:has(#choices:not([hidden])) .label {
   font: bold clamp(16px, 4vw, 36px) / 1 Arial, sans-serif;
   width: 0.7em;
 }
-@media (max-width: 375px) {
+@media (max-width: 550px) {
   #lights {
-    top: max(17%, 114px);
+    top: max(17%, calc(var(--top) + 104px));
     padding: 6px;
     gap: 5px;
+  }
+}
+@media (max-height: 520px) and (min-width: 551px) {
+  #lights {
+    top: max(17%, calc(var(--top) + 50px));
   }
 }

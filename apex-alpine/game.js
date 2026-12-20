@@ -276,23 +276,53 @@ addEventListener('keydown', (e) => {
   if (code === 'KeyR') recover();
 });
 addEventListener('keyup', (e) => keys.delete(aliases[e.code] || e.code));
-for (const b of document.querySelectorAll('[data-key]')) {
+// Driving uses pointer events. Suppress native taps across the HUD, including
+// gaps between controls, while preserving menu and toolbar clicks.
+function preventZoom(e) {
+  if (!ui.hud.hidden && e.cancelable) e.preventDefault();
+}
+ui.hud.addEventListener('touchstart', preventZoom, { passive: false });
+ui.hud.addEventListener('touchend', preventZoom, { passive: false });
+document.addEventListener('gesturestart', preventZoom, { passive: false });
+document.addEventListener('dblclick', preventZoom);
+
+function setTouch(id, button) {
+  const previous = pointers.get(id);
+  if (previous === button) return;
+  if (button) {
+    pointers.set(id, button);
+    button.classList.add('active');
+  } else {
+    pointers.delete(id);
+  }
+  if (previous && ![...pointers.values()].includes(previous))
+    previous.classList.remove('active');
+}
+for (const b of ui.touch.querySelectorAll('[data-key]')) {
   b.oncontextmenu = (e) => e.preventDefault();
   b.onpointerdown = (e) => {
     e.preventDefault();
     b.setPointerCapture(e.pointerId);
-    pointers.set(e.pointerId, b.dataset.key);
-    b.classList.add('active');
+    setTouch(e.pointerId, b);
+  };
+  b.onpointermove = (e) => {
+    if (e.pointerType !== 'touch' || !pointers.has(e.pointerId)) return;
+    // Keep capture through gaps, but let each thumb switch within its cluster.
+    const next = document.elementFromPoint(e.clientX, e.clientY);
+    if (next?.dataset.key && next.parentElement === b.parentElement)
+      setTouch(e.pointerId, next);
   };
   b.onlostpointercapture =
     b.onpointerup =
     b.onpointercancel =
-      (e) => {
-        pointers.delete(e.pointerId);
-        if (!held(b.dataset.key)) b.classList.remove('active');
-      };
+      (e) => setTouch(e.pointerId);
 }
-const held = (k) => keys.has(k) || [...pointers.values()].includes(k);
+function held(key) {
+  if (keys.has(key)) return true;
+  for (const button of pointers.values())
+    if (button.dataset.key === key) return true;
+  return false;
+}
 addEventListener('blur', () => {
   clearInputs();
   if (!ui.hud.hidden) pause();
