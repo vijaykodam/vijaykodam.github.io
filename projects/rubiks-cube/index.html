@@ -1,20 +1,69 @@
-<!doctype html><html lang=en class=cc--darkmode><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>3D Rubik's Cube · Vijay Kodam</title><meta name=description content="Interactive 3D 3×3 Rubik's Cube built with Three.js. Orbit freely, click and drag any face with animated 90° snapping, scramble, undo, and reset."><link rel=canonical href=https://vijay.eu/projects/rubiks-cube/><link rel=icon href=/images/favicon-32x32.png><meta property="og:type" content="website"><meta property="og:title" content="3D Rubik's Cube · Vijay Kodam"><meta property="og:description" content="Interactive 3D 3×3 Rubik's Cube built with Three.js. Orbit freely, click and drag any face with animated 90° snapping, scramble, undo, and reset."><meta property="og:url" content="https://vijay.eu/projects/rubiks-cube/"><meta property="og:image" content="https://vijay.eu/images/projects/rubiks-cube.webp"><meta name=twitter:card content="summary_large_image"><style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html,body{width:100%;height:100%;overflow:hidden;background:radial-gradient(circle at 50% 42%,#242936 0%,#141720 58%,#0b0d12 100%);font-family:-apple-system,BlinkMacSystemFont,segoe ui,Roboto,Inter,Helvetica,Arial,sans-serif;color:#eef1f7;user-select:none;-webkit-user-select:none;-webkit-font-smoothing:antialiased}#canvas-container{position:fixed;inset:0;width:100%;height:100%;touch-action:none}#canvas-container canvas{display:block;width:100%;height:100%;outline:none}.hud-top{position:fixed;top:max(16px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none;z-index:10}.back-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;background:rgba(16,19,27,.68);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:13px;font-weight:500;color:rgba(238,241,247,.86);text-decoration:none;pointer-events:auto;white-space:nowrap;transition:background .16s ease,border-color .16s ease,color .16s ease}.back-link:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff}.back-link:focus-visible,.btn:focus-visible{outline:2px solid #93c5fd;outline-offset:2px}.status-group{display:flex;align-items:center;gap:8px;min-width:0}.title-pill{min-height:44px;padding:0 14px;border-radius:999px;background:rgba(16,19,27,.6);border:1px solid rgba(255,255,255,8%);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(238,241,247,.78);display:inline-flex;align-items:center;gap:10px;white-space:nowrap}.move-count{font-variant-numeric:tabular-nums;color:rgba(238,241,247,.52);font-weight:500;letter-spacing:.04em}.solved-badge{min-height:44px;padding:0 12px;border-radius:999px;background:rgba(16,185,129,.18);border:1px solid rgba(52,211,153,.38);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6ee7b7;display:inline-flex;align-items:center;opacity:0;transform:translateY(-4px)scale(.96);transition:opacity .28s ease,transform .28s ease}.solved-badge.visible{opacity:1;transform:translateY(0)scale(1)}.hud-bottom{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:420px;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:10;pointer-events:none}.controls-bar{display:flex;align-items:center;justify-content:center;gap:6px;padding:6px;border-radius:16px;background:rgba(16,19,27,.74);border:1px solid rgba(255,255,255,.1);box-shadow:0 14px 36px rgba(0,0,0,.45),inset 0 1px rgba(255,255,255,6%);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);pointer-events:auto;max-width:100%}.btn{appearance:none;border:1px solid transparent;background:0 0;color:#e6eaf2;font-family:inherit;font-size:13px;font-weight:500;letter-spacing:.01em;min-height:44px;padding:0 16px;border-radius:11px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background .16s ease,border-color .16s ease,color .16s ease,transform .12s ease,opacity .16s ease;white-space:nowrap}.btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.85;flex-shrink:0}.btn:hover:not(:disabled){background:rgba(255,255,255,9%);border-color:rgba(255,255,255,8%);color:#fff}.btn:active:not(:disabled){transform:scale(.96);background:rgba(255,255,255,.13)}.btn:disabled{opacity:.34;cursor:not-allowed}.btn-primary{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.12)}.btn-primary:hover:not(:disabled){background:rgba(255,255,255,.17);border-color:rgba(255,255,255,.2)}.divider{width:1px;height:22px;background:rgba(255,255,255,9%);margin:0 2px;flex-shrink:0}.hint{font-size:11.5px;color:rgba(238,241,247,.42);letter-spacing:.02em;text-align:center;pointer-events:none}.error-banner{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);max-width:min(360px,calc(100vw - 32px));padding:18px 20px;border-radius:14px;background:rgba(20,23,31,.92);border:1px solid rgba(248,113,113,.35);color:#fecaca;font-size:14px;line-height:1.5;text-align:center;z-index:20}.error-banner[hidden]{display:none}@media(max-width:480px){.hud-top{top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}.title-label{display:none}.btn{padding:0 11px;font-size:12.5px;gap:5px}.controls-bar{gap:4px;padding:5px}.hint{font-size:10.5px}}@media(max-height:460px){.hud-top{top:max(10px,env(safe-area-inset-top))}.hud-bottom{bottom:max(10px,env(safe-area-inset-bottom));gap:4px}.hint{display:none}}</style><script type=importmap>
+<!doctype html><html lang=en class=cc--darkmode><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>3D Rubik's Cube Photo Solver & Tutor · Vijay Kodam</title><meta name=description content="Scan your real 3×3 Rubik's Cube from photos (6-face or 2-corner mode) on mobile or desktop, rebuild it in 3D with Three.js, and learn to solve it one guided move at a time."><link rel=canonical href=https://vijay.eu/projects/rubiks-cube/><link rel=icon href=/images/favicon-32x32.png><meta property="og:type" content="website"><meta property="og:title" content="3D Rubik's Cube Photo Solver & Tutor · Vijay Kodam"><meta property="og:description" content="Scan your real 3×3 Rubik's Cube from photos (6-face or 2-corner mode) on mobile or desktop, rebuild it in 3D with Three.js, and learn to solve it one guided move at a time."><meta property="og:url" content="https://vijay.eu/projects/rubiks-cube/"><meta property="og:image" content="https://vijay.eu/images/projects/rubiks-cube.webp"><meta name=twitter:card content="summary_large_image"><style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}:root{--bg-0:#0b0d12;--bg-1:#141720;--bg-2:#1d2230;--panel:rgba(16,19,28,0.80);--panel-strong:rgba(16,19,28,0.92);--border:rgba(255,255,255,0.10);--border-strong:rgba(255,255,255,0.18);--text:#eef1f7;--text-dim:rgba(238,241,247,0.65);--text-muted:rgba(238,241,247,0.42);--accent:#38bdf8;--accent-soft:rgba(56,189,248,0.16);--good:#34d399;--good-soft:rgba(16,185,129,0.16);--warn:#fbbf24;--bad:#fb7185;--bad-soft:rgba(251,113,133,0.16);--radius:16px}html,body{width:100%;height:100%;overflow:hidden;background:radial-gradient(circle at 50% 38%,#242936 0%,#141720 58%,#0b0d12 100%);font-family:-apple-system,BlinkMacSystemFont,segoe ui,Roboto,Inter,Helvetica,Arial,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}button:focus-visible,a:focus-visible{outline:2px solid #93c5fd;outline-offset:2px}#canvas-container{position:fixed;inset:0;width:100%;height:100%;touch-action:none;z-index:1}#canvas-container canvas{display:block;width:100%;height:100%;outline:none}.topbar{position:fixed;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:30;pointer-events:none}.topbar>*{pointer-events:auto}.brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:var(--panel);border:1px solid var(--border);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:13px;font-weight:600;color:var(--text);text-decoration:none;white-space:nowrap;flex-shrink:0}.brand-icon{width:16px;height:16px;display:grid;grid-template-columns:repeat(2,1fr);gap:2px;flex-shrink:0}.brand-icon span{border-radius:2px}.mode-switcher{display:inline-flex;align-items:center;padding:3px;min-height:44px;border-radius:999px;background:var(--panel);border:1px solid var(--border);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);gap:3px;min-width:0}.mode-tab{appearance:none;border:none;background:0 0;color:var(--text-dim);font-family:inherit;font-size:12.5px;font-weight:600;min-height:36px;padding:0 14px;border-radius:999px;cursor:pointer;transition:all .16s ease;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.mode-tab:hover:not(.active){color:var(--text);background:rgba(255,255,255,6%)}.mode-tab.active{background:rgba(56,189,248,.22);color:#e0f2fe;box-shadow:inset 0 0 0 1px rgba(56,189,248,.42)}.tab-long{display:inline}.tab-short{display:none}.topbar-right{display:flex;align-items:center;gap:6px;flex-shrink:0}.topbar-right.hidden{display:none}.pill-btn{appearance:none;border:1px solid var(--border);background:var(--panel);color:var(--text);font-family:inherit;font-size:12px;font-weight:600;min-height:44px;padding:0 12px;border-radius:999px;cursor:pointer;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:all .15s ease;white-space:nowrap}.pill-btn:hover{background:rgba(255,255,255,.12);border-color:var(--border-strong)}.pill-btn.active{background:var(--accent-soft);border-color:rgba(56,189,248,.45);color:#bae6fd}.btn{appearance:none;border:1px solid var(--border);background:rgba(255,255,255,7%);color:var(--text);font-family:inherit;font-size:12.5px;font-weight:500;min-height:40px;padding:0 13px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all .15s ease;white-space:nowrap}.btn:hover:not(:disabled){background:rgba(255,255,255,.14);border-color:var(--border-strong)}.btn:active:not(:disabled){transform:scale(.97)}.btn:disabled{opacity:.36;cursor:not-allowed}.btn-primary{background:linear-gradient(135deg,#0284c7,#2563eb);border-color:rgba(125,211,252,.42);color:#fff;font-weight:600;box-shadow:0 8px 20px rgba(2,132,199,.3)}.btn-primary:hover:not(:disabled){background:linear-gradient(135deg,#0ea5e9,#3b82f6);border-color:rgba(186,230,253,.55)}.btn-good{background:linear-gradient(135deg,#059669,#10b981);border-color:rgba(110,231,183,.45);color:#fff;font-weight:600;box-shadow:0 8px 22px rgba(16,185,129,.3)}.btn-good:hover:not(:disabled){background:linear-gradient(135deg,#10b981,#34d399)}.btn-sm{min-height:36px;padding:0 10px;font-size:11.5px;border-radius:8px}.btn svg,.pill-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}#scanner-view{position:fixed;inset:0;z-index:20;padding:calc(max(12px,env(safe-area-inset-top)) + 54px)max(16px,env(safe-area-inset-right))max(18px,env(safe-area-inset-bottom))max(16px,env(safe-area-inset-left));display:grid;grid-template-columns:minmax(340px,1.15fr)minmax(300px,.85fr);gap:16px;background:radial-gradient(circle at 30% 25%,rgba(30,41,59,.9),rgba(11,13,18,.96));backdrop-filter:blur(8px);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}#scanner-view.hidden{display:none}.card{background:var(--panel-strong);border:1px solid var(--border);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 42px rgba(0,0,0,.42);min-width:0}.card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}.card-title{font-size:15px;font-weight:700;letter-spacing:-.01em}.card-sub{font-size:12px;color:var(--text-dim);margin-top:2px;line-height:1.4}.seg-tabs{display:inline-flex;background:rgba(255,255,255,5%);border:1px solid var(--border);border-radius:10px;padding:3px;gap:3px;max-width:100%}.seg-tab{appearance:none;border:none;background:0 0;color:var(--text-dim);font-family:inherit;font-size:12px;font-weight:600;min-height:36px;padding:0 11px;border-radius:7px;cursor:pointer;transition:all .14s ease;white-space:nowrap}.seg-tab.active{background:rgba(56,189,248,.22);color:#e0f2fe}.slot-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:6px}.slot-pill{appearance:none;border:1px solid var(--border);background:rgba(255,255,255,4%);color:var(--text-dim);font-family:inherit;font-size:11.5px;font-weight:600;min-height:40px;padding:4px 8px;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;transition:all .14s ease}.slot-pill:hover{background:rgba(255,255,255,9%);color:var(--text)}.slot-pill.active{background:rgba(56,189,248,.16);border-color:rgba(56,189,248,.55);color:#fff}.slot-pill.captured::after{content:"✓";font-size:10.5px;color:var(--good)}.swatch-dot{width:11px;height:11px;border-radius:3px;border:1px solid rgba(255,255,255,.35);display:inline-block;flex-shrink:0}.guide-banner{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;background:rgba(56,189,248,9%);border:1px solid rgba(56,189,248,.24);font-size:12.5px;line-height:1.45;color:#dbeafe}.guide-banner strong{color:#fff}.photo-stage{position:relative;width:100%;flex:1;min-height:260px;max-height:440px;border-radius:12px;background:#0d1018;border:1px dashed rgba(255,255,255,.18);overflow:hidden;display:flex;align-items:center;justify-content:center}.photo-stage.dragover{border-color:var(--accent);background:rgba(56,189,248,8%)}#scan-canvas{position:relative;z-index:2;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}#webcam-video{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;display:none}.webcam-notice{padding:9px 11px;border-radius:10px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35);color:#fef3c7;font-size:12px;line-height:1.45}.webcam-notice[hidden]{display:none}.photo-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center;pointer-events:none}.photo-empty.hidden{display:none}.photo-empty-icon{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,6%);display:grid;place-items:center;color:var(--accent)}.photo-empty p{font-size:12.5px;color:var(--text-dim);max-width:300px;line-height:1.45}.photo-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.toolbar-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.palette-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px;border-radius:11px;background:rgba(255,255,255,4%);border:1px solid var(--border)}.palette-swatches{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.swatch-btn{width:36px;height:36px;border-radius:9px;border:2px solid rgba(255,255,255,.24);cursor:pointer;transition:transform .12s ease,box-shadow .12s ease;position:relative;display:grid;place-items:center;font-size:11px;font-weight:800}.swatch-btn:hover{transform:translateY(-1px)}.swatch-btn.active{transform:scale(1.1);border-color:#fff;box-shadow:0 0 0 3px rgba(56,189,248,.55)}.swatch-count{position:absolute;bottom:-6px;right:-6px;min-width:17px;height:17px;padding:0 3px;border-radius:999px;background:#111520;border:1px solid rgba(255,255,255,.25);color:var(--text);font-size:9.5px;font-weight:700;display:grid;place-items:center}.swatch-count.ok{background:#065f46;border-color:#34d399;color:#d1fae5}.swatch-count.err{background:#881337;border-color:#fb7185;color:#ffe4e6}.cube-net{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,auto);gap:7px;max-width:400px;margin:0 auto;width:100%}.net-face{background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:9px;padding:4px;display:flex;flex-direction:column;gap:4px;min-width:0}.net-face.active-face{border-color:rgba(56,189,248,.65);box-shadow:0 0 0 2px rgba(56,189,248,.22)}.net-face-header{display:flex;align-items:center;justify-content:space-between;font-size:9.5px;font-weight:700;letter-spacing:.03em;color:var(--text-dim);padding:0 2px;gap:2px}.net-face-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.net-rot-btn{appearance:none;border:none;background:rgba(255,255,255,.1);color:var(--text-dim);font-size:11px;border-radius:4px;min-width:20px;min-height:20px;cursor:pointer;flex-shrink:0}.net-rot-btn:hover{background:rgba(255,255,255,.22);color:#fff}.net-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.net-cell{aspect-ratio:1;border-radius:4px;border:1px solid rgba(0,0,0,.45);cursor:pointer;transition:transform .1s ease,filter .1s ease;position:relative;padding:0}.net-cell:hover{transform:scale(1.08);z-index:2;filter:brightness(1.12)}.net-cell.center-cell::after{content:"";position:absolute;inset:33%;border-radius:50%;border:1.5px solid rgba(0,0,0,.35)}.net-pos-U{grid-column:2;grid-row:1}.net-pos-L{grid-column:1;grid-row:2}.net-pos-F{grid-column:2;grid-row:2}.net-pos-R{grid-column:3;grid-row:2}.net-pos-B{grid-column:4;grid-row:2}.net-pos-D{grid-column:2;grid-row:3}.status-box{padding:10px 12px;border-radius:11px;font-size:12.5px;line-height:1.45;display:flex;align-items:flex-start;gap:9px;border:1px solid var(--border);background:rgba(255,255,255,4%)}.status-box.valid{background:var(--good-soft);border-color:rgba(52,211,153,.4);color:#d1fae5}.status-box.invalid{background:var(--bad-soft);border-color:rgba(251,113,133,.4);color:#ffe4e6}.status-dot{width:9px;height:9px;border-radius:50%;margin-top:4px;flex-shrink:0}.status-box.valid .status-dot{background:var(--good);box-shadow:0 0 8px var(--good)}.status-box.invalid .status-dot{background:var(--bad);box-shadow:0 0 8px var(--bad)}.mini-preview-note{font-size:11.5px;color:var(--text-muted);text-align:center;line-height:1.4}#tutor-view{position:fixed;inset:0;z-index:15;pointer-events:none}#tutor-view.hidden{display:none}.stage-ribbon{position:fixed;top:calc(max(12px,env(safe-area-inset-top)) + 52px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:4px 6px;border-radius:999px;background:var(--panel);border:1px solid var(--border);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);pointer-events:auto;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}.stage-ribbon::-webkit-scrollbar{display:none}.stage-chip{appearance:none;border:1px solid transparent;background:0 0;color:var(--text-muted);font-family:inherit;font-size:11px;font-weight:600;min-height:30px;padding:0 10px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .15s ease}.stage-chip:hover:not(:disabled){color:var(--text);background:rgba(255,255,255,8%)}.stage-chip.done{color:#6ee7b7;background:rgba(16,185,129,.12)}.stage-chip.current{color:#e0f2fe;background:rgba(56,189,248,.22);border-color:rgba(56,189,248,.5)}.stage-chip.skipped{opacity:.45}.hold-badge{position:fixed;top:calc(max(12px,env(safe-area-inset-top)) + 100px);left:max(16px,env(safe-area-inset-left));padding:9px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--border);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);pointer-events:auto;font-size:11.5px;color:var(--text-dim);display:flex;flex-direction:column;gap:4px;max-width:224px}.hold-row{display:flex;align-items:center;gap:6px;color:var(--text);font-weight:600}.tutor-panel{position:fixed;top:calc(max(12px,env(safe-area-inset-top)) + 100px);right:max(16px,env(safe-area-inset-right));width:340px;max-height:calc(100vh - 210px);overflow-y:auto;background:var(--panel-strong);border:1px solid var(--border);border-radius:var(--radius);padding:15px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 20px 48px rgba(0,0,0,.48);pointer-events:auto;display:flex;flex-direction:column;gap:11px}.tutor-stage-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.stage-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:var(--accent-soft);border:1px solid rgba(56,189,248,.35);color:#bae6fd;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}.step-counter-group{display:inline-flex;align-items:center;gap:6px;flex-shrink:0}.step-counter{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--text-dim);white-space:nowrap;flex-shrink:0}.details-toggle{display:none;appearance:none;border:1px solid var(--border);background:rgba(255,255,255,7%);color:var(--text-dim);font-family:inherit;font-size:11px;font-weight:600;min-height:28px;padding:0 8px;border-radius:999px;cursor:pointer}.mobile-hold-inline{display:none;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--text-dim)}.mobile-hold-inline span.hold-chip{display:inline-flex;align-items:center;gap:4px;color:var(--text);font-weight:600}.move-hero{display:flex;align-items:center;gap:13px;padding:11px 12px;border-radius:13px;background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(99,102,241,.12));border:1px solid rgba(56,189,248,.32)}.move-hero.solved-hero{background:linear-gradient(135deg,rgba(16,185,129,.22),rgba(56,189,248,.12));border-color:rgba(52,211,153,.5)}.move-notation{width:60px;height:60px;border-radius:13px;background:rgba(11,13,18,.72);border:1px solid rgba(255,255,255,.16);display:grid;place-items:center;font-size:28px;font-weight:800;letter-spacing:-.02em;color:#fff;flex-shrink:0}.move-desc-title{font-size:14px;font-weight:700;color:#fff;line-height:1.28}.move-desc-sub{font-size:11.5px;color:var(--text-dim);margin-top:3px;line-height:1.35}.tutor-details{display:flex;flex-direction:column;gap:10px}.alg-box{display:flex;flex-direction:column;gap:6px;padding:9px 11px;border-radius:11px;background:rgba(255,255,255,4%);border:1px solid var(--border)}.alg-header{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;font-weight:600;color:var(--text-dim);text-transform:uppercase;letter-spacing:.05em;gap:6px}.alg-pills{display:flex;flex-wrap:wrap;gap:5px}.alg-pill{padding:3px 8px;border-radius:7px;font-size:12px;font-weight:700;background:rgba(255,255,255,7%);color:var(--text-dim);border:1px solid transparent}.alg-pill.done{opacity:.42}.alg-pill.current{background:rgba(56,189,248,.25);border-color:rgba(56,189,248,.65);color:#fff;transform:scale(1.06)}.lesson-text{font-size:12.5px;line-height:1.48;color:#dce3f0}.progress-track{width:100%;height:7px;border-radius:999px;background:rgba(255,255,255,9%);overflow:hidden;cursor:pointer}.progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#38bdf8,#34d399);transition:width .22s ease}.playback-dock{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:none;max-width:calc(100vw - 20px)}.playback-bar{pointer-events:auto;display:flex;align-items:center;gap:5px;padding:5px 7px;border-radius:16px;background:var(--panel-strong);border:1px solid var(--border);box-shadow:0 16px 38px rgba(0,0,0,.5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);flex-wrap:wrap;justify-content:center}.playback-bar .btn{min-height:44px}.divider{width:1px;height:22px;background:rgba(255,255,255,.1);margin:0 2px}.kbd-hint{font-size:11px;color:var(--text-muted);text-align:center}#face-labels-layer{position:fixed;inset:0;pointer-events:none;z-index:12;overflow:hidden}.face-3d-tag{position:absolute;transform:translate(-50%,-50%);padding:3px 7px;border-radius:6px;background:rgba(11,13,18,.74);border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.92);font-size:11px;font-weight:800;letter-spacing:.04em;pointer-events:none;transition:opacity .15s ease}.face-3d-tag.active-turn-face{background:rgba(56,189,248,.94);border-color:#fff;color:#0b0d12;box-shadow:0 0 14px rgba(56,189,248,.7)}.error-banner{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);max-width:min(360px,calc(100vw - 32px));padding:18px 20px;border-radius:14px;background:rgba(20,23,31,.95);border:1px solid rgba(248,113,113,.4);color:#fecaca;font-size:14px;line-height:1.5;text-align:center;z-index:50}.error-banner[hidden]{display:none}@media(max-width:959px){#scanner-view{grid-template-columns:1fr;gap:12px;padding:calc(max(10px,env(safe-area-inset-top)) + 52px)max(10px,env(safe-area-inset-right))max(16px,env(safe-area-inset-bottom))max(10px,env(safe-area-inset-left))}.card{padding:13px;gap:10px}.photo-stage{min-height:235px;max-height:340px}.hold-badge{display:none}.kbd-hint{display:none}.tutor-bottom-stack{position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;pointer-events:none;z-index:18}.tutor-panel{position:static;width:100%;max-height:40vh;padding:11px 12px;gap:8px}.mobile-hold-inline{display:flex}.details-toggle{display:inline-flex;align-items:center}.tutor-panel.mobile-collapsed .tutor-details{display:none}.move-hero{padding:8px 10px;gap:10px}.move-notation{width:48px;height:48px;font-size:23px;border-radius:11px}.move-desc-title{font-size:13.5px}.playback-dock{position:static;transform:none;max-width:100%;width:100%}.playback-bar{width:100%;padding:5px;gap:4px}.playback-bar .btn{min-height:44px;padding:0 10px;font-size:12px}}@media(max-width:600px){.topbar{top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));gap:6px}.brand-text{display:none}.brand{padding:0 12px}.tab-long{display:none}.tab-short{display:inline}.mode-tab{padding:0 11px;font-size:12px}.pill-btn{padding:0 9px;font-size:11.5px}.pill-text-hide-xs{display:none}.btn{min-height:44px}.btn-sm{min-height:40px}.seg-tab{min-height:40px;padding:0 9px;font-size:11.5px}.slot-pill{min-height:42px;font-size:11px}.divider{display:none}.cube-net{gap:4px}.net-face{padding:3px}.net-face-header{font-size:8.5px}.swatch-btn{width:38px;height:38px}}@media(max-width:420px){.topbar{gap:4px}.brand{padding:0 10px}.mode-tab{padding:0 8px;font-size:11px}.topbar-right{gap:4px}.pill-btn{padding:0 8px;font-size:11px}.pill-hide-420{display:none}}@media(max-width:360px){.playback-bar .btn{padding:0 8px;font-size:11.5px}.btn-label-hide-320{display:none}}@media(max-height:500px) and (orientation:landscape){.stage-ribbon{display:none}.hold-badge{display:none}.kbd-hint{display:none}.tutor-bottom-stack{position:static;display:block}.tutor-panel{position:fixed;top:calc(max(8px,env(safe-area-inset-top)) + 50px);right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));width:248px;max-height:none;padding:10px;gap:7px}.mobile-hold-inline{display:flex;font-size:10.5px}.details-toggle{display:none}.tutor-panel.mobile-collapsed .tutor-details{display:flex}.playback-dock{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));transform:none;width:auto;max-width:calc(100vw - 274px)}.playback-bar{width:auto;padding:4px;gap:4px}.playback-bar .btn{min-height:40px;padding:0 9px;font-size:11.5px}}</style><script type=importmap>
     {
       "imports": {
         "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
         "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
       }
     }
-  </script></head><body><div id=canvas-container role=application aria-label="Interactive 3D Rubik's Cube"></div><header class=hud-top><a class=back-link href=/projects/>← Projects</a><div class=status-group><div class=solved-badge id=solved-badge aria-live=polite>Solved</div><div class=title-pill><span class=title-label>Rubik's Cube</span>
-<span class=move-count id=move-count aria-live=polite>0 moves</span></div></div></header><div class=hud-bottom><div class=controls-bar role=toolbar aria-label="Cube controls"><button class="btn btn-primary" id=btn-scramble type=button title="Scramble cube (20 moves)">
-<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
-Scramble</button><div class=divider aria-hidden=true></div><button class=btn id=btn-undo type=button title="Undo last turn (Ctrl/Cmd+Z)" disabled>
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13"/></svg>
-Undo
+  </script></head><body><div id=canvas-container role=application aria-label="Interactive 3D Rubik's Cube"></div><div id=face-labels-layer aria-hidden=true></div><header class=topbar><a class=brand href=/projects/ aria-label="Back to Projects">← <span class=brand-text>Projects</span></a><div class=mode-switcher role=tablist><button class="mode-tab active" id=tab-scan type=button role=tab aria-selected=true>
+<span class=tab-long>1. Scan Cube Photos</span>
+<span class=tab-short>1. Scan</span>
 </button>
-<button class=btn id=btn-reset type=button title="Reset to solved state">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 103-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-Reset</button></div><div class=hint>Drag a face to turn · Drag background (or right-drag) to orbit</div></div><div class=error-banner id=error-banner role=alert hidden>Unable to load the 3D Rubik's Cube. Please check that WebGL is enabled and you have an internet connection, then reload.</div><script type=module>
+<button class=mode-tab id=tab-tutor type=button role=tab aria-selected=false>
+<span class=tab-long>2. 3D Solve Tutor</span>
+<span class=tab-short>2. Solve</span></button></div><div class="topbar-right hidden" id=topbar-3d-actions><button class="pill-btn active pill-hide-420" id=btn-toggle-labels type=button title="Toggle 3D face notation labels (U, F, R, L, B, D)">
+<span>Labels</span>
+</button>
+<button class=pill-btn id=btn-peek-back type=button title="Toggle peeking at the back of the cube">
+<span id=label-peek-back>Peek<span class=pill-text-hide-xs> Back</span></span>
+</button>
+<button class=pill-btn id=btn-reset-camera type=button title="Reset 3D camera to front view">
+<span>Reset<span class=pill-text-hide-xs> View</span></span></button></div></header><main id=scanner-view><section class=card><div class=card-header><div><div class=card-title>Scan Your Real Rubik's Cube</div><div class=card-sub>Take or upload photos, drag the grid onto the cube, and auto-detect colors</div></div><div class=seg-tabs role=tablist><button class="seg-tab active" id=scanmode-6face type=button>6-Face Grid</button>
+<button class=seg-tab id=scanmode-2corner type=button>2-Corner Photos</button></div></div><div class=slot-strip id=slot-strip></div><div class=guide-banner id=guide-banner></div><div class=webcam-notice id=webcam-notice hidden></div><div class=photo-stage id=photo-stage><video id=webcam-video autoplay playsinline muted></video>
+<canvas id=scan-canvas></canvas><div class=photo-empty id=photo-empty><div class=photo-empty-icon><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg></div><p id=empty-prompt-text>Tap <strong>Photo / Camera</strong> to snap or pick a photo, drop an image here, or open Live Webcam.</p></div></div><div class=photo-toolbar><div class=toolbar-group><input type=file id=file-input accept=image/* hidden>
+<button class="btn btn-primary" id=btn-upload type=button>
+<svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+Photo / Camera
+</button>
+<button class=btn id=btn-webcam type=button>
+<svg viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+<span id=btn-webcam-label>Live Webcam</span>
+</button>
+<button class="btn btn-good" id=btn-capture type=button style=display:none>
+Capture</button></div><div class=toolbar-group><button class="btn btn-sm" id=btn-reset-grid type=button title="Reset grid handle positions">Reset Grid</button>
+<button class="btn btn-sm" id=btn-demo-photos type=button title="Generate realistic sample scrambled cube photos to test the scanner">
+Demo Photos</button></div></div></section><section class=card><div class=card-header><div><div class=card-title>Verify & Tap-to-Correct Colors</div><div class=card-sub>Pick a swatch and tap any sticker to fix shadows or glare</div></div><div class=toolbar-group><button class="btn btn-sm" id=btn-auto-calibrate type=button title="Recalibrate all 54 stickers using the 6 center sticker photos in CIE Lab color space">
+Auto-Balance
+</button>
+<button class="btn btn-sm" id=btn-random-scramble type=button title="Fill with a random valid scramble">
+Random
+</button>
+<button class="btn btn-sm" id=btn-reset-solved type=button title="Reset net to solved state">
+Solved</button></div></div><div class=palette-bar><span style=font-size:11.5px;color:var(--text-dim);font-weight:600>Paint:</span><div class=palette-swatches id=palette-swatches></div></div><div class=cube-net id=cube-net></div><div class="status-box valid" id=validator-box aria-live=polite><span class=status-dot></span><div id=validator-msg>Cube state is valid and solvable!</div></div><button class="btn btn-good" id=btn-start-tutor type=button style=min-height:48px;font-size:14px;width:100%>
+Build 3D Cube & Teach Me to Solve →</button><div class=mini-preview-note>Tip: If a face photo was taken sideways, tap the ↻ button on that face in the net above to rotate it 90°.</div></section></main><div id=tutor-view class=hidden><nav class=stage-ribbon id=stage-ribbon aria-label="Solving stages"></nav><aside class=hold-badge id=hold-badge><span style=font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted)>Hold Your Real Cube</span><div class=hold-row id=hold-top-row></div><div class=hold-row id=hold-front-row></div><span style=font-size:10.5px;color:var(--text-muted);margin-top:2px>Keep this orientation steady — arrows show each turn.</span></aside><div class=tutor-bottom-stack><aside class="tutor-panel mobile-collapsed" id=tutor-panel><div class=tutor-stage-row><span class=stage-badge id=tutor-stage-badge>Stage 1</span><div class=step-counter-group><span class=step-counter id=tutor-step-counter>Step 0 / 0</span>
+<button class=details-toggle id=btn-toggle-details type=button aria-expanded=false>Why?</button></div></div><div class=mobile-hold-inline id=mobile-hold-inline></div><div class=progress-track id=progress-track title="Tap to jump to any step"><div class=progress-fill id=progress-fill></div></div><div class=move-hero id=move-hero><div class=move-notation id=move-notation>R</div><div style=min-width:0><div class=move-desc-title id=move-desc-title>Turn Right Face Clockwise</div><div class=move-desc-sub id=move-desc-sub>90° turn · Place White-Green edge</div></div></div><div class=tutor-details id=tutor-details><div class=alg-box id=alg-box><div class=alg-header><span id=alg-name>Algorithm</span>
+<span id=alg-progress>1 / 4</span></div><div class=alg-pills id=alg-pills></div></div><p class=lesson-text id=lesson-text></p></div></aside><div class=playback-dock><div class=playback-bar role=toolbar aria-label="Step playback controls"><button class=btn id=btn-step-start type=button title="Jump to start of solve" aria-label=Start>
+<svg viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+</button>
+<button class=btn id=btn-step-prev type=button title="Previous move (Left Arrow)">
+<svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+<span class=btn-label-hide-320>Prev</span>
+</button>
+<button class=btn id=btn-step-replay type=button title="Replay current move animation (R)">
+<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 103-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+<span class=btn-label-hide-320>Replay</span>
+</button>
+<button class="btn btn-primary" id=btn-step-next type=button title="Execute next move (Space / Right Arrow)">
+<span>Next</span>
+<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button><div class=divider aria-hidden=true></div><button class=btn id=btn-autoplay type=button title="Auto-play moves one by one">
+<svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+<span id=label-autoplay>Play</span>
+</button>
+<button class="btn btn-sm" id=btn-speed type=button title="Cycle animation speed (Slow / Normal / Fast)">
+Normal
+</button>
+<button class="btn btn-sm" id=btn-autofollow type=button title="Keep camera steady (Fixed) or auto-orbit to active face (Auto)">
+Cam: Fixed</button></div><div class=kbd-hint>Space / → Next move · ← Previous · R Replay · Drag background to orbit 3D cube</div></div></div></div><div class=error-banner id=error-banner role=alert hidden>Unable to load the 3D Rubik's Cube engine. Please check that WebGL is enabled and you have an internet connection, then reload.</div><script type=module>
     const errorBanner = document.getElementById('error-banner');
     function showError(err) {
       console.error(err);
@@ -32,140 +81,1006 @@ Reset</button></div><div class=hint>Drag a face to turn · Drag background (or r
       
       
       
-      const COLORS = {
-        U: 0xf4f5f7, 
-        D: 0xffd500, 
-        F: 0x009b48, 
-        B: 0x0046ad, 
-        R: 0xc41e3a, 
-        L: 0xff5800, 
+      const FACES = ['U', 'R', 'F', 'D', 'L', 'B'];
+      const SIDES = ['F', 'R', 'B', 'L'];
+
+      const COLOR_DEFS = {
+        W: { name: 'White',  hex: '#f4f5f7', num: 0xf4f5f7, rgb: [244, 245, 247], darkText: true },
+        Y: { name: 'Yellow', hex: '#ffd500', num: 0xffd500, rgb: [255, 213, 0],   darkText: true },
+        G: { name: 'Green',  hex: '#009b48', num: 0x009b48, rgb: [0, 155, 72],    darkText: false },
+        B: { name: 'Blue',   hex: '#0046ad', num: 0x0046ad, rgb: [0, 70, 173],    darkText: false },
+        R: { name: 'Red',    hex: '#c41e3a', num: 0xc41e3a, rgb: [196, 30, 58],   darkText: false },
+        O: { name: 'Orange', hex: '#ff5800', num: 0xff5800, rgb: [255, 88, 0],    darkText: false },
+      };
+      const COLOR_KEYS = ['W', 'Y', 'G', 'B', 'R', 'O'];
+      const DEFAULT_FACE_COLORS = { U: 'W', R: 'R', F: 'G', D: 'Y', L: 'O', B: 'B' };
+
+      const FACE_NORMALS = {
+        U: [0, 1, 0], D: [0, -1, 0], F: [0, 0, 1],
+        B: [0, 0, -1], R: [1, 0, 0], L: [-1, 0, 0],
       };
 
-      const BODY_COLOR = 0x13151a;
-      const CORE_COLOR = 0x0b0c10;
-
-      const CUBIE_SIZE = 0.945;     
-      const CUBIE_RADIUS = 0.085;
-      const HALF_CUBIE = CUBIE_SIZE / 2;
-
-      const STATE = {
-        IDLE: 'IDLE',
-        DRAGGING: 'DRAGGING',
-        ANIMATING: 'ANIMATING',
+      const FACE_AXIS_LAYER = {
+        R: { axis: 'x', layer: 1 }, L: { axis: 'x', layer: -1 },
+        U: { axis: 'y', layer: 1 }, D: { axis: 'y', layer: -1 },
+        F: { axis: 'z', layer: 1 }, B: { axis: 'z', layer: -1 },
       };
 
-      const DRAG_THRESHOLD_PX = 6;
-      const SNAP_ANGLE_THRESHOLD = 0.22;       
-      const FLICK_ANGLE_THRESHOLD = 0.11;      
-      const FLICK_VELOCITY_THRESHOLD = 0.0022; 
-      const MAX_LIVE_DRAG_ANGLE = Math.PI * 0.56;
-      const TURN_DURATION_MS = 190;
-      const SCRAMBLE_STEP_MS = 88;
-      const SCRAMBLE_MOVES = 20;
+      const FACE_HUMAN_NAME = {
+        U: 'Top', D: 'Bottom', F: 'Front', B: 'Back', R: 'Right', L: 'Left',
+      };
 
-      
-      
-      
-      const container = document.getElementById('canvas-container');
-      if (!container) throw new Error('Missing #canvas-container');
-
-      const scene = new THREE.Scene();
-
-      const camera = new THREE.PerspectiveCamera(
-        38,
-        window.innerWidth / window.innerHeight,
-        0.1,
-        100
-      );
-
-      function getTargetCameraDistance() {
-        const aspect = window.innerWidth / Math.max(window.innerHeight, 1);
-        const baseDist = 10.6;
-        if (aspect < 0.85) {
-          return baseDist * Math.min(1.65, 0.92 / Math.max(aspect, 0.48));
+      function stickerTo3D(face, idx) {
+        const r = Math.floor(idx / 3);
+        const c = idx % 3;
+        switch (face) {
+          case 'U': return { pos: [c - 1, 1, r - 1], normal: [0, 1, 0] };
+          case 'D': return { pos: [c - 1, -1, 1 - r], normal: [0, -1, 0] };
+          case 'F': return { pos: [c - 1, 1 - r, 1], normal: [0, 0, 1] };
+          case 'B': return { pos: [1 - c, 1 - r, -1], normal: [0, 0, -1] };
+          case 'R': return { pos: [1, 1 - r, 1 - c], normal: [1, 0, 0] };
+          case 'L': return { pos: [-1, 1 - r, c - 1], normal: [-1, 0, 0] };
         }
-        if (window.innerHeight < 460) {
-          return baseDist * 1.12;
-        }
-        return baseDist;
       }
 
-      const initialDir = new THREE.Vector3(5.4, 4.3, 6.2).normalize();
-      camera.position.copy(initialDir.clone().multiplyScalar(getTargetCameraDistance()));
+      const STICKER_3D = [];
+      const KEY_TO_INDEX = new Map();
+      for (let fi = 0; fi < 6; fi++) {
+        const face = FACES[fi];
+        for (let i = 0; i < 9; i++) {
+          const info = stickerTo3D(face, i);
+          const linearIdx = fi * 9 + i;
+          STICKER_3D.push({ face, idx: i, linearIdx, ...info });
+          KEY_TO_INDEX.set(
+            `${info.pos[0]},${info.pos[1]},${info.pos[2]}|${info.normal[0]},${info.normal[1]},${info.normal[2]}`,
+            linearIdx
+          );
+        }
+      }
 
-      const renderer = new THREE.WebGLRenderer({
-        antialias: true,
-        alpha: true,
-        powerPreference: 'high-performance',
+      function faceIdx(face, idx) { return FACES.indexOf(face) * 9 + idx; }
+
+      function getStickerIndexAt(pos, face) {
+        const n = FACE_NORMALS[face];
+        return KEY_TO_INDEX.get(`${pos[0]},${pos[1]},${pos[2]}|${n[0]},${n[1]},${n[2]}`);
+      }
+
+      function rotateVec90(v, axis, quarterTurns) {
+        let [x, y, z] = v;
+        const q = ((quarterTurns % 4) + 4) % 4;
+        for (let i = 0; i < q; i++) {
+          if (axis === 'x') [x, y, z] = [x, -z, y];
+          else if (axis === 'y') [x, y, z] = [z, y, -x];
+          else [x, y, z] = [-y, x, z];
+        }
+        return [x, y, z];
+      }
+
+      function buildMovePerm(axis, layerFilter, quarterTurns) {
+        const perm = new Array(54);
+        const axIdx = axis === 'x' ? 0 : axis === 'y' ? 1 : 2;
+        for (let oldIdx = 0; oldIdx < 54; oldIdx++) {
+          const s = STICKER_3D[oldIdx];
+          if (layerFilter === null || s.pos[axIdx] === layerFilter) {
+            const np = rotateVec90(s.pos, axis, quarterTurns);
+            const nn = rotateVec90(s.normal, axis, quarterTurns);
+            const newIdx = KEY_TO_INDEX.get(`${np[0]},${np[1]},${np[2]}|${nn[0]},${nn[1]},${nn[2]}`);
+            perm[newIdx] = oldIdx;
+          } else {
+            perm[oldIdx] = oldIdx;
+          }
+        }
+        return perm;
+      }
+
+      const MOVE_PERMS = {};
+      for (const [face, { axis, layer }] of Object.entries(FACE_AXIS_LAYER)) {
+        MOVE_PERMS[face] = buildMovePerm(axis, layer, -layer);
+        MOVE_PERMS[face + "'"] = buildMovePerm(axis, layer, layer);
+        MOVE_PERMS[face + '2'] = buildMovePerm(axis, layer, 2);
+      }
+
+      const CUBE_ROT_PERMS = {
+        x: buildMovePerm('x', null, -1), "x'": buildMovePerm('x', null, 1), x2: buildMovePerm('x', null, 2),
+        y: buildMovePerm('y', null, -1), "y'": buildMovePerm('y', null, 1), y2: buildMovePerm('y', null, 2),
+        z: buildMovePerm('z', null, -1), "z'": buildMovePerm('z', null, 1), z2: buildMovePerm('z', null, 2),
+      };
+
+      function applyPerm(state, perm) {
+        const next = new Array(54);
+        for (let i = 0; i < 54; i++) next[i] = state[perm[i]];
+        return next;
+      }
+
+      function applyMove(state, move) {
+        const p = MOVE_PERMS[move] || CUBE_ROT_PERMS[move];
+        if (!p) throw new Error('Unknown move: ' + move);
+        return applyPerm(state, p);
+      }
+
+      function invertMove(move) {
+        if (move.endsWith('2')) return move;
+        if (move.endsWith("'")) return move[0];
+        return move + "'";
+      }
+
+      function createSolvedState(faceColors = DEFAULT_FACE_COLORS) {
+        const s = [];
+        for (const f of FACES) for (let i = 0; i < 9; i++) s.push(faceColors[f]);
+        return s;
+      }
+
+      function isSolved(state) {
+        for (let fi = 0; fi < 6; fi++) {
+          const c = state[fi * 9 + 4];
+          for (let i = 0; i < 9; i++) if (state[fi * 9 + i] !== c) return false;
+        }
+        return true;
+      }
+
+      function parseMoveSpec(move) {
+        const face = move[0];
+        const mod = move.slice(1);
+        const { axis, layer } = FACE_AXIS_LAYER[face];
+        const quarterTurns = mod === '2' ? 2 : mod === "'" ? -1 : 1;
+        const threeQuarterTurns = -layer * quarterTurns;
+        return { face, mod, axis, layer, quarterTurns, threeQuarterTurns };
+      }
+
+      
+      
+      
+      const EDGE_SPECS = [
+        ['U', 'F'], ['U', 'R'], ['U', 'B'], ['U', 'L'],
+        ['D', 'F'], ['D', 'R'], ['D', 'B'], ['D', 'L'],
+        ['F', 'R'], ['F', 'L'], ['B', 'R'], ['B', 'L'],
+      ].map(([f1, f2]) => {
+        const n1 = FACE_NORMALS[f1], n2 = FACE_NORMALS[f2];
+        const pos = [n1[0] + n2[0], n1[1] + n2[1], n1[2] + n2[2]];
+        return {
+          name: f1 + f2, faces: [f1, f2], pos,
+          indices: [getStickerIndexAt(pos, f1), getStickerIndexAt(pos, f2)],
+        };
       });
+
+      const CORNER_SPECS = [
+        ['U', 'F', 'R'], ['U', 'R', 'B'], ['U', 'B', 'L'], ['U', 'L', 'F'],
+        ['D', 'R', 'F'], ['D', 'B', 'R'], ['D', 'L', 'B'], ['D', 'F', 'L'],
+      ].map(([f1, f2, f3]) => {
+        const n1 = FACE_NORMALS[f1], n2 = FACE_NORMALS[f2], n3 = FACE_NORMALS[f3];
+        const pos = [n1[0] + n2[0] + n3[0], n1[1] + n2[1] + n3[1], n1[2] + n2[2] + n3[2]];
+        return {
+          name: f1 + f2 + f3, faces: [f1, f2, f3], pos,
+          indices: [getStickerIndexAt(pos, f1), getStickerIndexAt(pos, f2), getStickerIndexAt(pos, f3)],
+        };
+      });
+
+      function validateCubeState(rawState) {
+        if (!Array.isArray(rawState) || rawState.length !== 54) {
+          return { valid: false, reason: 'Cube must have 54 stickers.' };
+        }
+        const centerColorToFace = {};
+        const centers = {};
+        for (let fi = 0; fi < 6; fi++) {
+          const face = FACES[fi];
+          const col = rawState[fi * 9 + 4];
+          if (!col) return { valid: false, reason: `Missing center sticker on ${FACE_HUMAN_NAME[face]} face.` };
+          if (centerColorToFace[col]) {
+            return {
+              valid: false,
+              reason: `Duplicate ${COLOR_DEFS[col].name} center on ${FACE_HUMAN_NAME[centerColorToFace[col]]} and ${FACE_HUMAN_NAME[face]} faces — every center must be unique.`,
+            };
+          }
+          centerColorToFace[col] = face;
+          centers[face] = col;
+        }
+
+        const counts = {};
+        for (const col of Object.keys(centerColorToFace)) counts[col] = 0;
+        for (let i = 0; i < 54; i++) {
+          const col = rawState[i];
+          if (!(col in counts)) return { valid: false, reason: `A sticker has a color not present on any center.` };
+          counts[col]++;
+        }
+        const mismatches = Object.entries(counts).filter(([, c]) => c !== 9);
+        if (mismatches.length > 0) {
+          const desc = mismatches.map(([col, c]) => `${COLOR_DEFS[col].name} (${c}/9)`).join(', ');
+          return { valid: false, reason: `Color count mismatch: ${desc}. Tap stickers in the net or click Auto-Balance.` };
+        }
+
+        const fState = rawState.map((c) => centerColorToFace[c]);
+
+        const edgePerm = new Array(12).fill(-1);
+        let edgeOrientSum = 0;
+        const seenEdges = new Set();
+        for (let ei = 0; ei < 12; ei++) {
+          const spec = EDGE_SPECS[ei];
+          const c0 = fState[spec.indices[0]], c1 = fState[spec.indices[1]];
+          let matchIdx = -1, flip = 0;
+          for (let tj = 0; tj < 12; tj++) {
+            const target = EDGE_SPECS[tj].faces;
+            if (c0 === target[0] && c1 === target[1]) { matchIdx = tj; flip = 0; break; }
+            if (c0 === target[1] && c1 === target[0]) { matchIdx = tj; flip = 1; break; }
+          }
+          if (matchIdx === -1) {
+            return {
+              valid: false,
+              reason: `Impossible edge (${COLOR_DEFS[centers[c0]].name} + ${COLOR_DEFS[centers[c1]].name}) at ${spec.name}. Check opposite-color stickers.`,
+            };
+          }
+          if (seenEdges.has(matchIdx)) {
+            const t = EDGE_SPECS[matchIdx].faces;
+            return {
+              valid: false,
+              reason: `Duplicate ${COLOR_DEFS[centers[t[0]]].name}-${COLOR_DEFS[centers[t[1]]].name} edge — check if a face needs rotating (↻).`,
+            };
+          }
+          seenEdges.add(matchIdx);
+          edgePerm[ei] = matchIdx;
+          edgeOrientSum += flip;
+        }
+
+        const cornerPerm = new Array(8).fill(-1);
+        let cornerOrientSum = 0;
+        const seenCorners = new Set();
+        for (let ci = 0; ci < 8; ci++) {
+          const spec = CORNER_SPECS[ci];
+          const cols = spec.indices.map((idx) => fState[idx]);
+          let matchIdx = -1, twist = 0;
+          for (let tj = 0; tj < 8; tj++) {
+            const t = CORNER_SPECS[tj].faces;
+            if (cols[0] === t[0] && cols[1] === t[1] && cols[2] === t[2]) { matchIdx = tj; twist = 0; break; }
+            if (cols[0] === t[2] && cols[1] === t[0] && cols[2] === t[1]) { matchIdx = tj; twist = 1; break; }
+            if (cols[0] === t[1] && cols[1] === t[2] && cols[2] === t[0]) { matchIdx = tj; twist = 2; break; }
+          }
+          if (matchIdx === -1) {
+            return {
+              valid: false,
+              reason: `Impossible or mirrored corner colors at ${spec.name}. Check nearby stickers or rotate a face (↻).`,
+            };
+          }
+          if (seenCorners.has(matchIdx)) {
+            return { valid: false, reason: `Duplicate corner piece at ${spec.name} — double-check your scanned faces.` };
+          }
+          seenCorners.add(matchIdx);
+          cornerPerm[ci] = matchIdx;
+          cornerOrientSum += twist;
+        }
+
+        if (edgeOrientSum % 2 !== 0) {
+          return { valid: false, reason: 'One edge appears flipped (unsolvable) — double-check your edge stickers or face orientations.' };
+        }
+        if (cornerOrientSum % 3 !== 0) {
+          return { valid: false, reason: 'One corner appears twisted (unsolvable) — double-check your corner stickers.' };
+        }
+
+        const permParity = (arr) => {
+          let inv = 0;
+          for (let i = 0; i < arr.length; i++) for (let j = i + 1; j < arr.length; j++) if (arr[i] > arr[j]) inv++;
+          return inv % 2;
+        };
+        if (permParity(edgePerm) !== permParity(cornerPerm)) {
+          return { valid: false, reason: 'Two pieces appear swapped (unsolvable parity) — check if two faces were swapped or rotated.' };
+        }
+        return { valid: true };
+      }
+
+      function orientCubeForTeaching(rawState) {
+        let s = rawState.slice();
+        const whiteFace = FACES.find((f, fi) => s[fi * 9 + 4] === 'W');
+        if (whiteFace === 'U') s = applyMove(s, 'z2');
+        else if (whiteFace === 'F') s = applyMove(s, "x'");
+        else if (whiteFace === 'B') s = applyMove(s, 'x');
+        else if (whiteFace === 'R') s = applyMove(s, 'z');
+        else if (whiteFace === 'L') s = applyMove(s, "z'");
+        return s;
+      }
+
+      function rightOf(side) { return SIDES[(SIDES.indexOf(side) + 1) % 4]; }
+      function leftOf(side)  { return SIDES[(SIDES.indexOf(side) + 3) % 4]; }
+      function oppOf(side)   { return SIDES[(SIDES.indexOf(side) + 2) % 4]; }
+
+      function mapFace(relFace, frontSide) {
+        if (relFace === 'U' || relFace === 'D') return relFace;
+        return SIDES[(SIDES.indexOf(relFace) + SIDES.indexOf(frontSide)) % 4];
+      }
+
+      function mapAlg(algStr, frontSide) {
+        return algStr.trim().split(/\s+/).filter(Boolean).map((m) => mapFace(m[0], frontSide) + m.slice(1));
+      }
+
+      function uMoveBetween(fromSide, toSide) {
+        const diff = (SIDES.indexOf(toSide) - SIDES.indexOf(fromSide) + 4) % 4;
+        if (diff === 0) return [];
+        if (diff === 1) return ["U'"];
+        if (diff === 2) return ['U2'];
+        return ['U'];
+      }
+
+      function solveBeginnerLBL(orientedState) {
+        const val = validateCubeState(orientedState);
+        if (!val.valid) return { ok: false, error: val.reason };
+
+        const centerColorToFace = {};
+        const faceToColorName = {};
+        for (let fi = 0; fi < 6; fi++) {
+          const f = FACES[fi];
+          const colKey = orientedState[fi * 9 + 4];
+          centerColorToFace[colKey] = f;
+          faceToColorName[f] = COLOR_DEFS[colKey].name;
+        }
+
+        let st = orientedState.map((c) => centerColorToFace[c]);
+        const steps = [];
+
+        function emit(movesList, meta) {
+          const moves = Array.isArray(movesList) ? movesList : movesList.trim().split(/\s+/).filter(Boolean);
+          if (!moves.length) return;
+          for (let i = 0; i < moves.length; i++) {
+            const m = moves[i];
+            st = applyMove(st, m);
+            steps.push({
+              move: m, stage: meta.stage, stageTitle: meta.stageTitle,
+              subGoal: meta.subGoal, algName: meta.algName || '',
+              algMoves: moves, algIndex: i, explanation: meta.explanation,
+            });
+          }
+        }
+
+        function findEdge(a, b) {
+          for (const spec of EDGE_SPECS) {
+            const c0 = st[spec.indices[0]], c1 = st[spec.indices[1]];
+            if (c0 === a && c1 === b) return { spec, faceOfA: spec.faces[0], faceOfB: spec.faces[1] };
+            if (c0 === b && c1 === a) return { spec, faceOfA: spec.faces[1], faceOfB: spec.faces[0] };
+          }
+          throw new Error(`Edge ${a}-${b} not found`);
+        }
+
+        function findCorner(a, b, c) {
+          const set = new Set([a, b, c]);
+          for (const spec of CORNER_SPECS) {
+            const cols = spec.indices.map((idx) => st[idx]);
+            if (set.has(cols[0]) && set.has(cols[1]) && set.has(cols[2])) {
+              const faceOf = {};
+              for (let i = 0; i < 3; i++) faceOf[cols[i]] = spec.faces[i];
+              return { spec, faceOf };
+            }
+          }
+          throw new Error(`Corner ${a}-${b}-${c} not found`);
+        }
+
+        const dName = faceToColorName['D'];
+        const uName = faceToColorName['U'];
+
+        
+        for (const targetSide of SIDES) {
+          let e = findEdge('D', targetSide);
+          if (e.faceOfA === 'D' && e.faceOfB === targetSide) continue;
+          const subGoal = `Place ${dName}-${faceToColorName[targetSide]} cross edge`;
+          const stageMeta = { stage: 1, stageTitle: `${dName} Cross`, subGoal };
+
+          if (!e.spec.faces.includes('U') && !e.spec.faces.includes('D') && e.spec.faces.includes(targetSide) && e.faceOfB === targetSide) {
+            const otherSide = e.spec.faces.find((f) => f !== targetSide);
+            const directMove = otherSide === rightOf(targetSide) ? targetSide : targetSide + "'";
+            emit([directMove], {
+              ...stageMeta, algName: 'Direct Cross Insert',
+              explanation: `The ${dName}-${faceToColorName[targetSide]} edge is one quarter-turn away from its bottom cross slot!`,
+            });
+            continue;
+          }
+
+          if (e.spec.faces.includes('D')) {
+            const curSide = e.spec.faces.find((f) => f !== 'D');
+            emit([curSide + '2'], {
+              ...stageMeta, algName: 'Lift to Top Layer',
+              explanation: `Bring the ${dName}-${faceToColorName[targetSide]} edge up to the top layer without disturbing the other bottom cross edges.`,
+            });
+            e = findEdge('D', targetSide);
+          }
+
+          if (!e.spec.faces.includes('U')) {
+            const [s1, s2] = e.spec.faces;
+            const upMove = s2 === rightOf(s1) ? s1 + "'" : s1;
+            const restoreMove = s2 === rightOf(s1) ? s1 : s1 + "'";
+            emit([upMove, 'U', restoreMove], {
+              ...stageMeta, algName: 'Extract Middle Edge',
+              explanation: `Lift the ${dName}-${faceToColorName[targetSide]} edge from the middle layer to the top, then restore any cross edge we temporarily moved.`,
+            });
+            e = findEdge('D', targetSide);
+          }
+
+          const curSide = e.spec.faces.find((f) => f !== 'U');
+          if (e.faceOfA === 'U') {
+            const align = uMoveBetween(curSide, targetSide);
+            if (align.length) {
+              emit(align, {
+                ...stageMeta, algName: 'Align with Side Center',
+                explanation: `Turn the top layer so the ${faceToColorName[targetSide]} sticker lines up directly above the ${faceToColorName[targetSide]} center.`,
+              });
+            }
+            emit([targetSide + '2'], {
+              ...stageMeta, algName: 'Drop into Cross',
+              explanation: `Spin the ${FACE_HUMAN_NAME[targetSide]} face 180° to drop the ${dName}-${faceToColorName[targetSide]} edge cleanly into the bottom cross.`,
+            });
+          } else {
+            const adj = rightOf(targetSide);
+            const align = uMoveBetween(curSide, adj);
+            if (align.length) {
+              emit(align, {
+                ...stageMeta, algName: 'Position Sideways',
+                explanation: `This cross edge is flipped, so we line it up beside its slot before swinging it down.`,
+              });
+            }
+            emit([adj + "'", targetSide, adj], {
+              ...stageMeta, algName: 'Flip & Insert Edge',
+              explanation: `Swing the flipped edge down into the cross and immediately restore the neighboring bottom cross edge.`,
+            });
+          }
+        }
+
+        
+        for (const s1 of SIDES) {
+          const s2 = rightOf(s1);
+          let c = findCorner('D', s1, s2);
+          if (c.faceOf['D'] === 'D' && c.faceOf[s1] === s1 && c.faceOf[s2] === s2) continue;
+          const subGoal = `Insert ${dName}-${faceToColorName[s1]}-${faceToColorName[s2]} corner`;
+          const stageMeta = { stage: 2, stageTitle: `${dName} Corners`, subGoal };
+
+          if (c.spec.faces.includes('D')) {
+            const curSides = c.spec.faces.filter((f) => f !== 'D');
+            const a1 = rightOf(curSides[0]) === curSides[1] ? curSides[0] : curSides[1];
+            const a2 = rightOf(a1);
+            emit([a2, 'U', a2 + "'", "U'"], {
+              ...stageMeta, algName: 'Right Trigger (Pop Out)',
+              explanation: `Pop this corner out of the bottom layer into the top layer while keeping the ${dName} Cross intact.`,
+            });
+            c = findCorner('D', s1, s2);
+          }
+
+          const curSides = c.spec.faces.filter((f) => f !== 'U');
+          const curA1 = rightOf(curSides[0]) === curSides[1] ? curSides[0] : curSides[1];
+          const align = uMoveBetween(curA1, s1);
+          if (align.length) {
+            emit(align, {
+              ...stageMeta, algName: 'Position Above Slot',
+              explanation: `Rotate the top layer so the corner sits directly above its matching bottom corner slot.`,
+            });
+            c = findCorner('D', s1, s2);
+          }
+
+          if (c.faceOf['D'] === s2) {
+            emit([s2, 'U', s2 + "'"], {
+              ...stageMeta, algName: '3-Move Right Insert',
+              explanation: `With ${dName} facing right, open the slot, slide the corner in, and close it in 3 clean moves.`,
+            });
+          } else if (c.faceOf['D'] === s1) {
+            emit([s1 + "'", "U'", s1], {
+              ...stageMeta, algName: '3-Move Front Insert',
+              explanation: `With ${dName} facing front, use the mirrored 3-move insert to drop the corner straight in.`,
+            });
+          } else {
+            emit([s2, 'U2', s2 + "'", "U'", s2, 'U', s2 + "'"], {
+              ...stageMeta, algName: 'Top-Facing Corner Insert',
+              explanation: `Because ${dName} faces straight up, first tip it sideways with a 180° top turn, then drop it in with the 3-move insert.`,
+            });
+          }
+        }
+
+        
+        for (const s1 of SIDES) {
+          const s2 = rightOf(s1);
+          let e = findEdge(s1, s2);
+          if (e.faceOfA === s1 && e.faceOfB === s2) continue;
+          const subGoal = `Insert ${faceToColorName[s1]}-${faceToColorName[s2]} middle edge`;
+          const stageMeta = { stage: 3, stageTitle: 'Middle Layer', subGoal };
+
+          if (!e.spec.faces.includes('U')) {
+            const [fA, fB] = e.spec.faces;
+            const a1 = rightOf(fA) === fB ? fA : fB;
+            const a2 = rightOf(a1);
+            emit(['U', a2, "U'", a2 + "'", "U'", a1 + "'", 'U', a1], {
+              ...stageMeta, algName: 'Free Trapped Middle Edge',
+              explanation: `This edge is stuck in the wrong middle slot (or flipped), so we swap a top edge in to pop it out.`,
+            });
+            e = findEdge(s1, s2);
+          }
+
+          const curSide = e.spec.faces.find((f) => f !== 'U');
+          if (e.faceOfA === curSide) {
+            const align = uMoveBetween(curSide, s1);
+            if (align.length) {
+              emit(align, {
+                ...stageMeta, algName: 'Match Side Center',
+                explanation: `Match the ${faceToColorName[s1]} sticker with its center to form an upside-down T.`,
+              });
+            }
+            emit(['U', s2, "U'", s2 + "'", "U'", s1 + "'", 'U', s1], {
+              ...stageMeta, algName: 'Middle Edge Right Insert',
+              explanation: `Move the edge away from its target, pair it with the corner below, and tuck both cleanly into the middle slot.`,
+            });
+          } else {
+            const align = uMoveBetween(curSide, s2);
+            if (align.length) {
+              emit(align, {
+                ...stageMeta, algName: 'Match Side Center',
+                explanation: `Match the ${faceToColorName[s2]} sticker with its center to form an upside-down T.`,
+              });
+            }
+            emit(["U'", s1 + "'", 'U', s1, 'U', s2, "U'", s2 + "'"], {
+              ...stageMeta, algName: 'Middle Edge Left Insert',
+              explanation: `Move the edge away to the right, pair it with the corner below, and tuck both into the left middle slot.`,
+            });
+          }
+        }
+
+        
+        {
+          const stageMeta = { stage: 4, stageTitle: `${uName} Cross` };
+          let guard = 0;
+          while (guard++ < 5) {
+            const good = {
+              F: st[faceIdx('U', 7)] === 'U', R: st[faceIdx('U', 5)] === 'U',
+              B: st[faceIdx('U', 1)] === 'U', L: st[faceIdx('U', 3)] === 'U',
+            };
+            const count = Object.values(good).filter(Boolean).length;
+            if (count === 4) break;
+            if (count === 0) {
+              emit(['F', 'R', 'U', "R'", "U'", "F'"], {
+                ...stageMeta, subGoal: 'Dot → L-shape', algName: "F (R U R' U') F'",
+                explanation: `No top edges show ${uName} yet (Dot). Apply the classic Cross algorithm once to build an L-shape.`,
+              });
+            } else if (good.L && good.R) {
+              emit(['F', 'R', 'U', "R'", "U'", "F'"], {
+                ...stageMeta, subGoal: `Horizontal Line → ${uName} Cross`, algName: "F (R U R' U') F'",
+                explanation: `With the ${uName} bar horizontal, one run of F R U R' U' F' completes the ${uName} Cross!`,
+              });
+            } else if (good.F && good.B) {
+              emit(mapAlg("F R U R' U' F'", 'R'), {
+                ...stageMeta, subGoal: `Line → ${uName} Cross`, algName: 'Cross Algorithm (Line)',
+                explanation: `Apply the Cross algorithm perpendicular to the ${uName} line to complete the cross in one go.`,
+              });
+            } else {
+              let frontSide = 'F';
+              for (const s of SIDES) if (good[oppOf(s)] && good[leftOf(s)]) { frontSide = s; break; }
+              emit(mapAlg("F R U R' U' F'", frontSide), {
+                ...stageMeta, subGoal: 'L-shape → Straight Line', algName: 'Cross Algorithm (L-Shape)',
+                explanation: `With the ${uName} L-shape tucked into the back-left (9 & 12 o'clock), run the Cross algorithm to turn it into a straight line.`,
+              });
+            }
+          }
+        }
+
+        
+        {
+          const stageMeta = { stage: 5, stageTitle: `Align ${uName} Edges` };
+          const countMatches = (stateObj) => {
+            const m = [];
+            if (stateObj[faceIdx('F', 1)] === 'F') m.push('F');
+            if (stateObj[faceIdx('R', 1)] === 'R') m.push('R');
+            if (stateObj[faceIdx('B', 1)] === 'B') m.push('B');
+            if (stateObj[faceIdx('L', 1)] === 'L') m.push('L');
+            return m;
+          };
+          const alignBestU = () => {
+            let bestMove = [], bestMatches = countMatches(st);
+            for (const mv of [[], ['U'], ["U'"], ['U2']]) {
+              let tmp = st;
+              for (const x of mv) tmp = applyMove(tmp, x);
+              const m = countMatches(tmp);
+              if (m.length > bestMatches.length) { bestMatches = m; bestMove = mv; }
+            }
+            if (bestMove.length) {
+              emit(bestMove, {
+                ...stageMeta, subGoal: 'Line up top edges with centers', algName: 'Align Top Layer',
+                explanation: `Rotate the top layer so as many ${uName} cross edges as possible match their side centers.`,
+              });
+            }
+            return countMatches(st);
+          };
+
+          let guard = 0;
+          while (guard++ < 4) {
+            const matched = alignBestU();
+            if (matched.length === 4) break;
+            if (matched.length === 2 && oppOf(matched[0]) === matched[1]) {
+              emit(['R', 'U', "R'", 'U', 'R', 'U2', "R'"], {
+                ...stageMeta, subGoal: 'Convert opposite match into adjacent match', algName: "Sune (R U R' U R U2 R')",
+                explanation: `Two opposite edges match. Run Sune once so we can rotate the top layer and get two adjacent matching edges.`,
+              });
+            } else {
+              let chosenFront = 'F';
+              for (const fs of SIDES) {
+                const alg = mapAlg("R U R' U R U2 R'", fs);
+                let tmp = st;
+                for (const x of alg) tmp = applyMove(tmp, x);
+                let solved4 = false;
+                for (const um of [[], ['U'], ["U'"], ['U2']]) {
+                  let t2 = tmp;
+                  for (const x of um) t2 = applyMove(t2, x);
+                  if (countMatches(t2).length === 4) { solved4 = true; break; }
+                }
+                if (solved4) { chosenFront = fs; break; }
+              }
+              emit(mapAlg("R U R' U R U2 R'", chosenFront), {
+                ...stageMeta, subGoal: 'Cycle remaining top edges into place', algName: 'Sune Edge Cycle',
+                explanation: `Keep the two matching edges safe in back-right and run Sune to cycle the remaining edges into their matching slots.`,
+              });
+            }
+          }
+        }
+
+        
+        {
+          const stageMeta = { stage: 6, stageTitle: `Position ${uName} Corners` };
+          const uCorners = CORNER_SPECS.slice(0, 4);
+          const isCornerInSpot = (spec) => {
+            const cols = new Set(spec.indices.map((i) => st[i]));
+            return spec.faces.every((f) => cols.has(f));
+          };
+
+          let guard = 0;
+          while (guard++ < 4) {
+            const goodSpecs = uCorners.filter(isCornerInSpot);
+            if (goodSpecs.length === 4) break;
+            if (goodSpecs.length >= 1) {
+              const good = goodSpecs[0];
+              let frontSide = 'F';
+              for (const fs of SIDES) {
+                if (good.faces.includes(fs) && good.faces.includes(rightOf(fs))) { frontSide = fs; break; }
+              }
+              emit(mapAlg("U R U' L' U R' U' L", frontSide), {
+                ...stageMeta, subGoal: 'Cycle the other 3 corners into place', algName: 'Niklas Corner Cycle',
+                explanation: `Hold the 1 correctly placed corner fixed and cycle the other 3 corners into their matching color slots.`,
+              });
+            } else {
+              emit(['U', 'R', "U'", "L'", 'U', "R'", "U'", 'L'], {
+                ...stageMeta, subGoal: 'Put one corner into its matching slot', algName: "Niklas (U R U' L' U R' U' L)",
+                explanation: `None of the top corners are in their home spot yet. Run the Corner Cycle once to land one corner in place.`,
+              });
+            }
+          }
+        }
+
+        
+        {
+          const stageMeta = { stage: 7, stageTitle: `Twist ${uName} Corners` };
+          const ufrSpec = CORNER_SPECS[0];
+          const allOriented = () => CORNER_SPECS.slice(0, 4).every((spec) => st[spec.indices[0]] === 'U');
+
+          if (!allOriented()) {
+            for (let i = 0; i < 4; i++) {
+              if (allOriented()) break;
+              let twists = 0;
+              while (st[ufrSpec.indices[0]] !== 'U' && twists < 6) {
+                emit(["R'", "D'", 'R', 'D'], {
+                  ...stageMeta, subGoal: `Twist front-right corner so ${uName} faces up`, algName: "Corner Twist (R' D' R D)",
+                  explanation: `Repeat R' D' R D until ${uName} faces up on the front-right corner. Trust the process — the bottom restores itself completely!`,
+                });
+                twists++;
+              }
+              if (!allOriented()) {
+                emit(['U'], {
+                  ...stageMeta, subGoal: 'Rotate top layer to next unsolved corner', algName: 'Top Layer Only (U)',
+                  explanation: `IMPORTANT: Turn ONLY the top layer (U) — don't rotate the whole cube — to bring the next twisted corner into front-right.`,
+                });
+              }
+            }
+          }
+
+          const fCol = st[faceIdx('F', 1)];
+          const auf = uMoveBetween('F', fCol);
+          if (auf.length) {
+            emit(auf, {
+              ...stageMeta, subGoal: 'Final alignment turn!', algName: 'Final Turn',
+              explanation: `One last turn of the top layer lines up every color — congratulations, your Rubik's Cube is solved!`,
+            });
+          }
+        }
+
+        if (!isSolved(st)) return { ok: false, error: 'Solver verification error: cube not solved.' };
+        return { ok: true, steps, dName, uName };
+      }
+
+      
+      
+      
+      
+      const CLASSIFIER_REF_RGB = {
+        W: [238, 238, 238],
+        Y: [245, 215, 25],
+        G: [20, 155, 72],
+        B: [18, 72, 180],
+        R: [205, 32, 26],   
+        O: [250, 118, 18],  
+      };
+
+      function rgbToHsv(r, g, b) {
+        const rn = r / 255, gn = g / 255, bn = b / 255;
+        const max = Math.max(rn, gn, bn), min = Math.min(rn, gn, bn);
+        const d = max - min;
+        let h = 0;
+        if (d > 1e-6) {
+          if (max === rn) h = ((gn - bn) / d) % 6;
+          else if (max === gn) h = (bn - rn) / d + 2;
+          else h = (rn - gn) / d + 4;
+          h *= 60;
+          if (h < 0) h += 360;
+        }
+        return [h, max > 1e-6 ? d / max : 0, max];
+      }
+
+      function hueDiff(h1, h2) {
+        const d = Math.abs(h1 - h2) % 360;
+        return d > 180 ? 360 - d : d;
+      }
+
+      function rgbToLab(r, g, b) {
+        let sr = r / 255, sg = g / 255, sb = b / 255;
+        sr = sr > 0.04045 ? Math.pow((sr + 0.055) / 1.055, 2.4) : sr / 12.92;
+        sg = sg > 0.04045 ? Math.pow((sg + 0.055) / 1.055, 2.4) : sg / 12.92;
+        sb = sb > 0.04045 ? Math.pow((sb + 0.055) / 1.055, 2.4) : sb / 12.92;
+
+        const x = (sr * 0.4124564 + sg * 0.3575761 + sb * 0.1804375) / 0.95047;
+        const y = (sr * 0.2126729 + sg * 0.7151522 + sb * 0.0721750) / 1.00000;
+        const z = (sr * 0.0193339 + sg * 0.1191920 + sb * 0.9503041) / 1.08883;
+
+        const f = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+        const fx = f(x), fy = f(y), fz = f(z);
+        return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+      }
+
+      function makeColorFeature(rgb) {
+        return { rgb, lab: rgbToLab(rgb[0], rgb[1], rgb[2]), hsv: rgbToHsv(rgb[0], rgb[1], rgb[2]) };
+      }
+
+      const REF_FEATURES = {};
+      for (const k of COLOR_KEYS) REF_FEATURES[k] = makeColorFeature(CLASSIFIER_REF_RGB[k]);
+
+      
+      function colorFeatureDist(f1, f2) {
+        const [L1, a1, b1] = f1.lab;
+        const [L2, a2, b2] = f2.lab;
+        const [h1, s1] = f1.hsv;
+        const [h2, s2] = f2.hsv;
+        const dLab = Math.hypot((L1 - L2) * 0.42, a1 - a2, b1 - b2);
+        const dHue = hueDiff(h1, h2) * Math.min(s1, s2) * 1.85;
+        const dSat = Math.abs(s1 - s2) * 55;
+        return dLab + dHue + dSat;
+      }
+
+      function applyWhiteBalance(rgb, whiteRgb) {
+        if (!whiteRgb) return rgb;
+        const meanW = (whiteRgb[0] + whiteRgb[1] + whiteRgb[2]) / 3;
+        if (meanW < 40) return rgb;
+        const gR = Math.min(1.8, Math.max(0.55, 238 / Math.max(20, whiteRgb[0])));
+        const gG = Math.min(1.8, Math.max(0.55, 238 / Math.max(20, whiteRgb[1])));
+        const gB = Math.min(1.8, Math.max(0.55, 238 / Math.max(20, whiteRgb[2])));
+        return [
+          Math.min(255, Math.round(rgb[0] * gR)),
+          Math.min(255, Math.round(rgb[1] * gG)),
+          Math.min(255, Math.round(rgb[2] * gB)),
+        ];
+      }
+
+      
+      function getPartialWhiteRgb() {
+        const uCenter = sampledRGBs[4];
+        if (!uCenter) return null;
+        const [, s, v] = rgbToHsv(uCenter[0], uCenter[1], uCenter[2]);
+        return (s < 0.38 && v > 0.32) ? uCenter : null;
+      }
+
+      
+      
+      function calibrateFrom6Centers() {
+        const centerRgbs = [];
+        for (let fi = 0; fi < 6; fi++) {
+          const rgb = sampledRGBs[fi * 9 + 4];
+          if (!rgb) return null;
+          centerRgbs.push(rgb);
+        }
+
+        
+        let whiteIdx = 0, bestWhiteScore = Infinity;
+        for (let i = 0; i < 6; i++) {
+          const [, s, v] = rgbToHsv(...centerRgbs[i]);
+          const score = s * 2.5 - v;
+          if (score < bestWhiteScore) { bestWhiteScore = score; whiteIdx = i; }
+        }
+        const whiteRgb = centerRgbs[whiteIdx];
+        const wbFeatures = centerRgbs.map((rgb) => makeColorFeature(applyWhiteBalance(rgb, whiteRgb)));
+
+        const cost = wbFeatures.map((feat) => COLOR_KEYS.map((k) => colorFeatureDist(feat, REF_FEATURES[k])));
+        let bestPerm = null, bestTotal = Infinity;
+        const used = new Array(6).fill(false);
+        const cur = new Array(6);
+
+        function dfs(i, acc) {
+          if (acc >= bestTotal) return;
+          if (i === 6) { bestTotal = acc; bestPerm = cur.slice(); return; }
+          for (let c = 0; c < 6; c++) {
+            if (!used[c]) {
+              used[c] = true; cur[i] = c;
+              dfs(i + 1, acc + cost[i][c]);
+              used[c] = false;
+            }
+          }
+        }
+        dfs(0, 0);
+
+        const assignedKeys = bestPerm.map((c) => COLOR_KEYS[c]);
+        const prototypes = {};
+        for (let i = 0; i < 6; i++) prototypes[assignedKeys[i]] = wbFeatures[i];
+        return { assignedKeys, whiteRgb, prototypes };
+      }
+
+      function classifyRGB(rgb, cal = null) {
+        const whiteRgb = cal ? cal.whiteRgb : getPartialWhiteRgb();
+        const prototypes = cal ? cal.prototypes : REF_FEATURES;
+        const feat = makeColorFeature(applyWhiteBalance(rgb, whiteRgb));
+        let bestKey = 'W', bestDist = Infinity;
+        for (const [k, proto] of Object.entries(prototypes)) {
+          const d = colorFeatureDist(feat, proto);
+          if (d < bestDist) { bestDist = d; bestKey = k; }
+        }
+        return bestKey;
+      }
+
+      function autoBalanceFromSamples() {
+        const cal = calibrateFrom6Centers();
+        if (cal) {
+          
+          for (let fi = 0; fi < 6; fi++) editorState[fi * 9 + 4] = cal.assignedKeys[fi];
+        }
+
+        const uniqueCenters = new Set(FACES.map((_, fi) => editorState[fi * 9 + 4]));
+        if (uniqueCenters.size !== 6) return;
+
+        const whiteRgb = cal ? cal.whiteRgb : getPartialWhiteRgb();
+        const prototypes = cal ? cal.prototypes : REF_FEATURES;
+
+        const nonCenters = [];
+        for (let i = 0; i < 54; i++) {
+          if (i % 9 === 4 || !sampledRGBs[i]) continue;
+          const feat = makeColorFeature(applyWhiteBalance(sampledRGBs[i], whiteRgb));
+          const dists = {};
+          for (const k of uniqueCenters) dists[k] = colorFeatureDist(feat, prototypes[k]);
+          nonCenters.push({ idx: i, dists });
+        }
+        if (!nonCenters.length) return;
+
+        for (const item of nonCenters) {
+          let bestK = null, bestD = Infinity;
+          for (const [k, d] of Object.entries(item.dists)) {
+            if (d < bestD) { bestD = d; bestK = k; }
+          }
+          editorState[item.idx] = bestK;
+        }
+
+        if (nonCenters.length === 48) {
+          const counts = {};
+          for (const k of uniqueCenters) counts[k] = 1;
+          for (const item of nonCenters) counts[editorState[item.idx]]++;
+
+          for (let iter = 0; iter < 48; iter++) {
+            const over = Object.keys(counts).filter((k) => counts[k] > 9);
+            const under = Object.keys(counts).filter((k) => counts[k] < 9);
+            if (!over.length || !under.length) break;
+
+            let bestMove = null, bestPenalty = Infinity;
+            for (const item of nonCenters) {
+              const cur = editorState[item.idx];
+              if (!over.includes(cur)) continue;
+              for (const target of under) {
+                const penalty = item.dists[target] - item.dists[cur];
+                if (penalty < bestPenalty) { bestPenalty = penalty; bestMove = { item, from: cur, to: target }; }
+              }
+            }
+            if (!bestMove) break;
+            editorState[bestMove.item.idx] = bestMove.to;
+            counts[bestMove.from]--;
+            counts[bestMove.to]++;
+          }
+        }
+      }
+
+      
+      
+      
+      const canvasContainer = document.getElementById('canvas-container');
+      const faceLabelsLayer = document.getElementById('face-labels-layer');
+      if (!canvasContainer) throw new Error('Missing #canvas-container');
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 100);
+      const HOME_CAM_DIR = new THREE.Vector3(5.6, 4.4, 6.4).normalize();
+
+      function getTargetCameraDistance() {
+        const w = window.innerWidth;
+        const h = Math.max(1, window.innerHeight);
+        const aspect = w / h;
+        if (h <= 500 && aspect > 1.2) return 10.4; 
+        if (aspect < 1) {
+          
+          return Math.min(15.2, Math.max(11.0, 8.2 / Math.max(aspect, 0.44)));
+        }
+        return w < 960 ? 10.6 : 9.4;
+      }
+
+      function getTargetCameraOffsetY() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        
+        if (appMode === 'tutor' && w < 960 && h > 500) {
+          return -0.78;
+        }
+        return 0;
+      }
+
+      function getHomeCamPos() {
+        const targetY = getTargetCameraOffsetY();
+        return HOME_CAM_DIR.clone().multiplyScalar(getTargetCameraDistance()).add(new THREE.Vector3(0, targetY, 0));
+      }
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.toneMapping = THREE.NeutralToneMapping;
       renderer.toneMappingExposure = 1.08;
       renderer.outputColorSpace = THREE.SRGBColorSpace;
-      container.appendChild(renderer.domElement);
+      canvasContainer.appendChild(renderer.domElement);
 
-      
       const pmremGenerator = new THREE.PMREMGenerator(renderer);
       const envRT = pmremGenerator.fromScene(new RoomEnvironment(), 0.04);
       scene.environment = envRT.texture;
       scene.environmentIntensity = 0.55;
       pmremGenerator.dispose();
 
-      
-      const ambientLight = new THREE.AmbientLight(0xffffff, 0.35);
-      scene.add(ambientLight);
-
+      scene.add(new THREE.AmbientLight(0xffffff, 0.38));
       const keyLight = new THREE.DirectionalLight(0xfffcf5, 1.35);
       keyLight.position.set(6, 9, 7);
       scene.add(keyLight);
-
       const fillLight = new THREE.DirectionalLight(0xdbe8ff, 0.65);
       fillLight.position.set(-7, -4, -6);
       scene.add(fillLight);
-
       const rimLight = new THREE.DirectionalLight(0xffffff, 0.45);
       rimLight.position.set(-4, 6, -7);
       scene.add(rimLight);
 
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.08;
+      controls.enablePan = false;
+      controls.rotateSpeed = 0.78;
+      controls.zoomSpeed = 0.85;
+      controls.minDistance = 5.0;
+      controls.maxDistance = 18.0;
+
+      let camTargetDir = null;
+      controls.addEventListener('start', () => { camTargetDir = null; });
+
+      let appMode = 'scan';
+      camera.position.copy(getHomeCamPos());
+      controls.target.set(0, getTargetCameraOffsetY(), 0);
+      controls.update();
+
       
-      
-      
+      const CUBIE_SIZE = 0.945, CUBIE_RADIUS = 0.085, HALF_CUBIE = CUBIE_SIZE / 2;
       const cubeGroup = new THREE.Group();
       scene.add(cubeGroup);
-
       const pivot = new THREE.Group();
       cubeGroup.add(pivot);
 
-      
-      const coreMesh = new THREE.Mesh(
+      cubeGroup.add(new THREE.Mesh(
         new THREE.SphereGeometry(1.36, 24, 24),
-        new THREE.MeshStandardMaterial({
-          color: CORE_COLOR,
-          roughness: 0.85,
-          metalness: 0.05,
-        })
-      );
-      cubeGroup.add(coreMesh);
+        new THREE.MeshStandardMaterial({ color: 0x0b0c10, roughness: 0.85, metalness: 0.05 })
+      ));
 
-      const cubieBodyGeo = new RoundedBoxGeometry(
-        CUBIE_SIZE,
-        CUBIE_SIZE,
-        CUBIE_SIZE,
-        4,
-        CUBIE_RADIUS
-      );
-
-      const cubieBodyMat = new THREE.MeshStandardMaterial({
-        color: BODY_COLOR,
-        roughness: 0.38,
-        metalness: 0.08,
-      });
+      const cubieBodyGeo = new RoundedBoxGeometry(CUBIE_SIZE, CUBIE_SIZE, CUBIE_SIZE, 4, CUBIE_RADIUS);
+      const cubieBodyMat = new THREE.MeshStandardMaterial({ color: 0x13151a, roughness: 0.38, metalness: 0.08 });
 
       function createStickerGeometry() {
-        const size = 0.76;
-        const r = 0.095;
-        const half = size / 2;
+        const size = 0.76, r = 0.095, half = size / 2;
         const shape = new THREE.Shape();
         shape.moveTo(-half + r, -half);
         shape.lineTo(half - r, -half);
@@ -176,178 +1091,98 @@ Reset</button></div><div class=hint>Drag a face to turn · Drag background (or r
         shape.quadraticCurveTo(-half, half, -half, half - r);
         shape.lineTo(-half, -half + r);
         shape.quadraticCurveTo(-half, -half, -half + r, -half);
-
         const geo = new THREE.ExtrudeGeometry(shape, {
-          depth: 0.010,
-          bevelEnabled: true,
-          bevelThickness: 0.008,
-          bevelSize: 0.008,
-          bevelSegments: 2,
+          depth: 0.010, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.008, bevelSegments: 2,
         });
         geo.computeVertexNormals();
         return geo;
       }
 
       const stickerGeo = createStickerGeometry();
-
       const stickerMaterials = {};
-      for (const [key, hex] of Object.entries(COLORS)) {
-        stickerMaterials[key] = new THREE.MeshPhysicalMaterial({
-          color: hex,
-          roughness: 0.24,
-          metalness: 0.02,
-          clearcoat: 0.45,
-          clearcoatRoughness: 0.18,
+      for (const k of COLOR_KEYS) {
+        stickerMaterials[k] = new THREE.MeshPhysicalMaterial({
+          color: COLOR_DEFS[k].num, roughness: 0.24, metalness: 0.02,
+          clearcoat: 0.45, clearcoatRoughness: 0.18,
         });
       }
 
-      const FACE_CONFIGS = [
-        { key: 'R', axis: 'x', val:  1, pos: [ HALF_CUBIE, 0, 0], rot: [0,  Math.PI / 2, 0] },
-        { key: 'L', axis: 'x', val: -1, pos: [-HALF_CUBIE, 0, 0], rot: [0, -Math.PI / 2, 0] },
-        { key: 'U', axis: 'y', val:  1, pos: [0,  HALF_CUBIE, 0], rot: [-Math.PI / 2, 0, 0] },
-        { key: 'D', axis: 'y', val: -1, pos: [0, -HALF_CUBIE, 0], rot: [ Math.PI / 2, 0, 0] },
-        { key: 'F', axis: 'z', val:  1, pos: [0, 0,  HALF_CUBIE], rot: [0, 0, 0] },
-        { key: 'B', axis: 'z', val: -1, pos: [0, 0, -HALF_CUBIE], rot: [0, Math.PI, 0] },
+      const FACE_MESH_CONFIGS = [
+        { face: 'R', axis: 'x', val:  1, pos: [ HALF_CUBIE, 0, 0], rot: [0,  Math.PI / 2, 0] },
+        { face: 'L', axis: 'x', val: -1, pos: [-HALF_CUBIE, 0, 0], rot: [0, -Math.PI / 2, 0] },
+        { face: 'U', axis: 'y', val:  1, pos: [0,  HALF_CUBIE, 0], rot: [-Math.PI / 2, 0, 0] },
+        { face: 'D', axis: 'y', val: -1, pos: [0, -HALF_CUBIE, 0], rot: [ Math.PI / 2, 0, 0] },
+        { face: 'F', axis: 'z', val:  1, pos: [0, 0,  HALF_CUBIE], rot: [0, 0, 0] },
+        { face: 'B', axis: 'z', val: -1, pos: [0, 0, -HALF_CUBIE], rot: [0, Math.PI, 0] },
       ];
 
       const cubies = [];
-      const pickables = [];
-      const stickers = [];
-
+      const stickerMeshByLinearIndex = new Array(54);
       for (let x = -1; x <= 1; x++) {
         for (let y = -1; y <= 1; y++) {
           for (let z = -1; z <= 1; z++) {
             if (x === 0 && y === 0 && z === 0) continue;
-
             const cubie = new THREE.Group();
             cubie.position.set(x, y, z);
-            cubie.userData = {
-              initialPos: { x, y, z },
-              pos: { x, y, z },
-            };
-
-            const bodyMesh = new THREE.Mesh(cubieBodyGeo, cubieBodyMat);
-            bodyMesh.userData = { cubie, isSticker: false };
-            cubie.add(bodyMesh);
-            pickables.push(bodyMesh);
-
+            cubie.userData = { initialPos: { x, y, z }, pos: { x, y, z } };
+            cubie.add(new THREE.Mesh(cubieBodyGeo, cubieBodyMat));
             const coords = { x, y, z };
-            for (const fc of FACE_CONFIGS) {
+            for (const fc of FACE_MESH_CONFIGS) {
               if (coords[fc.axis] === fc.val) {
-                const sticker = new THREE.Mesh(stickerGeo, stickerMaterials[fc.key]);
+                const sticker = new THREE.Mesh(stickerGeo, stickerMaterials['W']);
                 sticker.position.set(fc.pos[0], fc.pos[1], fc.pos[2]);
                 sticker.rotation.set(fc.rot[0], fc.rot[1], fc.rot[2]);
-                sticker.userData = {
-                  cubie,
-                  isSticker: true,
-                  colorKey: fc.key,
-                };
                 cubie.add(sticker);
-                pickables.push(sticker);
-                stickers.push(sticker);
+                stickerMeshByLinearIndex[getStickerIndexAt([x, y, z], fc.face)] = sticker;
               }
             }
-
             cubeGroup.add(cubie);
             cubies.push(cubie);
           }
         }
       }
 
-      
-      
-      
-      let state = STATE.IDLE;
-      let moveHistory = [];
-      let hasBeenScrambledOrMoved = false;
-      let resetPulse = 0;
-
-      const btnScramble = document.getElementById('btn-scramble');
-      const btnUndo = document.getElementById('btn-undo');
-      const btnReset = document.getElementById('btn-reset');
-      const moveCountEl = document.getElementById('move-count');
-      const solvedBadgeEl = document.getElementById('solved-badge');
-
-      function updateUI() {
-        const locked = state !== STATE.IDLE;
-        if (btnScramble) btnScramble.disabled = locked;
-        if (btnReset) btnReset.disabled = locked;
-        if (btnUndo) btnUndo.disabled = locked || moveHistory.length === 0;
-
-        if (moveCountEl) {
-          const count = moveHistory.length;
-          moveCountEl.textContent = count === 1 ? '1 move' : `${count} moves`;
-        }
-
-        if (solvedBadgeEl) {
-          const solved = !locked && hasBeenScrambledOrMoved && isCubeSolved();
-          solvedBadgeEl.classList.toggle('visible', solved);
-        }
-      }
-
-      const _stickerNormal = new THREE.Vector3();
-      const _normalMat = new THREE.Matrix3();
-
-      function isCubeSolved() {
-        const faceColors = {
-          '+x': null, '-x': null,
-          '+y': null, '-y': null,
-          '+z': null, '-z': null,
-        };
-        cubeGroup.updateMatrixWorld(true);
-
-        for (const sticker of stickers) {
-          _normalMat.getNormalMatrix(sticker.matrixWorld);
-          _stickerNormal.set(0, 0, 1).applyMatrix3(_normalMat).normalize();
-
-          const ax = Math.abs(_stickerNormal.x);
-          const ay = Math.abs(_stickerNormal.y);
-          const az = Math.abs(_stickerNormal.z);
-
-          let faceKey;
-          if (ax >= ay && ax >= az) {
-            faceKey = _stickerNormal.x > 0 ? '+x' : '-x';
-          } else if (ay >= ax && ay >= az) {
-            faceKey = _stickerNormal.y > 0 ? '+y' : '-y';
-          } else {
-            faceKey = _stickerNormal.z > 0 ? '+z' : '-z';
-          }
-
-          const expected = faceColors[faceKey];
-          if (expected === null) {
-            faceColors[faceKey] = sticker.userData.colorKey;
-          } else if (expected !== sticker.userData.colorKey) {
-            return false;
-          }
-        }
-        return true;
-      }
-
-      
-      
-      
       let activeSliceCubies = [];
+      let activeAnim = null;
       const _snapMatrix = new THREE.Matrix4();
+
+      function applyStateTo3DCube(state54) {
+        if (activeSliceCubies.length) {
+          for (const c of activeSliceCubies) cubeGroup.attach(c);
+          activeSliceCubies = [];
+        }
+        activeAnim = null;
+        pivot.rotation.set(0, 0, 0);
+        pivot.updateMatrixWorld(true);
+
+        for (const cubie of cubies) {
+          const { x, y, z } = cubie.userData.initialPos;
+          cubeGroup.add(cubie);
+          cubie.position.set(x, y, z);
+          cubie.quaternion.identity();
+          cubie.rotation.set(0, 0, 0);
+          cubie.scale.set(1, 1, 1);
+          cubie.userData.pos = { x, y, z };
+        }
+        for (let i = 0; i < 54; i++) {
+          stickerMeshByLinearIndex[i].material = stickerMaterials[state54[i] || 'W'];
+        }
+      }
 
       function attachSliceToPivot(axis, layer) {
         pivot.position.set(0, 0, 0);
         pivot.rotation.set(0, 0, 0);
         pivot.scale.set(1, 1, 1);
         pivot.updateMatrixWorld(true);
-
         activeSliceCubies = cubies.filter((c) => c.userData.pos[axis] === layer);
-        for (const cubie of activeSliceCubies) {
-          pivot.attach(cubie);
-        }
+        for (const c of activeSliceCubies) pivot.attach(c);
       }
 
       function detachAndSnapSlice(axis, targetQuarterTurns) {
         pivot.rotation[axis] = targetQuarterTurns * (Math.PI / 2);
         pivot.updateMatrixWorld(true);
-
         for (const cubie of activeSliceCubies) {
           cubeGroup.attach(cubie);
-
           cubie.position.x = Math.round(cubie.position.x);
           cubie.position.y = Math.round(cubie.position.y);
           cubie.position.z = Math.round(cubie.position.z);
@@ -367,534 +1202,1311 @@ Reset</button></div><div class=hint>Drag a face to turn · Drag background (or r
           cubie.rotation.setFromQuaternion(cubie.quaternion);
           cubie.scale.set(1, 1, 1);
         }
-
         activeSliceCubies = [];
         pivot.rotation.set(0, 0, 0);
         pivot.updateMatrixWorld(true);
       }
 
-      
-      
-      
-      let activeAnim = null;
-      let queuedMoves = [];
-
-      function easeOutCubic(t) {
-        return 1 - Math.pow(1 - t, 3);
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
       }
 
-      function easeInOutQuad(t) {
-        return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-      }
-
-      function startAnimation({
-        axis,
-        layer,
-        startAngle,
-        targetQuarterTurns,
-        duration,
-        recordMove,
-        alreadyAttached = false,
-        easing = easeOutCubic,
-      }) {
-        resetPulse = 0;
-        cubeGroup.scale.setScalar(1);
-        state = STATE.ANIMATING;
-
-        if (!alreadyAttached) {
-          attachSliceToPivot(axis, layer);
-          pivot.rotation[axis] = startAngle;
-        }
-
+      function animateMoveOn3D(move, durationMs, onDone) {
+        const spec = parseMoveSpec(move);
+        attachSliceToPivot(spec.axis, spec.layer);
         activeAnim = {
-          axis,
-          layer,
-          startAngle,
-          targetAngle: targetQuarterTurns * (Math.PI / 2),
-          targetQuarterTurns,
-          duration: Math.max(duration, 40),
+          axis: spec.axis,
+          targetQuarterTurns: spec.threeQuarterTurns,
+          targetAngle: spec.threeQuarterTurns * (Math.PI / 2),
+          duration: Math.max(80, durationMs),
           startTime: performance.now(),
-          recordMove,
-          easing,
-        };
-        updateUI();
-      }
-
-      function pumpMoveQueue() {
-        if (queuedMoves.length === 0) {
-          state = STATE.IDLE;
-          updateUI();
-          return;
-        }
-
-        const next = queuedMoves.shift();
-        startAnimation({
-          axis: next.axis,
-          layer: next.layer,
-          startAngle: 0,
-          targetQuarterTurns: next.dir,
-          duration: next.duration,
-          recordMove: next.recordMove,
-          alreadyAttached: false,
-          easing: next.easing || easeInOutQuad,
-        });
-      }
-
-      function stepAnimation(now) {
-        if (!activeAnim) return;
-
-        const elapsed = now - activeAnim.startTime;
-        const t = Math.min(1, elapsed / activeAnim.duration);
-        const eased = activeAnim.easing(t);
-
-        pivot.rotation[activeAnim.axis] =
-          activeAnim.startAngle + (activeAnim.targetAngle - activeAnim.startAngle) * eased;
-
-        if (t >= 1) {
-          const finished = activeAnim;
-          activeAnim = null;
-
-          detachAndSnapSlice(finished.axis, finished.targetQuarterTurns);
-
-          if (finished.recordMove && finished.targetQuarterTurns !== 0) {
-            moveHistory.push({
-              axis: finished.axis,
-              layer: finished.layer,
-              dir: finished.targetQuarterTurns,
-            });
-            hasBeenScrambledOrMoved = true;
-          }
-
-          pumpMoveQueue();
-        }
-      }
-
-      
-      
-      
-      const raycaster = new THREE.Raycaster();
-      const pointerNDC = new THREE.Vector2();
-
-      const drag = {
-        pointerId: null,
-        cubie: null,
-        hitPoint: new THREE.Vector3(),
-        faceNormal: new THREE.Vector3(),
-        startX: 0,
-        startY: 0,
-        locked: false,
-        axis: null,
-        layer: 0,
-        axisSign: 1,
-        screenDir: new THREE.Vector2(),
-        pixelsPerUnit: 100,
-        currentAngle: 0,
-        lastAngle: 0,
-        lastTime: 0,
-        velocity: 0,
-      };
-
-      function getCanvasPoint(clientX, clientY) {
-        const rect = renderer.domElement.getBoundingClientRect();
-        return {
-          x: clientX - rect.left,
-          y: clientY - rect.top,
-          width: rect.width,
-          height: rect.height,
+          onDone,
         };
       }
 
-      function projectWorldToScreen(worldVec, width, height) {
-        const v = worldVec.clone().project(camera);
-        return new THREE.Vector2(
-          (v.x * 0.5 + 0.5) * width,
-          (-v.y * 0.5 + 0.5) * height
-        );
-      }
+      
+      const arrowRoot = new THREE.Group();
+      scene.add(arrowRoot);
 
-      function raycastCube(clientX, clientY) {
-        const pt = getCanvasPoint(clientX, clientY);
-        pointerNDC.x = (pt.x / pt.width) * 2 - 1;
-        pointerNDC.y = -(pt.y / pt.height) * 2 + 1;
-        raycaster.setFromCamera(pointerNDC, camera);
-        const hits = raycaster.intersectObjects(pickables, false);
-        return hits.length > 0 ? hits[0] : null;
-      }
+      const arrowMatMain = new THREE.MeshStandardMaterial({
+        color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.75,
+        roughness: 0.25, metalness: 0.1, transparent: true, opacity: 0.95,
+      });
 
-      function snapVectorToCardinal(v) {
-        const ax = Math.abs(v.x);
-        const ay = Math.abs(v.y);
-        const az = Math.abs(v.z);
-        if (ax >= ay && ax >= az) return new THREE.Vector3(Math.sign(v.x), 0, 0);
-        if (ay >= ax && ay >= az) return new THREE.Vector3(0, Math.sign(v.y), 0);
-        return new THREE.Vector3(0, 0, Math.sign(v.z));
-      }
+      const arrowMatHalo = new THREE.MeshStandardMaterial({
+        color: 0xfef08a, emissive: 0xfacc15, emissiveIntensity: 0.65,
+        roughness: 0.3, metalness: 0.1, transparent: true, opacity: 0.92,
+      });
 
-      function getCardinalFaceNormal(hit) {
-        const normalMat = new THREE.Matrix3().getNormalMatrix(hit.object.matrixWorld);
-
-        if (hit.object.userData.isSticker) {
-          const n = new THREE.Vector3(0, 0, 1).applyMatrix3(normalMat).normalize();
-          return snapVectorToCardinal(n);
+      function clearArrow() {
+        while (arrowRoot.children.length > 0) {
+          const ch = arrowRoot.children.pop();
+          ch.traverse((o) => { if (o.geometry) o.geometry.dispose(); });
         }
-
-        const rawNormal = hit.face.normal.clone().applyMatrix3(normalMat).normalize();
-        const p = hit.point;
-        const outerThreshold = 1.32;
-        const candidates = [];
-
-        if (Math.abs(p.x) > outerThreshold) candidates.push({ axis: 'x', sign: Math.sign(p.x), score: Math.abs(rawNormal.x) });
-        if (Math.abs(p.y) > outerThreshold) candidates.push({ axis: 'y', sign: Math.sign(p.y), score: Math.abs(rawNormal.y) });
-        if (Math.abs(p.z) > outerThreshold) candidates.push({ axis: 'z', sign: Math.sign(p.z), score: Math.abs(rawNormal.z) });
-
-        if (candidates.length > 0) {
-          candidates.sort((a, b) => b.score - a.score);
-          const best = candidates[0];
-          const v = new THREE.Vector3();
-          v[best.axis] = best.sign;
-          return v;
-        }
-
-        return snapVectorToCardinal(rawNormal);
+        arrowRoot.visible = false;
       }
 
-      function getFaceTangents(normal) {
-        if (Math.abs(normal.x) > 0.5) {
-          return [new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)];
-        }
-        if (Math.abs(normal.y) > 0.5) {
-          return [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 1)];
-        }
-        return [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0)];
-      }
+      function showMoveArrow(move) {
+        clearArrow();
+        if (!move) return;
+        const spec = parseMoveSpec(move);
+        const isDouble = spec.mod === '2';
+        const rotSign = Math.sign(spec.threeQuarterTurns);
 
-      let isOrbiting = false;
+        arrowRoot.rotation.set(0, 0, 0);
+        if (spec.axis === 'x') arrowRoot.rotation.y = Math.PI / 2;
+        else if (spec.axis === 'y') arrowRoot.rotation.x = -Math.PI / 2;
 
-      function resetDragState() {
-        drag.pointerId = null;
-        drag.cubie = null;
-        drag.locked = false;
-        drag.axis = null;
-        drag.layer = 0;
-        drag.currentAngle = 0;
-        drag.velocity = 0;
-      }
+        const mat = isDouble ? arrowMatHalo : arrowMatMain;
 
-      function onPointerDown(e) {
-        if (state === STATE.DRAGGING && drag.pointerId !== e.pointerId) {
-          if (!drag.locked) {
-            resetDragState();
-            controls.enabled = true;
+        function addCurvedArc(radius, zOff, startTheta, arcSpan, tubeR, headR, headH) {
+          const segs = 28;
+          const pts = [];
+          const endTheta = startTheta + rotSign * arcSpan;
+          for (let i = 0; i <= segs; i++) {
+            const th = startTheta + (endTheta - startTheta) * (i / segs);
+            pts.push(new THREE.Vector3(Math.cos(th) * radius, Math.sin(th) * radius, zOff));
           }
-          return;
-        }
+          const curve = new THREE.CatmullRomCurve3(pts);
+          arrowRoot.add(new THREE.Mesh(new THREE.TubeGeometry(curve, segs, tubeR, 10, false), mat));
 
-        const isPrimaryNoShift = e.button === 0 && !e.shiftKey;
-        if (!isPrimaryNoShift) {
-          isOrbiting = true;
-          return;
+          const headMesh = new THREE.Mesh(new THREE.ConeGeometry(headR, headH, 16), mat);
+          const tangent = new THREE.Vector3(-rotSign * Math.sin(endTheta), rotSign * Math.cos(endTheta), 0).normalize();
+          headMesh.position.set(Math.cos(endTheta) * radius, Math.sin(endTheta) * radius, zOff)
+            .addScaledVector(tangent, headH * 0.25);
+          headMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tangent);
+          arrowRoot.add(headMesh);
         }
 
         
-        if (state !== STATE.IDLE) {
-          return;
-        }
+        
+        const rimSpan = isDouble ? Math.PI * 0.62 : Math.PI * 0.42;
+        const zRim = spec.layer * 1.02;
+        
+        
+        
+        
+        const visibleCenter = spec.axis === 'z' ? Math.PI * 0.40 : spec.axis === 'x' ? Math.PI * 0.75 : Math.PI * 0.27;
+        const start1 = visibleCenter - rotSign * (rimSpan * 0.5);
+        addCurvedArc(2.24, zRim, start1, rimSpan, 0.056, 0.155, 0.34);
+        addCurvedArc(2.24, zRim, start1 + Math.PI, rimSpan * 0.85, 0.042, 0.125, 0.26);
 
-        const hit = raycastCube(e.clientX, e.clientY);
-        if (!hit) {
-          isOrbiting = true;
-          renderer.domElement.style.cursor = 'grabbing';
-          return;
-        }
+        const faceSpan = isDouble ? Math.PI * 1.15 : Math.PI * 0.65;
+        const zFace = spec.layer * 1.66;
+        addCurvedArc(0.76, zFace, Math.PI * 0.35, faceSpan, 0.045, 0.13, 0.26);
 
-        resetPulse = 0;
-        cubeGroup.scale.setScalar(1);
-        controls.enabled = false;
-        state = STATE.DRAGGING;
-
-        drag.pointerId = e.pointerId;
-        drag.cubie = hit.object.userData.cubie;
-        drag.hitPoint.copy(hit.point);
-        drag.faceNormal.copy(getCardinalFaceNormal(hit));
-        drag.startX = e.clientX;
-        drag.startY = e.clientY;
-        drag.locked = false;
-        drag.currentAngle = 0;
-        drag.lastAngle = 0;
-        drag.lastTime = performance.now();
-        drag.velocity = 0;
-
-        renderer.domElement.setPointerCapture(e.pointerId);
-        renderer.domElement.style.cursor = 'grabbing';
-        updateUI();
-      }
-
-      function onPointerMove(e) {
-        if (state === STATE.DRAGGING) {
-          if (e.pointerId !== drag.pointerId) return;
-
-          const dx = e.clientX - drag.startX;
-          const dy = e.clientY - drag.startY;
-          const dist = Math.hypot(dx, dy);
-
-          if (!drag.locked) {
-            if (dist < DRAG_THRESHOLD_PX) return;
-
-            const rect = renderer.domElement.getBoundingClientRect();
-            const [t1, t2] = getFaceTangents(drag.faceNormal);
-
-            const p0 = projectWorldToScreen(drag.hitPoint, rect.width, rect.height);
-            const v1 = projectWorldToScreen(drag.hitPoint.clone().add(t1), rect.width, rect.height).sub(p0);
-            const v2 = projectWorldToScreen(drag.hitPoint.clone().add(t2), rect.width, rect.height).sub(p0);
-
-            const len1 = v1.length();
-            const len2 = v2.length();
-            if (len1 < 1e-3 && len2 < 1e-3) return;
-
-            const u1 = len1 > 1e-3 ? v1.clone().divideScalar(len1) : new THREE.Vector2(0, 0);
-            const u2 = len2 > 1e-3 ? v2.clone().divideScalar(len2) : new THREE.Vector2(0, 0);
-
-            const deltaVec = new THREE.Vector2(dx, dy);
-            const dot1 = Math.abs(deltaVec.dot(u1));
-            const dot2 = Math.abs(deltaVec.dot(u2));
-
-            const chosenTangent = dot1 >= dot2 ? t1 : t2;
-            const chosenUnit = dot1 >= dot2 ? u1 : u2;
-            const chosenPixels = dot1 >= dot2 ? len1 : len2;
-
-            const rotVec = drag.faceNormal.clone().cross(chosenTangent);
-            let axisName = 'x';
-            let axisSign = 1;
-            if (Math.abs(rotVec.x) > 0.5) {
-              axisName = 'x';
-              axisSign = Math.sign(rotVec.x);
-            } else if (Math.abs(rotVec.y) > 0.5) {
-              axisName = 'y';
-              axisSign = Math.sign(rotVec.y);
-            } else {
-              axisName = 'z';
-              axisSign = Math.sign(rotVec.z);
-            }
-
-            drag.locked = true;
-            drag.axis = axisName;
-            drag.axisSign = axisSign;
-            drag.layer = drag.cubie.userData.pos[axisName];
-            drag.screenDir.copy(chosenUnit);
-            drag.pixelsPerUnit = Math.max(chosenPixels, 45);
-            drag.lastTime = performance.now();
-            drag.lastAngle = 0;
-            drag.velocity = 0;
-
-            attachSliceToPivot(drag.axis, drag.layer);
-          }
-
-          const projPx = dx * drag.screenDir.x + dy * drag.screenDir.y;
-          const rawAngle = drag.axisSign * (projPx / drag.pixelsPerUnit) * 1.15;
-          const clampedAngle = Math.max(
-            -MAX_LIVE_DRAG_ANGLE,
-            Math.min(MAX_LIVE_DRAG_ANGLE, rawAngle)
-          );
-
-          const now = performance.now();
-          const dt = Math.max(now - drag.lastTime, 1);
-          const instantVel = (clampedAngle - drag.lastAngle) / dt;
-          drag.velocity = drag.velocity * 0.55 + instantVel * 0.45;
-          drag.lastAngle = clampedAngle;
-          drag.lastTime = now;
-          drag.currentAngle = clampedAngle;
-
-          pivot.rotation[drag.axis] = clampedAngle;
-          return;
-        }
-
-        if (state === STATE.IDLE && !isOrbiting) {
-          const hit = raycastCube(e.clientX, e.clientY);
-          renderer.domElement.style.cursor = hit ? 'grab' : 'default';
-        }
-      }
-
-      function finishDragGesture() {
-        if (state !== STATE.DRAGGING) return;
-
-        const wasLocked = drag.locked;
-        const axis = drag.axis;
-        const layer = drag.layer;
-        const currentAngle = drag.currentAngle;
-        const velocity = drag.velocity;
-        const pointerId = drag.pointerId;
-
-        if (pointerId !== null && renderer.domElement.hasPointerCapture(pointerId)) {
-          renderer.domElement.releasePointerCapture(pointerId);
-        }
-
-        resetDragState();
-        controls.enabled = true;
-        renderer.domElement.style.cursor = 'default';
-
-        if (!wasLocked) {
-          state = STATE.IDLE;
-          updateUI();
-          return;
-        }
-
-        let targetQuarterTurns = 0;
-        const absAngle = Math.abs(currentAngle);
-        const flickAligned =
-          Math.sign(velocity) === Math.sign(currentAngle) &&
-          Math.abs(velocity) >= FLICK_VELOCITY_THRESHOLD;
-
-        if (absAngle >= SNAP_ANGLE_THRESHOLD || (absAngle >= FLICK_ANGLE_THRESHOLD && flickAligned)) {
-          targetQuarterTurns = Math.sign(currentAngle);
-        }
-
-        const targetAngle = targetQuarterTurns * (Math.PI / 2);
-        const remaining = Math.abs(targetAngle - currentAngle);
-        const duration = Math.max(85, Math.min(TURN_DURATION_MS, (remaining / (Math.PI / 2)) * TURN_DURATION_MS));
-
-        startAnimation({
-          axis,
-          layer,
-          startAngle: currentAngle,
-          targetQuarterTurns,
-          duration,
-          recordMove: targetQuarterTurns !== 0,
-          alreadyAttached: true,
-          easing: easeOutCubic,
-        });
-      }
-
-      function onPointerUp(e) {
-        isOrbiting = false;
-        if (state === STATE.DRAGGING) {
-          if (e.pointerId !== drag.pointerId) return;
-          finishDragGesture();
-        } else {
-          renderer.domElement.style.cursor = 'default';
-        }
+        arrowRoot.visible = true;
       }
 
       
-      renderer.domElement.addEventListener('pointerdown', onPointerDown, { capture: true });
-      window.addEventListener('pointermove', onPointerMove);
-      window.addEventListener('pointerup', onPointerUp);
-      window.addEventListener('pointercancel', onPointerUp);
-      window.addEventListener('blur', () => {
-        isOrbiting = false;
-        if (state === STATE.DRAGGING) finishDragGesture();
-      });
-      renderer.domElement.addEventListener('contextmenu', (e) => e.preventDefault());
+      const faceTagEls = {};
+      let showFaceLabels = true;
+      for (const f of FACES) {
+        const el = document.createElement('div');
+        el.className = 'face-3d-tag';
+        el.textContent = f;
+        faceLabelsLayer.appendChild(el);
+        faceTagEls[f] = el;
+      }
 
-      const controls = new OrbitControls(camera, renderer.domElement);
-      controls.target.set(0, -0.15, 0);
-      controls.enableDamping = true;
-      controls.dampingFactor = 0.08;
-      controls.enablePan = false;
-      controls.rotateSpeed = 0.78;
-      controls.zoomSpeed = 0.85;
-      controls.minDistance = 4.6;
-      controls.maxDistance = 20.0;
-      controls.mouseButtons = {
-        LEFT: THREE.MOUSE.ROTATE,
-        MIDDLE: THREE.MOUSE.DOLLY,
-        RIGHT: THREE.MOUSE.ROTATE,
+      const _projVec = new THREE.Vector3();
+      function updateFaceLabels(activeFace = null) {
+        const visible = showFaceLabels && appMode === 'tutor';
+        faceLabelsLayer.style.display = visible ? 'block' : 'none';
+        if (!visible) return;
+        const w = window.innerWidth, h = window.innerHeight;
+        const camDir = camera.position.clone().sub(controls.target).normalize();
+
+        for (const f of FACES) {
+          const n = FACE_NORMALS[f];
+          const normalVec = new THREE.Vector3(n[0], n[1], n[2]);
+          const facing = normalVec.dot(camDir);
+          const el = faceTagEls[f];
+          if (facing < 0.14) { el.style.opacity = '0'; continue; }
+          _projVec.copy(normalVec).multiplyScalar(1.56).project(camera);
+          el.style.left = ((_projVec.x * 0.5 + 0.5) * w) + 'px';
+          el.style.top = ((-_projVec.y * 0.5 + 0.5) * h) + 'px';
+          el.style.opacity = Math.min(1, (facing - 0.12) * 2.4).toFixed(2);
+          el.classList.toggle('active-turn-face', f === activeFace);
+        }
+      }
+
+      const FACE_CAM_DIRS = {
+        U: new THREE.Vector3(5.3, 5.2, 5.9).normalize(),
+        F: new THREE.Vector3(4.8, 3.9, 6.8).normalize(),
+        R: new THREE.Vector3(6.8, 4.1, 4.9).normalize(),
+        L: new THREE.Vector3(-5.8, 4.2, 5.8).normalize(),
+        B: new THREE.Vector3(5.6, 4.4, -6.2).normalize(),
+        D: new THREE.Vector3(5.4, -3.9, 6.1).normalize(),
       };
 
       
       
       
-      function scrambleCube() {
-        if (state !== STATE.IDLE) return;
+      let scanMode = '6face';
+      let activeSlotIdx = 0;
+      let activePaintColor = 'W';
 
-        const axes = ['x', 'y', 'z'];
-        const layers = [-1, 1];
-        const dirs = [-1, 1];
+      let editorState = createSolvedState(DEFAULT_FACE_COLORS);
+      const sampledRGBs = new Array(54).fill(null);
 
-        let prevAxis = null;
-        let prevLayer = null;
-        let prevPrevAxis = null;
+      const SIX_FACE_SLOTS = [
+        { id: 'U', label: 'Top',    color: 'W', hint: 'Hold <strong>White center</strong> facing the camera, with <strong>Green</strong> pointing down.' },
+        { id: 'F', label: 'Front',  color: 'G', hint: 'Hold <strong>Green center</strong> facing the camera, with <strong>White</strong> on top.' },
+        { id: 'R', label: 'Right',  color: 'R', hint: 'Turn cube left 90° so <strong>Red center</strong> faces the camera, with <strong>White</strong> on top.' },
+        { id: 'B', label: 'Back',   color: 'B', hint: 'Turn cube left 90° again so <strong>Blue center</strong> faces the camera, with <strong>White</strong> on top.' },
+        { id: 'L', label: 'Left',   color: 'O', hint: 'Turn cube left 90° again so <strong>Orange center</strong> faces the camera, with <strong>White</strong> on top.' },
+        { id: 'D', label: 'Bottom', color: 'Y', hint: 'Tilt cube up so <strong>Yellow center</strong> faces the camera, with <strong>Green</strong> along the top edge.' },
+      ];
 
-        queuedMoves = [];
-        for (let i = 0; i < SCRAMBLE_MOVES; i++) {
-          let axis, layer, dir;
-          for (let attempt = 0; attempt < 20; attempt++) {
-            axis = axes[Math.floor(Math.random() * axes.length)];
-            layer = layers[Math.floor(Math.random() * layers.length)];
-            dir = dirs[Math.floor(Math.random() * dirs.length)];
+      const TWO_CORNER_SLOTS = [
+        {
+          id: 'C1', label: 'Photo 1: U · F · R', colors: ['W', 'G', 'R'],
+          hint: 'Photograph the <strong>White–Green–Red</strong> corner: <strong>White on Top</strong>, <strong>Green on Left</strong>, <strong>Red on Right</strong>. Drag the 7 dots onto the cube corners.',
+        },
+        {
+          id: 'C2', label: 'Photo 2: D · L · B', colors: ['Y', 'O', 'B'],
+          hint: 'Flip upside-down for the opposite corner: <strong>Yellow on Top</strong>, <strong>Orange on Left</strong>, <strong>Blue on Right</strong>. Drag the 7 dots onto the cube corners.',
+        },
+      ];
 
-            if (axis === prevAxis && layer === prevLayer) continue;
-            if (axis === prevAxis && axis === prevPrevAxis) continue;
-            break;
-          }
+      const slotImages = {};
+      const slotHandles = {};
 
-          prevPrevAxis = prevAxis;
-          prevAxis = axis;
-          prevLayer = layer;
-
-          queuedMoves.push({
-            axis,
-            layer,
-            dir,
-            duration: SCRAMBLE_STEP_MS,
-            recordMove: true,
-            easing: easeInOutQuad,
-          });
-        }
-
-        hasBeenScrambledOrMoved = true;
-        pumpMoveQueue();
+      function default6FaceHandles() {
+        return [{ x: 0.22, y: 0.16 }, { x: 0.78, y: 0.16 }, { x: 0.78, y: 0.84 }, { x: 0.22, y: 0.84 }];
       }
 
-      function undoLastMove() {
-        if (state !== STATE.IDLE || moveHistory.length === 0) return;
+      function default2CornerHandles() {
+        const cx = 0.5, cy = 0.50, rx = 0.27, ry = 0.36;
+        return [
+          { x: cx, y: cy }, { x: cx, y: cy - ry },
+          { x: cx - rx, y: cy - ry * 0.48 }, { x: cx + rx, y: cy - ry * 0.48 },
+          { x: cx - rx, y: cy + ry * 0.48 }, { x: cx + rx, y: cy + ry * 0.48 },
+          { x: cx, y: cy + ry },
+        ];
+      }
 
-        const last = moveHistory.pop();
-        startAnimation({
-          axis: last.axis,
-          layer: last.layer,
-          startAngle: 0,
-          targetQuarterTurns: -last.dir,
-          duration: TURN_DURATION_MS,
-          recordMove: false,
-          alreadyAttached: false,
-          easing: easeOutCubic,
+      for (const s of SIX_FACE_SLOTS) slotHandles[s.id] = default6FaceHandles();
+      for (const s of TWO_CORNER_SLOTS) slotHandles[s.id] = default2CornerHandles();
+
+      function currentSlot() {
+        return scanMode === '6face' ? SIX_FACE_SLOTS[activeSlotIdx] : TWO_CORNER_SLOTS[activeSlotIdx];
+      }
+
+      const sampleOffscreen = document.createElement('canvas');
+      const sampleCtx = sampleOffscreen.getContext('2d', { willReadFrequently: true });
+
+      function bilerp(pTL, pTR, pBL, pBR, u, v) {
+        const topX = pTL.x + (pTR.x - pTL.x) * u, topY = pTL.y + (pTR.y - pTL.y) * u;
+        const botX = pBL.x + (pBR.x - pBL.x) * u, botY = pBL.y + (pBR.y - pBL.y) * u;
+        return { x: topX + (botX - topX) * v, y: topY + (botY - topY) * v };
+      }
+
+      function sampleCellRGB(imgData, w, h, pTL, pTR, pBL, pBR, row, col) {
+        const pixels = [];
+        for (let sy = 0; sy < 5; sy++) {
+          for (let sx = 0; sx < 5; sx++) {
+            const u = (col + 0.25 + (sx / 4) * 0.5) / 3;
+            const v = (row + 0.25 + (sy / 4) * 0.5) / 3;
+            const pt = bilerp(pTL, pTR, pBL, pBR, u, v);
+            const px = Math.max(0, Math.min(w - 1, Math.round(pt.x * (w - 1))));
+            const py = Math.max(0, Math.min(h - 1, Math.round(pt.y * (h - 1))));
+            const off = (py * w + px) * 4;
+            const r = imgData[off], g = imgData[off + 1], b = imgData[off + 2];
+            pixels.push({ r, g, b, lum: 0.299 * r + 0.587 * g + 0.114 * b });
+          }
+        }
+        pixels.sort((a, b) => a.lum - b.lum);
+        const lo = Math.floor(pixels.length * 0.15), hi = Math.ceil(pixels.length * 0.80);
+        let sr = 0, sg = 0, sb = 0, cnt = 0;
+        for (let i = lo; i < hi; i++) { sr += pixels[i].r; sg += pixels[i].g; sb += pixels[i].b; cnt++; }
+        return [Math.round(sr / cnt), Math.round(sg / cnt), Math.round(sb / cnt)];
+      }
+
+      function extractStickersFromSlot(slotId) {
+        const img = slotImages[slotId];
+        if (!img) return;
+        const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        if (!w || !h) return;
+
+        const scale = Math.min(1, 720 / Math.max(w, h));
+        const sw = Math.max(60, Math.round(w * scale)), sh = Math.max(60, Math.round(h * scale));
+        sampleOffscreen.width = sw; sampleOffscreen.height = sh;
+        sampleCtx.drawImage(img, 0, 0, sw, sh);
+        const data = sampleCtx.getImageData(0, 0, sw, sh).data;
+
+        const pts = slotHandles[slotId];
+        const quads = [];
+        if (slotId === 'C1') {
+          quads.push({ face: 'U', pTL: pts[1], pTR: pts[3], pBL: pts[2], pBR: pts[0] });
+          quads.push({ face: 'F', pTL: pts[2], pTR: pts[0], pBL: pts[4], pBR: pts[6] });
+          quads.push({ face: 'R', pTL: pts[0], pTR: pts[3], pBL: pts[6], pBR: pts[5] });
+        } else if (slotId === 'C2') {
+          quads.push({ face: 'D', pTL: pts[2], pTR: pts[1], pBL: pts[0], pBR: pts[3] });
+          quads.push({ face: 'L', pTL: pts[6], pTR: pts[4], pBL: pts[0], pBR: pts[2] });
+          quads.push({ face: 'B', pTL: pts[5], pTR: pts[6], pBL: pts[3], pBR: pts[0] });
+        } else {
+          quads.push({ face: slotId, pTL: pts[0], pTR: pts[1], pBL: pts[3], pBR: pts[2] });
+        }
+
+        
+        for (const q of quads) {
+          const fi = FACES.indexOf(q.face);
+          for (let r = 0; r < 3; r++) {
+            for (let c = 0; c < 3; c++) {
+              const linIdx = fi * 9 + r * 3 + c;
+              sampledRGBs[linIdx] = sampleCellRGB(data, sw, sh, q.pTL, q.pTR, q.pBL, q.pBR, r, c);
+            }
+          }
+        }
+
+        const cal6 = calibrateFrom6Centers();
+        if (cal6) {
+          autoBalanceFromSamples();
+        } else {
+          for (const q of quads) {
+            const fi = FACES.indexOf(q.face);
+            for (let i = 0; i < 9; i++) {
+              const linIdx = fi * 9 + i;
+              editorState[linIdx] = classifyRGB(sampledRGBs[linIdx], null);
+            }
+          }
+        }
+        renderEditorNet();
+        updateValidationUI();
+      }
+
+      
+      const scanCanvas = document.getElementById('scan-canvas');
+      const scanCtx = scanCanvas.getContext('2d');
+      const photoStage = document.getElementById('photo-stage');
+      const photoEmpty = document.getElementById('photo-empty');
+      const webcamVideo = document.getElementById('webcam-video');
+
+      let imageDrawRect = { x: 0, y: 0, w: 1, h: 1 };
+      let draggingHandleIdx = -1;
+      let draggingWholeGrid = false;
+      let dragStartNorm = { x: 0, y: 0 };
+      let dragOrigHandles = null;
+
+      function normToCanvas(pt) {
+        return { x: imageDrawRect.x + pt.x * imageDrawRect.w, y: imageDrawRect.y + pt.y * imageDrawRect.h };
+      }
+
+      function canvasToNorm(cx, cy) {
+        return {
+          x: Math.max(0.01, Math.min(0.99, (cx - imageDrawRect.x) / imageDrawRect.w)),
+          y: Math.max(0.01, Math.min(0.99, (cy - imageDrawRect.y) / imageDrawRect.h)),
+        };
+      }
+
+      function drawQuadGrid(ctx, pTL, pTR, pBL, pBR, face) {
+        const cTL = normToCanvas(pTL), cTR = normToCanvas(pTR), cBL = normToCanvas(pBL), cBR = normToCanvas(pBR);
+        ctx.beginPath();
+        ctx.moveTo(cTL.x, cTL.y); ctx.lineTo(cTR.x, cTR.y); ctx.lineTo(cBR.x, cBR.y); ctx.lineTo(cBL.x, cBL.y);
+        ctx.closePath();
+        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.95)';
+        ctx.stroke();
+
+        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+        for (let i = 1; i <= 2; i++) {
+          const t = i / 3;
+          const a = normToCanvas(bilerp(pTL, pTR, pBL, pBR, t, 0));
+          const b = normToCanvas(bilerp(pTL, pTR, pBL, pBR, t, 1));
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          const c = normToCanvas(bilerp(pTL, pTR, pBL, pBR, 0, t));
+          const d = normToCanvas(bilerp(pTL, pTR, pBL, pBR, 1, t));
+          ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.stroke();
+        }
+
+        const fi = FACES.indexOf(face);
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            const center = normToCanvas(bilerp(pTL, pTR, pBL, pBR, (c + 0.5) / 3, (r + 0.5) / 3));
+            const colKey = editorState[fi * 9 + r * 3 + c];
+            ctx.beginPath();
+            ctx.arc(center.x, center.y, 8.5, 0, Math.PI * 2);
+            ctx.fillStyle = COLOR_DEFS[colKey].hex;
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = 'rgba(11, 13, 18, 0.85)';
+            ctx.stroke();
+            if (r === 1 && c === 1) {
+              ctx.fillStyle = COLOR_DEFS[colKey].darkText ? '#111827' : '#ffffff';
+              ctx.font = 'bold 9.5px system-ui, sans-serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(face, center.x, center.y + 0.5);
+            }
+          }
+        }
+      }
+
+      function renderScanCanvas() {
+        const rect = photoStage.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const cw = Math.max(180, Math.round(rect.width));
+        const ch = Math.max(180, Math.round(rect.height));
+        if (scanCanvas.width !== cw * dpr || scanCanvas.height !== ch * dpr) {
+          scanCanvas.width = cw * dpr;
+          scanCanvas.height = ch * dpr;
+        }
+        scanCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        scanCtx.clearRect(0, 0, cw, ch);
+
+        const slot = currentSlot();
+        const img = slotImages[slot.id];
+
+        if (webcamStream) {
+          photoEmpty.classList.add('hidden');
+          imageDrawRect = { x: 0, y: 0, w: cw, h: ch };
+          const size = Math.min(cw, ch) * 0.64;
+          const gx = (cw - size) / 2, gy = (ch - size) / 2;
+          scanCtx.strokeStyle = 'rgba(56, 189, 248, 0.92)';
+          scanCtx.lineWidth = 2.5;
+          if (scanMode === '6face') {
+            scanCtx.strokeRect(gx, gy, size, size);
+            scanCtx.lineWidth = 1.2;
+            scanCtx.strokeStyle = 'rgba(255,255,255,0.65)';
+            for (let i = 1; i <= 2; i++) {
+              scanCtx.beginPath(); scanCtx.moveTo(gx + (size * i) / 3, gy); scanCtx.lineTo(gx + (size * i) / 3, gy + size); scanCtx.stroke();
+              scanCtx.beginPath(); scanCtx.moveTo(gx, gy + (size * i) / 3); scanCtx.lineTo(gx + size, gy + (size * i) / 3); scanCtx.stroke();
+            }
+          } else {
+            const pts = default2CornerHandles();
+            drawQuadGrid(scanCtx, pts[1], pts[3], pts[2], pts[0], slot.id === 'C1' ? 'U' : 'D');
+            drawQuadGrid(scanCtx, pts[2], pts[0], pts[4], pts[6], slot.id === 'C1' ? 'F' : 'L');
+            drawQuadGrid(scanCtx, pts[0], pts[3], pts[6], pts[5], slot.id === 'C1' ? 'R' : 'B');
+          }
+          return;
+        }
+
+        if (!img) { photoEmpty.classList.remove('hidden'); return; }
+        photoEmpty.classList.add('hidden');
+
+        const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+        const scale = Math.min(cw / iw, ch / ih);
+        const dw = iw * scale, dh = ih * scale;
+        const dx = (cw - dw) / 2, dy = (ch - dh) / 2;
+        imageDrawRect = { x: dx, y: dy, w: dw, h: dh };
+        scanCtx.drawImage(img, dx, dy, dw, dh);
+
+        const pts = slotHandles[slot.id];
+        if (slot.id === 'C1') {
+          drawQuadGrid(scanCtx, pts[1], pts[3], pts[2], pts[0], 'U');
+          drawQuadGrid(scanCtx, pts[2], pts[0], pts[4], pts[6], 'F');
+          drawQuadGrid(scanCtx, pts[0], pts[3], pts[6], pts[5], 'R');
+        } else if (slot.id === 'C2') {
+          drawQuadGrid(scanCtx, pts[2], pts[1], pts[0], pts[3], 'D');
+          drawQuadGrid(scanCtx, pts[6], pts[4], pts[0], pts[2], 'L');
+          drawQuadGrid(scanCtx, pts[5], pts[6], pts[3], pts[0], 'B');
+        } else {
+          drawQuadGrid(scanCtx, pts[0], pts[1], pts[3], pts[2], slot.id);
+        }
+
+        for (let i = 0; i < pts.length; i++) {
+          const c = normToCanvas(pts[i]);
+          const isActive = i === draggingHandleIdx;
+          scanCtx.beginPath();
+          scanCtx.arc(c.x, c.y, isActive ? 12 : 9, 0, Math.PI * 2);
+          scanCtx.fillStyle = i === 0 && scanMode === '2corner' ? '#fbbf24' : '#38bdf8';
+          scanCtx.fill();
+          scanCtx.lineWidth = 2.5;
+          scanCtx.strokeStyle = '#ffffff';
+          scanCtx.stroke();
+        }
+      }
+
+      function getScanCanvasPointer(e) {
+        const rect = scanCanvas.getBoundingClientRect();
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      }
+
+      scanCanvas.addEventListener('pointerdown', (e) => {
+        const slot = currentSlot();
+        if (!slotImages[slot.id] || webcamStream) return;
+        const p = getScanCanvasPointer(e);
+        const pts = slotHandles[slot.id];
+        const hitRadius = e.pointerType === 'touch' ? 30 : 18;
+
+        for (let i = 0; i < pts.length; i++) {
+          const c = normToCanvas(pts[i]);
+          if (Math.hypot(p.x - c.x, p.y - c.y) <= hitRadius) {
+            draggingHandleIdx = i;
+            scanCanvas.setPointerCapture(e.pointerId);
+            renderScanCanvas();
+            return;
+          }
+        }
+
+        const xs = pts.map((pt) => normToCanvas(pt).x);
+        const ys = pts.map((pt) => normToCanvas(pt).y);
+        if (p.x >= Math.min(...xs) && p.x <= Math.max(...xs) && p.y >= Math.min(...ys) && p.y <= Math.max(...ys)) {
+          draggingWholeGrid = true;
+          dragStartNorm = canvasToNorm(p.x, p.y);
+          dragOrigHandles = pts.map((pt) => ({ ...pt }));
+          scanCanvas.setPointerCapture(e.pointerId);
+        }
+      });
+
+      scanCanvas.addEventListener('pointermove', (e) => {
+        const slot = currentSlot();
+        if (!slotImages[slot.id] || webcamStream) return;
+        const p = getScanCanvasPointer(e);
+        if (draggingHandleIdx !== -1) {
+          slotHandles[slot.id][draggingHandleIdx] = canvasToNorm(p.x, p.y);
+          extractStickersFromSlot(slot.id);
+          renderScanCanvas();
+        } else if (draggingWholeGrid && dragOrigHandles) {
+          const cur = canvasToNorm(p.x, p.y);
+          const dx = cur.x - dragStartNorm.x, dy = cur.y - dragStartNorm.y;
+          slotHandles[slot.id] = dragOrigHandles.map((pt) => ({
+            x: Math.max(0.01, Math.min(0.99, pt.x + dx)),
+            y: Math.max(0.01, Math.min(0.99, pt.y + dy)),
+          }));
+          extractStickersFromSlot(slot.id);
+          renderScanCanvas();
+        } else {
+          const pts = slotHandles[slot.id];
+          let over = false;
+          for (const pt of pts) {
+            const c = normToCanvas(pt);
+            if (Math.hypot(p.x - c.x, p.y - c.y) <= 16) { over = true; break; }
+          }
+          scanCanvas.style.cursor = over ? 'grab' : 'move';
+        }
+      });
+
+      function endScanDrag(e) {
+        if (draggingHandleIdx !== -1 || draggingWholeGrid) {
+          if (scanCanvas.hasPointerCapture(e.pointerId)) scanCanvas.releasePointerCapture(e.pointerId);
+          draggingHandleIdx = -1;
+          draggingWholeGrid = false;
+          dragOrigHandles = null;
+          renderScanCanvas();
+        }
+      }
+      scanCanvas.addEventListener('pointerup', endScanDrag);
+      scanCanvas.addEventListener('pointercancel', endScanDrag);
+
+      
+      const fileInput = document.getElementById('file-input');
+      function loadImageFile(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        stopWebcam();
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          const slot = currentSlot();
+          slotImages[slot.id] = img;
+          extractStickersFromSlot(slot.id);
+          renderSlotStrip();
+          renderScanCanvas();
+        };
+        img.src = url;
+      }
+
+      document.getElementById('btn-upload').addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) loadImageFile(e.target.files[0]);
+        fileInput.value = '';
+      });
+
+      photoStage.addEventListener('dragover', (e) => { e.preventDefault(); photoStage.classList.add('dragover'); });
+      photoStage.addEventListener('dragleave', () => photoStage.classList.remove('dragover'));
+      photoStage.addEventListener('drop', (e) => {
+        e.preventDefault(); photoStage.classList.remove('dragover');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) loadImageFile(e.dataTransfer.files[0]);
+      });
+
+      window.addEventListener('paste', (e) => {
+        if (appMode !== 'scan') return;
+        for (const it of (e.clipboardData?.items || [])) {
+          if (it.type.startsWith('image/')) { loadImageFile(it.getAsFile()); break; }
+        }
+      });
+
+      
+      let webcamStream = null;
+      const btnWebcam = document.getElementById('btn-webcam');
+      const btnWebcamLabel = document.getElementById('btn-webcam-label');
+      const btnCapture = document.getElementById('btn-capture');
+      const webcamNoticeEl = document.getElementById('webcam-notice');
+
+      function showWebcamNotice(htmlMsg) {
+        if (!webcamNoticeEl) return;
+        if (!htmlMsg) { webcamNoticeEl.hidden = true; webcamNoticeEl.innerHTML = ''; return; }
+        webcamNoticeEl.innerHTML = htmlMsg;
+        webcamNoticeEl.hidden = false;
+      }
+
+      async function startWebcam() {
+        showWebcamNotice('');
+        if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showWebcamNotice(
+            '<strong>Live webcam requires HTTPS</strong> (or <code>http://localhost</code>). It will work automatically on <strong>https://vijay.eu</strong>. Over a local HTTP server, tap <strong>Photo / Camera</strong> to take or upload a photo directly.'
+          );
+          return;
+        }
+        try {
+          try {
+            webcamStream = await navigator.mediaDevices.getUserMedia({
+              video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 960 } },
+              audio: false,
+            });
+          } catch (firstErr) {
+            if (firstErr && (firstErr.name === 'NotAllowedError' || firstErr.name === 'PermissionDeniedError')) {
+              throw firstErr;
+            }
+            
+            webcamStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          }
+
+          webcamVideo.srcObject = webcamStream;
+          webcamVideo.style.display = 'block';
+          photoEmpty.classList.add('hidden');
+
+          await new Promise((resolve) => {
+            if (webcamVideo.readyState >= 1 && webcamVideo.videoWidth > 0) return resolve();
+            const onReady = () => { webcamVideo.removeEventListener('loadedmetadata', onReady); resolve(); };
+            webcamVideo.addEventListener('loadedmetadata', onReady);
+            setTimeout(resolve, 1500);
+          });
+          await webcamVideo.play().catch(() => {});
+
+          btnWebcamLabel.textContent = 'Stop';
+          btnCapture.style.display = 'inline-flex';
+          renderScanCanvas();
+        } catch (err) {
+          stopWebcam();
+          const detail = err && err.name === 'NotAllowedError'
+            ? 'Camera permission was denied in your browser settings.'
+            : `Could not open webcam (${(err && err.name) || 'camera unavailable'}).`;
+          showWebcamNotice(`${detail} You can always tap <strong>Photo / Camera</strong> to snap or upload a photo instead.`);
+        }
+      }
+
+      function stopWebcam() {
+        if (webcamStream) {
+          webcamStream.getTracks().forEach((t) => t.stop());
+          webcamStream = null;
+        }
+        webcamVideo.pause();
+        webcamVideo.srcObject = null;
+        webcamVideo.style.display = 'none';
+        btnWebcamLabel.textContent = 'Live Webcam';
+        btnCapture.style.display = 'none';
+      }
+
+      btnWebcam.addEventListener('click', () => {
+        if (webcamStream) { stopWebcam(); renderScanCanvas(); }
+        else startWebcam();
+      });
+
+      btnCapture.addEventListener('click', () => {
+        if (!webcamStream) return;
+        const vw = webcamVideo.videoWidth, vh = webcamVideo.videoHeight;
+        if (!vw || !vh) {
+          showWebcamNotice('Camera is still warming up — wait a moment and tap <strong>Capture</strong> again.');
+          return;
+        }
+        showWebcamNotice('');
+        const cap = document.createElement('canvas');
+        cap.width = vw; cap.height = vh;
+        cap.getContext('2d').drawImage(webcamVideo, 0, 0, vw, vh);
+        const slot = currentSlot();
+        slotImages[slot.id] = cap;
+        if (scanMode === '6face') {
+          const aspect = cap.width / cap.height;
+          const sizeFracY = 0.64, sizeFracX = sizeFracY / aspect;
+          const x0 = Math.max(0.05, 0.5 - sizeFracX / 2), x1 = Math.min(0.95, 0.5 + sizeFracX / 2);
+          const y0 = 0.5 - sizeFracY / 2, y1 = 0.5 + sizeFracY / 2;
+          slotHandles[slot.id] = [{ x: x0, y: y0 }, { x: x1, y: y0 }, { x: x1, y: y1 }, { x: x0, y: y1 }];
+        }
+        stopWebcam();
+        extractStickersFromSlot(slot.id);
+        renderSlotStrip();
+        renderScanCanvas();
+      });
+
+      
+      function createRandomScrambleState(moveCount = 18) {
+        const moves = ['U', "U'", 'U2', 'D', "D'", 'D2', 'F', "F'", 'F2', 'B', "B'", 'B2', 'R', "R'", 'R2', 'L', "L'", 'L2'];
+        let st = createSolvedState(DEFAULT_FACE_COLORS);
+        let prevFace = '';
+        for (let i = 0; i < moveCount; i++) {
+          let m;
+          do { m = moves[Math.floor(Math.random() * moves.length)]; } while (m[0] === prevFace);
+          prevFace = m[0];
+          st = applyMove(st, m);
+        }
+        return st;
+      }
+
+      function renderSyntheticFacePhoto(state54, face) {
+        const c = document.createElement('canvas');
+        c.width = 560; c.height = 560;
+        const ctx = c.getContext('2d');
+        const bg = ctx.createRadialGradient(280, 240, 40, 280, 280, 380);
+        bg.addColorStop(0, '#363d4d'); bg.addColorStop(1, '#181c24');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, 560, 560);
+
+        const x0 = 115, y0 = 90, size = 330;
+        ctx.fillStyle = 'rgba(0,0,0,0.45)';
+        ctx.beginPath(); ctx.roundRect(x0 + 10, y0 + 14, size, size, 24); ctx.fill();
+        ctx.fillStyle = '#12141a';
+        ctx.beginPath(); ctx.roundRect(x0, y0, size, size, 20); ctx.fill();
+
+        const fi = FACES.indexOf(face), pad = 12, cell = (size - pad * 2) / 3;
+        for (let r = 0; r < 3; r++) {
+          for (let col = 0; col < 3; col++) {
+            const [rr, gg, bb] = COLOR_DEFS[state54[fi * 9 + r * 3 + col]].rgb;
+            const sx = x0 + pad + col * cell + 6, sy = y0 + pad + r * cell + 6, sw = cell - 12;
+            const g = ctx.createLinearGradient(sx, sy, sx + sw, sy + sw);
+            g.addColorStop(0, `rgb(${Math.min(255, rr + 14)},${Math.min(255, gg + 12)},${Math.min(255, bb + 8)})`);
+            g.addColorStop(1, `rgb(${Math.max(0, rr - 18)},${Math.max(0, gg - 18)},${Math.max(0, bb - 16)})`);
+            ctx.fillStyle = g;
+            ctx.beginPath(); ctx.roundRect(sx, sy, sw, sw, 10); ctx.fill();
+          }
+        }
+        return {
+          canvas: c,
+          handles: [
+            { x: x0 / 560, y: y0 / 560 }, { x: (x0 + size) / 560, y: y0 / 560 },
+            { x: (x0 + size) / 560, y: (y0 + size) / 560 }, { x: x0 / 560, y: (y0 + size) / 560 },
+          ],
+        };
+      }
+
+      function renderSyntheticCornerPhoto(state54, isFirst) {
+        const c = document.createElement('canvas');
+        c.width = 640; c.height = 540;
+        const ctx = c.getContext('2d');
+        const bg = ctx.createRadialGradient(320, 240, 40, 320, 270, 400);
+        bg.addColorStop(0, '#363d4d'); bg.addColorStop(1, '#161a22');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, 640, 540);
+
+        const pts = default2CornerHandles();
+        const px = (pt) => ({ x: pt.x * 640, y: pt.y * 540 });
+        const quads = isFirst
+          ? [
+              { face: 'U', pTL: pts[1], pTR: pts[3], pBL: pts[2], pBR: pts[0], shade: 1.04 },
+              { face: 'F', pTL: pts[2], pTR: pts[0], pBL: pts[4], pBR: pts[6], shade: 0.94 },
+              { face: 'R', pTL: pts[0], pTR: pts[3], pBL: pts[6], pBR: pts[5], shade: 0.84 },
+            ]
+          : [
+              { face: 'D', pTL: pts[2], pTR: pts[1], pBL: pts[0], pBR: pts[3], shade: 1.04 },
+              { face: 'L', pTL: pts[6], pTR: pts[4], pBL: pts[0], pBR: pts[2], shade: 0.94 },
+              { face: 'B', pTL: pts[5], pTR: pts[6], pBL: pts[3], pBR: pts[0], shade: 0.84 },
+            ];
+
+        for (const q of quads) {
+          const c0 = px(q.pTL), c1 = px(q.pTR), c2 = px(q.pBR), c3 = px(q.pBL);
+          ctx.fillStyle = '#12141a';
+          ctx.beginPath(); ctx.moveTo(c0.x, c0.y); ctx.lineTo(c1.x, c1.y); ctx.lineTo(c2.x, c2.y); ctx.lineTo(c3.x, c3.y);
+          ctx.closePath(); ctx.fill();
+          const fi = FACES.indexOf(q.face), m = 0.08;
+          for (let r = 0; r < 3; r++) {
+            for (let col = 0; col < 3; col++) {
+              const [rr, gg, bb] = COLOR_DEFS[state54[fi * 9 + r * 3 + col]].rgb;
+              const s0 = px(bilerp(q.pTL, q.pTR, q.pBL, q.pBR, (col + m) / 3, (r + m) / 3));
+              const s1 = px(bilerp(q.pTL, q.pTR, q.pBL, q.pBR, (col + 1 - m) / 3, (r + m) / 3));
+              const s2 = px(bilerp(q.pTL, q.pTR, q.pBL, q.pBR, (col + 1 - m) / 3, (r + 1 - m) / 3));
+              const s3 = px(bilerp(q.pTL, q.pTR, q.pBL, q.pBR, (col + m) / 3, (r + 1 - m) / 3));
+              ctx.fillStyle = `rgb(${Math.min(255, Math.round(rr * q.shade))},${Math.min(255, Math.round(gg * q.shade))},${Math.min(255, Math.round(bb * q.shade))})`;
+              ctx.beginPath(); ctx.moveTo(s0.x, s0.y); ctx.lineTo(s1.x, s1.y); ctx.lineTo(s2.x, s2.y); ctx.lineTo(s3.x, s3.y);
+              ctx.closePath(); ctx.fill();
+            }
+          }
+        }
+        return { canvas: c, handles: pts };
+      }
+
+      document.getElementById('btn-demo-photos').addEventListener('click', () => {
+        stopWebcam();
+        const targetScramble = createRandomScrambleState(16);
+        if (scanMode === '6face') {
+          for (const s of SIX_FACE_SLOTS) {
+            const { canvas, handles } = renderSyntheticFacePhoto(targetScramble, s.id);
+            slotImages[s.id] = canvas; slotHandles[s.id] = handles;
+            extractStickersFromSlot(s.id);
+          }
+        } else {
+          const p1 = renderSyntheticCornerPhoto(targetScramble, true);
+          const p2 = renderSyntheticCornerPhoto(targetScramble, false);
+          slotImages['C1'] = p1.canvas; slotHandles['C1'] = p1.handles;
+          slotImages['C2'] = p2.canvas; slotHandles['C2'] = p2.handles;
+          extractStickersFromSlot('C1'); extractStickersFromSlot('C2');
+        }
+        renderSlotStrip();
+        renderScanCanvas();
+      });
+
+      
+      
+      
+      const slotStripEl = document.getElementById('slot-strip');
+      const guideBannerEl = document.getElementById('guide-banner');
+      const paletteSwatchesEl = document.getElementById('palette-swatches');
+      const cubeNetEl = document.getElementById('cube-net');
+      const validatorBoxEl = document.getElementById('validator-box');
+      const validatorMsgEl = document.getElementById('validator-msg');
+      const btnStartTutor = document.getElementById('btn-start-tutor');
+
+      function renderSlotStrip() {
+        const slots = scanMode === '6face' ? SIX_FACE_SLOTS : TWO_CORNER_SLOTS;
+        slotStripEl.innerHTML = '';
+        slots.forEach((s, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'slot-pill' + (idx === activeSlotIdx ? ' active' : '') + (slotImages[s.id] ? ' captured' : '');
+          if (s.color) {
+            btn.innerHTML = `<span class="swatch-dot" style="background:${COLOR_DEFS[s.color].hex}"></span>${s.label}`;
+          } else {
+            const dots = s.colors.map((c) => `<span class="swatch-dot" style="background:${COLOR_DEFS[c].hex}"></span>`).join('');
+            btn.innerHTML = `${dots}<span>${s.label}</span>`;
+          }
+          btn.addEventListener('click', () => {
+            activeSlotIdx = idx;
+            renderSlotStrip(); renderScanCanvas(); renderEditorNet();
+          });
+          slotStripEl.appendChild(btn);
+        });
+        guideBannerEl.innerHTML = `<span>${currentSlot().hint}</span>`;
+      }
+
+      function renderPalette() {
+        const counts = {};
+        for (const k of COLOR_KEYS) counts[k] = 0;
+        for (const c of editorState) if (counts[c] !== undefined) counts[c]++;
+
+        paletteSwatchesEl.innerHTML = '';
+        for (const k of COLOR_KEYS) {
+          const def = COLOR_DEFS[k];
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'swatch-btn' + (activePaintColor === k ? ' active' : '');
+          btn.style.background = def.hex;
+          btn.style.color = def.darkText ? '#111827' : '#ffffff';
+          btn.title = `${def.name} (${counts[k]}/9)`;
+          btn.innerHTML = `${k}<span class="swatch-count ${counts[k] === 9 ? 'ok' : 'err'}">${counts[k]}</span>`;
+          btn.addEventListener('click', () => { activePaintColor = k; renderPalette(); });
+          paletteSwatchesEl.appendChild(btn);
+        }
+      }
+
+      function rotateFaceGridCW(face) {
+        const fi = FACES.indexOf(face);
+        const old = editorState.slice(fi * 9, fi * 9 + 9);
+        const oldRgb = sampledRGBs.slice(fi * 9, fi * 9 + 9);
+        const map = [6, 3, 0, 7, 4, 1, 8, 5, 2];
+        for (let i = 0; i < 9; i++) {
+          editorState[fi * 9 + i] = old[map[i]];
+          sampledRGBs[fi * 9 + i] = oldRgb[map[i]];
+        }
+        renderEditorNet();
+        updateValidationUI();
+      }
+
+      function renderEditorNet() {
+        cubeNetEl.innerHTML = '';
+        const activeSlot = currentSlot();
+        const highlightedFaces = activeSlot.id === 'C1'
+          ? ['U', 'F', 'R'] : activeSlot.id === 'C2' ? ['D', 'L', 'B'] : [activeSlot.id];
+
+        for (const f of FACES) {
+          const fi = FACES.indexOf(f);
+          const faceDiv = document.createElement('div');
+          faceDiv.className = `net-face net-pos-${f}` + (highlightedFaces.includes(f) ? ' active-face' : '');
+
+          const hdr = document.createElement('div');
+          hdr.className = 'net-face-header';
+          hdr.innerHTML = `<span class="net-face-name">${f} · ${FACE_HUMAN_NAME[f]}</span>`;
+          const rotBtn = document.createElement('button');
+          rotBtn.type = 'button';
+          rotBtn.className = 'net-rot-btn';
+          rotBtn.title = `Rotate ${FACE_HUMAN_NAME[f]} face stickers 90° clockwise`;
+          rotBtn.textContent = '↻';
+          rotBtn.addEventListener('click', () => rotateFaceGridCW(f));
+          hdr.appendChild(rotBtn);
+          faceDiv.appendChild(hdr);
+
+          const grid = document.createElement('div');
+          grid.className = 'net-grid';
+          for (let i = 0; i < 9; i++) {
+            const linIdx = fi * 9 + i;
+            const cell = document.createElement('button');
+            cell.type = 'button';
+            cell.className = 'net-cell' + (i === 4 ? ' center-cell' : '');
+            cell.style.background = COLOR_DEFS[editorState[linIdx]].hex;
+            cell.ariaLabel = `${FACE_HUMAN_NAME[f]} sticker ${i + 1}: ${COLOR_DEFS[editorState[linIdx]].name}`;
+            cell.addEventListener('click', () => {
+              editorState[linIdx] = activePaintColor;
+              renderEditorNet(); updateValidationUI(); renderScanCanvas();
+            });
+            grid.appendChild(cell);
+          }
+          faceDiv.appendChild(grid);
+          cubeNetEl.appendChild(faceDiv);
+        }
+        renderPalette();
+        applyStateTo3DCube(editorState);
+      }
+
+      function updateValidationUI() {
+        const res = validateCubeState(editorState);
+        validatorBoxEl.classList.toggle('valid', res.valid);
+        validatorBoxEl.classList.toggle('invalid', !res.valid);
+        if (res.valid) {
+          validatorMsgEl.textContent = isSolved(editorState)
+            ? 'Cube is valid (already solved). Scan a scrambled cube or tap "Demo Photos" to try the step-by-step tutor!'
+            : 'Valid & solvable Rubik\'s Cube! Ready to build in 3D and teach you step by step.';
+          btnStartTutor.disabled = false;
+        } else {
+          validatorMsgEl.textContent = res.reason;
+          btnStartTutor.disabled = true;
+        }
+      }
+
+      document.getElementById('scanmode-6face').addEventListener('click', () => {
+        if (scanMode === '6face') return;
+        scanMode = '6face'; activeSlotIdx = 0;
+        document.getElementById('scanmode-6face').classList.add('active');
+        document.getElementById('scanmode-2corner').classList.remove('active');
+        renderSlotStrip(); renderScanCanvas(); renderEditorNet();
+      });
+
+      document.getElementById('scanmode-2corner').addEventListener('click', () => {
+        if (scanMode === '2corner') return;
+        scanMode = '2corner'; activeSlotIdx = 0;
+        document.getElementById('scanmode-2corner').classList.add('active');
+        document.getElementById('scanmode-6face').classList.remove('active');
+        renderSlotStrip(); renderScanCanvas(); renderEditorNet();
+      });
+
+      document.getElementById('btn-reset-grid').addEventListener('click', () => {
+        const slot = currentSlot();
+        slotHandles[slot.id] = scanMode === '6face' ? default6FaceHandles() : default2CornerHandles();
+        extractStickersFromSlot(slot.id); renderScanCanvas();
+      });
+
+      document.getElementById('btn-auto-calibrate').addEventListener('click', () => {
+        autoBalanceFromSamples(); renderEditorNet(); updateValidationUI(); renderScanCanvas();
+      });
+
+      document.getElementById('btn-random-scramble').addEventListener('click', () => {
+        editorState = createRandomScrambleState(18); sampledRGBs.fill(null);
+        renderEditorNet(); updateValidationUI();
+      });
+
+      document.getElementById('btn-reset-solved').addEventListener('click', () => {
+        editorState = createSolvedState(DEFAULT_FACE_COLORS); sampledRGBs.fill(null);
+        renderEditorNet(); updateValidationUI();
+      });
+
+      
+      
+      
+      const scannerViewEl = document.getElementById('scanner-view');
+      const tutorViewEl = document.getElementById('tutor-view');
+      const topbar3dActions = document.getElementById('topbar-3d-actions');
+      const tabScanEl = document.getElementById('tab-scan');
+      const tabTutorEl = document.getElementById('tab-tutor');
+
+      const stageRibbonEl = document.getElementById('stage-ribbon');
+      const holdTopRowEl = document.getElementById('hold-top-row');
+      const holdFrontRowEl = document.getElementById('hold-front-row');
+      const mobileHoldInlineEl = document.getElementById('mobile-hold-inline');
+      const tutorPanelEl = document.getElementById('tutor-panel');
+      const btnToggleDetails = document.getElementById('btn-toggle-details');
+      const tutorStageBadgeEl = document.getElementById('tutor-stage-badge');
+      const tutorStepCounterEl = document.getElementById('tutor-step-counter');
+      const progressFillEl = document.getElementById('progress-fill');
+      const progressTrackEl = document.getElementById('progress-track');
+      const moveHeroEl = document.getElementById('move-hero');
+      const moveNotationEl = document.getElementById('move-notation');
+      const moveDescTitleEl = document.getElementById('move-desc-title');
+      const moveDescSubEl = document.getElementById('move-desc-sub');
+      const algBoxEl = document.getElementById('alg-box');
+      const algNameEl = document.getElementById('alg-name');
+      const algProgressEl = document.getElementById('alg-progress');
+      const algPillsEl = document.getElementById('alg-pills');
+      const lessonTextEl = document.getElementById('lesson-text');
+
+      const btnStepStart = document.getElementById('btn-step-start');
+      const btnStepPrev = document.getElementById('btn-step-prev');
+      const btnStepReplay = document.getElementById('btn-step-replay');
+      const btnStepNext = document.getElementById('btn-step-next');
+      const btnAutoplay = document.getElementById('btn-autoplay');
+      const labelAutoplay = document.getElementById('label-autoplay');
+      const btnSpeed = document.getElementById('btn-speed');
+      const btnAutoFollow = document.getElementById('btn-autofollow');
+
+      const SPEED_MODES = [
+        { label: 'Slow',   dur: 950, pause: 950 },
+        { label: 'Normal', dur: 680, pause: 750 },
+        { label: 'Fast',   dur: 340, pause: 420 },
+      ];
+      let speedIdx = 1;
+      let autoFollowCam = false; 
+      let isPeekingBack = false;
+      let isAutoPlaying = false;
+      let autoPlayTimer = null;
+      let settleTimer = null;
+
+      let tutorStartState = null;
+      let tutorSteps = [];
+      let tutorSnapshots = [];
+      let tutorStepIdx = 0;
+      let tutorStageNames = [];
+      let tutorBusy = false;
+
+      const BACK_CAM_DIR = new THREE.Vector3(-5.6, 3.6, -6.4).normalize();
+
+      
+      const MOVE_HAND_CUES = {
+        R:  'Push Right side UP (away from you)',
+        "R'": 'Pull Right side DOWN (toward you)',
+        R2: 'Turn Right side 180° (two clicks)',
+        L:  'Pull Left side DOWN (toward you)',
+        "L'": 'Push Left side UP (away from you)',
+        L2: 'Turn Left side 180° (two clicks)',
+        U:  'Push Top-front row to the LEFT',
+        "U'": 'Push Top-front row to the RIGHT',
+        U2: 'Turn Top layer 180° (two clicks)',
+        D:  'Push Bottom-front row to the RIGHT',
+        "D'": 'Push Bottom-front row to the LEFT',
+        D2: 'Turn Bottom layer 180° (two clicks)',
+        F:  'Turn Front face CLOCKWISE (top → right)',
+        "F'": 'Turn Front face COUNTER-CLOCKWISE (top → left)',
+        F2: 'Turn Front face 180° (two clicks)',
+        B:  'Slide Back-top edge to the LEFT',
+        "B'": 'Slide Back-top edge to the RIGHT',
+        B2: 'Turn Back face 180° (two clicks)',
+      };
+
+      function describeMoveHuman(move) {
+        return MOVE_HAND_CUES[move] || `Turn ${FACE_HUMAN_NAME[move[0]]} face`;
+      }
+
+      function getMoveDurationMs(move) {
+        const base = SPEED_MODES[speedIdx].dur;
+        return move.endsWith('2') ? Math.round(base * 1.35) : base;
+      }
+
+      function clearSettleTimer() {
+        if (settleTimer) { clearTimeout(settleTimer); settleTimer = null; }
+      }
+
+      function syncCameraFrame() {
+        const targetY = getTargetCameraOffsetY();
+        controls.target.set(0, targetY, 0);
+        const dir = camera.position.clone().sub(controls.target);
+        if (dir.lengthSq() < 0.001) dir.copy(HOME_CAM_DIR);
+        dir.normalize();
+        camera.position.copy(controls.target).addScaledVector(dir, getTargetCameraDistance());
+        controls.update();
+      }
+
+      function launchTutorFromEditor() {
+        const val = validateCubeState(editorState);
+        if (!val.valid) return;
+        stopWebcam();
+        stopAutoPlay();
+
+        const oriented = orientCubeForTeaching(editorState);
+        const solved = solveBeginnerLBL(oriented);
+        if (!solved.ok) { alert(solved.error); return; }
+
+        tutorStartState = oriented;
+        tutorSteps = solved.steps;
+        tutorSnapshots = [oriented.slice()];
+        let cur = oriented.slice();
+        for (const st of tutorSteps) { cur = applyMove(cur, st.move); tutorSnapshots.push(cur); }
+
+        tutorStageNames = [
+          `1. ${solved.dName} Cross`, `2. ${solved.dName} Corners`, `3. Middle Layer`,
+          `4. ${solved.uName} Cross`, `5. Align ${solved.uName} Edges`, `6. Position Corners`, `7. Twist Corners`,
+        ];
+
+        const topCol = COLOR_DEFS[oriented[faceIdx('U', 4)]];
+        const frontCol = COLOR_DEFS[oriented[faceIdx('F', 4)]];
+        holdTopRowEl.innerHTML = `<span class="swatch-dot" style="background:${topCol.hex}"></span> Top (U): ${topCol.name}`;
+        holdFrontRowEl.innerHTML = `<span class="swatch-dot" style="background:${frontCol.hex}"></span> Front (F): ${frontCol.name}`;
+        mobileHoldInlineEl.innerHTML = `<span>Hold:</span><span class="hold-chip"><span class="swatch-dot" style="background:${topCol.hex}"></span>${topCol.name} Top</span><span class="hold-chip"><span class="swatch-dot" style="background:${frontCol.hex}"></span>${frontCol.name} Front</span>`;
+
+        tutorStepIdx = 0;
+        tutorBusy = false;
+        applyStateTo3DCube(tutorSnapshots[0]);
+        setAppMode('tutor');
+        syncCameraFrame();
+        camTargetDir = HOME_CAM_DIR.clone();
+        renderTutorUI();
+      }
+
+      function setAppMode(mode) {
+        appMode = mode;
+        scannerViewEl.classList.toggle('hidden', mode !== 'scan');
+        tutorViewEl.classList.toggle('hidden', mode !== 'tutor');
+        topbar3dActions.classList.toggle('hidden', mode !== 'tutor');
+        tabScanEl.classList.toggle('active', mode === 'scan');
+        tabTutorEl.classList.toggle('active', mode === 'tutor');
+        tabScanEl.setAttribute('aria-selected', String(mode === 'scan'));
+        tabTutorEl.setAttribute('aria-selected', String(mode === 'tutor'));
+
+        if (mode === 'scan') {
+          stopAutoPlay(); clearArrow(); renderScanCanvas();
+        } else {
+          if (!tutorStartState) { launchTutorFromEditor(); return; }
+          syncCameraFrame();
+          renderTutorUI();
+        }
+      }
+
+      function renderStageRibbon() {
+        stageRibbonEl.innerHTML = '';
+        const activeStage = tutorStepIdx < tutorSteps.length ? tutorSteps[tutorStepIdx].stage : 8;
+        for (let s = 1; s <= 7; s++) {
+          const firstIdx = tutorSteps.findIndex((st) => st.stage === s);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'stage-chip';
+          btn.textContent = tutorStageNames[s - 1] || `Stage ${s}`;
+          if (firstIdx === -1) {
+            btn.classList.add('skipped');
+            if (s < activeStage) btn.classList.add('done');
+            btn.disabled = true;
+          } else {
+            if (s < activeStage) btn.classList.add('done');
+            else if (s === activeStage) btn.classList.add('current');
+            btn.addEventListener('click', () => jumpToStep(firstIdx));
+          }
+          stageRibbonEl.appendChild(btn);
+        }
+      }
+
+      function renderTutorUI() {
+        renderStageRibbon();
+        const total = tutorSteps.length;
+        progressFillEl.style.width = `${total === 0 ? 100 : (tutorStepIdx / total) * 100}%`;
+
+        btnStepStart.disabled = tutorBusy || tutorStepIdx === 0;
+        btnStepPrev.disabled = tutorBusy || tutorStepIdx === 0;
+        btnStepNext.disabled = tutorBusy || tutorStepIdx >= total;
+        btnStepReplay.disabled = tutorBusy || total === 0;
+        btnAutoplay.disabled = total === 0 || tutorStepIdx >= total;
+
+        if (total === 0 || tutorStepIdx >= total) {
+          tutorStageBadgeEl.textContent = 'Complete!';
+          tutorStepCounterEl.textContent = total === 0 ? 'Solved' : `Step ${total} / ${total}`;
+          moveHeroEl.classList.add('solved-hero');
+          moveNotationEl.textContent = '✓';
+          moveDescTitleEl.textContent = 'Rubik\'s Cube Solved!';
+          moveDescSubEl.textContent = total === 0 ? 'Your scanned cube is already solved.' : `Finished all ${total} guided beginner moves!`;
+          algBoxEl.style.display = 'none';
+          lessonTextEl.textContent = 'Great job! Orbit around the 3D cube to admire it, step back to review any stage, or scan another cube.';
+          clearArrow();
+          stopAutoPlay();
+          return;
+        }
+
+        const step = tutorSteps[tutorStepIdx];
+        moveHeroEl.classList.remove('solved-hero');
+        tutorStageBadgeEl.textContent = `Stage ${step.stage} · ${step.stageTitle}`;
+        tutorStepCounterEl.textContent = `Step ${tutorStepIdx + 1} / ${total}`;
+
+        moveNotationEl.textContent = step.move;
+        moveDescTitleEl.textContent = describeMoveHuman(step.move);
+        moveDescSubEl.textContent = `${step.move.endsWith('2') ? '180° half-turn' : '90° quarter-turn'} · ${step.subGoal}`;
+
+        algBoxEl.style.display = 'flex';
+        algNameEl.textContent = step.algName || 'Move Sequence';
+        algProgressEl.textContent = `${step.algIndex + 1} / ${step.algMoves.length}`;
+        algPillsEl.innerHTML = '';
+        step.algMoves.forEach((m, i) => {
+          const span = document.createElement('span');
+          span.className = 'alg-pill' + (i < step.algIndex ? ' done' : i === step.algIndex ? ' current' : '');
+          span.textContent = m;
+          algPillsEl.appendChild(span);
+        });
+
+        lessonTextEl.textContent = step.explanation;
+
+        if (!tutorBusy) {
+          showMoveArrow(step.move);
+          if (autoFollowCam && FACE_CAM_DIRS[step.move[0]]) {
+            camTargetDir = FACE_CAM_DIRS[step.move[0]].clone();
+          }
+        }
+      }
+
+      function jumpToStep(targetIdx) {
+        stopAutoPlay();
+        clearSettleTimer();
+        tutorBusy = false;
+        tutorStepIdx = Math.max(0, Math.min(tutorSteps.length, targetIdx));
+        applyStateTo3DCube(tutorSnapshots[tutorStepIdx]);
+        renderTutorUI();
+      }
+
+      function stepForward() {
+        if (tutorBusy || tutorStepIdx >= tutorSteps.length) return;
+        clearSettleTimer();
+        const step = tutorSteps[tutorStepIdx];
+        tutorBusy = true;
+        clearArrow();
+        renderTutorUI();
+
+        animateMoveOn3D(step.move, getMoveDurationMs(step.move), () => {
+          tutorStepIdx++;
+          applyStateTo3DCube(tutorSnapshots[tutorStepIdx]);
+          
+          settleTimer = setTimeout(() => {
+            settleTimer = null;
+            tutorBusy = false;
+            renderTutorUI();
+            if (isAutoPlaying) {
+              if (tutorStepIdx < tutorSteps.length) autoPlayTimer = setTimeout(stepForward, SPEED_MODES[speedIdx].pause);
+              else stopAutoPlay();
+            }
+          }, 260);
         });
       }
 
-      function resetCube() {
-        if (state !== STATE.IDLE) return;
-
-        queuedMoves = [];
-        moveHistory = [];
-        hasBeenScrambledOrMoved = false;
-
-        pivot.rotation.set(0, 0, 0);
-        pivot.updateMatrixWorld(true);
-
-        for (const cubie of cubies) {
-          const { x, y, z } = cubie.userData.initialPos;
-          cubeGroup.add(cubie);
-          cubie.position.set(x, y, z);
-          cubie.quaternion.identity();
-          cubie.rotation.set(0, 0, 0);
-          cubie.scale.set(1, 1, 1);
-          cubie.userData.pos.x = x;
-          cubie.userData.pos.y = y;
-          cubie.userData.pos.z = z;
-        }
-
-        resetPulse = 1.0;
-        updateUI();
+      function stepBackward() {
+        if (tutorBusy || tutorStepIdx <= 0) return;
+        stopAutoPlay();
+        clearSettleTimer();
+        const prevStep = tutorSteps[tutorStepIdx - 1];
+        tutorBusy = true;
+        clearArrow();
+        renderTutorUI();
+        animateMoveOn3D(invertMove(prevStep.move), getMoveDurationMs(prevStep.move), () => {
+          tutorStepIdx--;
+          applyStateTo3DCube(tutorSnapshots[tutorStepIdx]);
+          settleTimer = setTimeout(() => {
+            settleTimer = null;
+            tutorBusy = false;
+            renderTutorUI();
+          }, 200);
+        });
       }
 
-      if (btnScramble) btnScramble.addEventListener('click', scrambleCube);
-      if (btnUndo) btnUndo.addEventListener('click', undoLastMove);
-      if (btnReset) btnReset.addEventListener('click', resetCube);
+      function replayCurrentMove() {
+        if (tutorBusy || !tutorSteps.length) return;
+        stopAutoPlay();
+        clearSettleTimer();
+        const idxToPreview = tutorStepIdx < tutorSteps.length ? tutorStepIdx : tutorSteps.length - 1;
+        const move = tutorSteps[idxToPreview].move;
+        tutorBusy = true;
+        applyStateTo3DCube(tutorSnapshots[idxToPreview]);
+        showMoveArrow(move);
+        renderTutorUI();
+        settleTimer = setTimeout(() => {
+          clearArrow();
+          animateMoveOn3D(move, Math.round(getMoveDurationMs(move) * 1.1), () => {
+            settleTimer = setTimeout(() => {
+              settleTimer = null;
+              tutorBusy = false;
+              applyStateTo3DCube(tutorSnapshots[tutorStepIdx]);
+              renderTutorUI();
+            }, 420);
+          });
+        }, 220);
+      }
+
+      function startAutoPlay() {
+        if (tutorStepIdx >= tutorSteps.length) return;
+        isAutoPlaying = true;
+        labelAutoplay.textContent = 'Pause';
+        if (!tutorBusy) stepForward();
+      }
+
+      function stopAutoPlay() {
+        isAutoPlaying = false;
+        if (autoPlayTimer) { clearTimeout(autoPlayTimer); autoPlayTimer = null; }
+        labelAutoplay.textContent = 'Play';
+      }
+
+      btnStartTutor.addEventListener('click', launchTutorFromEditor);
+      tabScanEl.addEventListener('click', () => setAppMode('scan'));
+      tabTutorEl.addEventListener('click', () => {
+        if (validateCubeState(editorState).valid) launchTutorFromEditor();
+        else setAppMode('scan');
+      });
+
+      btnToggleDetails.addEventListener('click', () => {
+        const collapsed = tutorPanelEl.classList.toggle('mobile-collapsed');
+        btnToggleDetails.setAttribute('aria-expanded', String(!collapsed));
+        btnToggleDetails.textContent = collapsed ? 'Why?' : 'Hide';
+      });
+
+      btnStepStart.addEventListener('click', () => jumpToStep(0));
+      btnStepPrev.addEventListener('click', stepBackward);
+      btnStepNext.addEventListener('click', () => { stopAutoPlay(); stepForward(); });
+      btnStepReplay.addEventListener('click', replayCurrentMove);
+      btnAutoplay.addEventListener('click', () => { if (isAutoPlaying) stopAutoPlay(); else startAutoPlay(); });
+
+      btnSpeed.addEventListener('click', () => {
+        speedIdx = (speedIdx + 1) % SPEED_MODES.length;
+        btnSpeed.textContent = SPEED_MODES[speedIdx].label;
+      });
+
+      btnAutoFollow.addEventListener('click', () => {
+        autoFollowCam = !autoFollowCam;
+        btnAutoFollow.textContent = autoFollowCam ? 'Cam: Auto' : 'Cam: Fixed';
+        btnAutoFollow.classList.toggle('active', autoFollowCam);
+        btnAutoFollow.style.borderColor = autoFollowCam ? 'rgba(56,189,248,0.45)' : 'var(--border)';
+        btnAutoFollow.style.color = autoFollowCam ? '#bae6fd' : 'var(--text-dim)';
+      });
+
+      const btnPeekBack = document.getElementById('btn-peek-back');
+      const labelPeekBack = document.getElementById('label-peek-back');
+      function updatePeekBackUI() {
+        btnPeekBack.classList.toggle('active', isPeekingBack);
+        labelPeekBack.innerHTML = isPeekingBack
+          ? 'Front<span class="pill-text-hide-xs"> View</span>'
+          : 'Peek<span class="pill-text-hide-xs"> Back</span>';
+      }
+
+      btnPeekBack.addEventListener('click', () => {
+        isPeekingBack = !isPeekingBack;
+        camTargetDir = isPeekingBack ? BACK_CAM_DIR.clone() : HOME_CAM_DIR.clone();
+        updatePeekBackUI();
+      });
+
+      progressTrackEl.addEventListener('click', (e) => {
+        if (!tutorSteps.length) return;
+        const rect = progressTrackEl.getBoundingClientRect();
+        const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        jumpToStep(Math.round(frac * tutorSteps.length));
+      });
+
+      document.getElementById('btn-toggle-labels').addEventListener('click', (e) => {
+        showFaceLabels = !showFaceLabels;
+        e.currentTarget.classList.toggle('active', showFaceLabels);
+      });
+
+      document.getElementById('btn-reset-camera').addEventListener('click', () => {
+        isPeekingBack = false;
+        updatePeekBackUI();
+        syncCameraFrame();
+        camTargetDir = HOME_CAM_DIR.clone();
+      });
 
       window.addEventListener('keydown', (e) => {
-        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
-          e.preventDefault();
-          undoLastMove();
+        if (appMode !== 'tutor') return;
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.code === 'Space' || e.code === 'ArrowRight') {
+          e.preventDefault(); stopAutoPlay(); stepForward();
+        } else if (e.code === 'ArrowLeft') {
+          e.preventDefault(); stepBackward();
+        } else if (e.key.toLowerCase() === 'r') {
+          e.preventDefault(); replayCurrentMove();
         }
       });
 
@@ -905,28 +2517,48 @@ Reset</button></div><div class=hint>Drag a face to turn · Drag background (or r
         camera.aspect = window.innerWidth / window.innerHeight;
         camera.updateProjectionMatrix();
         renderer.setSize(window.innerWidth, window.innerHeight);
-        const dir = camera.position.clone().sub(controls.target).normalize();
-        camera.position.copy(controls.target).addScaledVector(dir, getTargetCameraDistance());
+        syncCameraFrame();
+        if (appMode === 'scan') renderScanCanvas();
       });
 
       function animate(now) {
         requestAnimationFrame(animate);
 
-        stepAnimation(now);
+        if (activeAnim) {
+          const t = Math.min(1, (now - activeAnim.startTime) / activeAnim.duration);
+          pivot.rotation[activeAnim.axis] = activeAnim.targetAngle * easeInOutCubic(t);
+          if (t >= 1) {
+            const done = activeAnim;
+            activeAnim = null;
+            detachAndSnapSlice(done.axis, done.targetQuarterTurns);
+            if (done.onDone) done.onDone();
+          }
+        }
 
-        if (resetPulse > 0) {
-          resetPulse = Math.max(0, resetPulse - 0.08);
-          const s = 1 - Math.sin(resetPulse * Math.PI) * 0.045;
-          cubeGroup.scale.setScalar(s);
-        } else if (cubeGroup.scale.x !== 1) {
-          cubeGroup.scale.setScalar(1);
+        if (arrowRoot.visible) {
+          arrowRoot.scale.setScalar(1 + Math.sin(now * 0.0055) * 0.032);
+        }
+
+        if (camTargetDir && appMode === 'tutor') {
+          const curOffset = camera.position.clone().sub(controls.target);
+          const dist = curOffset.length() || getTargetCameraDistance();
+          const curDir = curOffset.normalize();
+          curDir.lerp(camTargetDir, 0.08).normalize();
+          camera.position.copy(controls.target).addScaledVector(curDir, dist);
+          if (curDir.distanceTo(camTargetDir) < 0.015) camTargetDir = null;
         }
 
         controls.update();
         renderer.render(scene, camera);
+
+        const curFace = (appMode === 'tutor' && tutorStepIdx < tutorSteps.length) ? tutorSteps[tutorStepIdx].move[0] : null;
+        updateFaceLabels(curFace);
       }
 
-      updateUI();
+      renderSlotStrip();
+      renderEditorNet();
+      updateValidationUI();
+      renderScanCanvas();
       requestAnimationFrame(animate);
     } catch (err) {
       showError(err);
