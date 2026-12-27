@@ -39,8 +39,9 @@ Auto-Balance
 Random
 </button>
 <button class="btn btn-sm" id=btn-reset-solved type=button title="Reset net to solved state">
-Solved</button></div></div><div class=palette-bar><span style=font-size:11.5px;color:var(--text-dim);font-weight:600>Paint:</span><div class=palette-swatches id=palette-swatches></div></div><div class=cube-net id=cube-net></div><div class="status-box valid" id=validator-box aria-live=polite><span class=status-dot></span><div id=validator-msg>Cube state is valid and solvable!</div></div><button class="btn btn-good" id=btn-start-tutor type=button style=min-height:48px;font-size:14px;width:100%>
-Build 3D Cube & Teach Me to Solve →</button><div class=mini-preview-note>Tip: If a face photo was taken sideways, tap the ↻ button on that face in the net above to rotate it 90°.</div></section></main><div id=tutor-view class=hidden><nav class=stage-ribbon id=stage-ribbon aria-label="Solving stages"></nav><aside class=hold-badge id=hold-badge><span style=font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted)>Hold Your Real Cube</span><div class=hold-row id=hold-top-row></div><div class=hold-row id=hold-front-row></div><span style=font-size:10.5px;color:var(--text-muted);margin-top:2px>Keep this orientation steady — arrows show each turn.</span></aside><div class=tutor-bottom-stack><aside class="tutor-panel mobile-collapsed" id=tutor-panel><div class=tutor-stage-row><span class=stage-badge id=tutor-stage-badge>Stage 1</span><div class=step-counter-group><span class=step-counter id=tutor-step-counter>Step 0 / 0</span>
+Solved</button></div></div><div class=palette-bar><span style=font-size:11.5px;color:var(--text-dim);font-weight:600>Paint:</span><div class=palette-swatches id=palette-swatches></div></div><div class=cube-net id=cube-net></div><div class="status-box valid" id=validator-box aria-live=polite><span class=status-dot></span><div id=validator-msg>Cube state is valid and solvable!</div></div><div style=display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap><span style=font-size:11.5px;color:var(--text-dim);font-weight:600>Solve Method:</span><div class=seg-tabs role=tablist aria-label="Solve method"><button class="seg-tab active" id=solvemode-shortest type=button>Shortest (~20 moves)</button>
+<button class=seg-tab id=solvemode-beginner type=button>Beginner (7 stages)</button></div></div><button class="btn btn-good" id=btn-start-tutor type=button style=min-height:48px;font-size:14px;width:100%>
+Build 3D Cube & Solve Step by Step →</button><div class=mini-preview-note>Tip: If a face photo was taken sideways, tap the ↻ button on that face in the net above to rotate it 90°.</div></section></main><div id=tutor-view class=hidden><nav class=stage-ribbon id=stage-ribbon aria-label="Solving stages"></nav><aside class=hold-badge id=hold-badge><span style=font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted)>Hold Your Real Cube</span><div class=hold-row id=hold-top-row></div><div class=hold-row id=hold-front-row></div><span style=font-size:10.5px;color:var(--text-muted);margin-top:2px>Keep this orientation steady — arrows show each turn.</span></aside><div class=tutor-bottom-stack><aside class="tutor-panel mobile-collapsed" id=tutor-panel><div class=tutor-stage-row><span class=stage-badge id=tutor-stage-badge>Stage 1</span><div class=step-counter-group><span class=step-counter id=tutor-step-counter>Step 0 / 0</span>
 <button class=details-toggle id=btn-toggle-details type=button aria-expanded=false>Why?</button></div></div><div class=mobile-hold-inline id=mobile-hold-inline></div><div class=progress-track id=progress-track title="Tap to jump to any step"><div class=progress-fill id=progress-fill></div></div><div class=move-hero id=move-hero><div class=move-notation id=move-notation>R</div><div style=min-width:0><div class=move-desc-title id=move-desc-title>Turn Right Face Clockwise</div><div class=move-desc-sub id=move-desc-sub>90° turn · Place White-Green edge</div></div></div><div class=tutor-details id=tutor-details><div class=alg-box id=alg-box><div class=alg-header><span id=alg-name>Algorithm</span>
 <span id=alg-progress>1 / 4</span></div><div class=alg-pills id=alg-pills></div></div><p class=lesson-text id=lesson-text></p></div></aside><div class=playback-dock><div class=playback-bar role=toolbar aria-label="Step playback controls"><button class=btn id=btn-step-start type=button title="Jump to start of solve" aria-label=Start>
 <svg viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
@@ -779,6 +780,427 @@ Cam: Fixed</button></div><div class=kbd-hint>Space / → Next move · ← Previo
 
         if (!isSolved(st)) return { ok: false, error: 'Solver verification error: cube not solved.' };
         return { ok: true, steps, dName, uName };
+      }
+
+      
+      
+      
+      const K_MOVE_NAMES = [
+        'U', 'U2', "U'", 'R', 'R2', "R'", 'F', 'F2', "F'",
+        'D', 'D2', "D'", 'L', 'L2', "L'", 'B', 'B2', "B'",
+      ];
+      const K_P2_MOVES = [0, 1, 2, 4, 7, 9, 10, 11, 13, 16];
+      const K_P2_FACE = K_P2_MOVES.map((mi) => (mi / 3) | 0);
+      const K_IS_P2 = new Uint8Array(18);
+      for (const mi of K_P2_MOVES) K_IS_P2[mi] = 1;
+
+      function faceletToCubie(rawState) {
+        const centerToFace = {};
+        for (let fi = 0; fi < 6; fi++) centerToFace[rawState[fi * 9 + 4]] = FACES[fi];
+        const fState = rawState.map((c) => centerToFace[c]);
+
+        const cp = new Uint8Array(8), co = new Uint8Array(8);
+        for (let i = 0; i < 8; i++) {
+          const cols = CORNER_SPECS[i].indices.map((idx) => fState[idx]);
+          for (let j = 0; j < 8; j++) {
+            const t = CORNER_SPECS[j].faces;
+            if (cols[0] === t[0] && cols[1] === t[1] && cols[2] === t[2]) { cp[i] = j; co[i] = 0; break; }
+            if (cols[0] === t[2] && cols[1] === t[0] && cols[2] === t[1]) { cp[i] = j; co[i] = 1; break; }
+            if (cols[0] === t[1] && cols[1] === t[2] && cols[2] === t[0]) { cp[i] = j; co[i] = 2; break; }
+          }
+        }
+        const ep = new Uint8Array(12), eo = new Uint8Array(12);
+        for (let i = 0; i < 12; i++) {
+          const c0 = fState[EDGE_SPECS[i].indices[0]], c1 = fState[EDGE_SPECS[i].indices[1]];
+          for (let j = 0; j < 12; j++) {
+            const t = EDGE_SPECS[j].faces;
+            if (c0 === t[0] && c1 === t[1]) { ep[i] = j; eo[i] = 0; break; }
+            if (c0 === t[1] && c1 === t[0]) { ep[i] = j; eo[i] = 1; break; }
+          }
+        }
+        return { cp, co, ep, eo };
+      }
+
+      function multiplyCubie(a, b) {
+        const cp = new Uint8Array(8), co = new Uint8Array(8);
+        for (let i = 0; i < 8; i++) {
+          cp[i] = a.cp[b.cp[i]];
+          co[i] = (a.co[b.cp[i]] + b.co[i]) % 3;
+        }
+        const ep = new Uint8Array(12), eo = new Uint8Array(12);
+        for (let i = 0; i < 12; i++) {
+          ep[i] = a.ep[b.ep[i]];
+          eo[i] = a.eo[b.ep[i]] ^ b.eo[i];
+        }
+        return { cp, co, ep, eo };
+      }
+
+      const K_SOLVED_FACELET = [];
+      for (const f of FACES) for (let i = 0; i < 9; i++) K_SOLVED_FACELET.push(f);
+      const K_MOVE_CUBIES = K_MOVE_NAMES.map((m) => faceletToCubie(applyMove(K_SOLVED_FACELET, m)));
+      const K_SOLVED_CUBIE = faceletToCubie(K_SOLVED_FACELET);
+
+      const K_CNK = Array.from({ length: 13 }, () => new Int32Array(13));
+      for (let n = 0; n <= 12; n++) {
+        K_CNK[n][0] = 1;
+        for (let k = 1; k <= n; k++) K_CNK[n][k] = K_CNK[n - 1][k - 1] + K_CNK[n - 1][k];
+      }
+      const K_FACT = [1, 1, 2, 6, 24, 120, 720, 5040, 40320];
+
+      function kGetTwist(co) { let t = 0; for (let i = 0; i < 7; i++) t = t * 3 + co[i]; return t; }
+      function kSetTwist(co, t) { let s = 0; for (let i = 6; i >= 0; i--) { co[i] = t % 3; s += co[i]; t = (t / 3) | 0; } co[7] = (3 - (s % 3)) % 3; }
+      function kGetFlip(eo) { let f = 0; for (let i = 0; i < 11; i++) f = (f << 1) | eo[i]; return f; }
+      function kSetFlip(eo, f) { let s = 0; for (let i = 10; i >= 0; i--) { eo[i] = f & 1; s ^= eo[i]; f >>= 1; } eo[11] = s; }
+
+      function kGetSlice(ep) {
+        let rank = 0, k = 4;
+        for (let i = 11; i >= 0 && k > 0; i--) { if (ep[i] >= 8) { rank += K_CNK[i][k]; k--; } }
+        return 494 - rank;
+      }
+      function kSetSlice(ep, idx) {
+        let rank = 494 - idx, k = 4, se = 8, oe = 0;
+        for (let i = 11; i >= 0; i--) {
+          if (k > 0 && rank >= K_CNK[i][k]) { rank -= K_CNK[i][k]; ep[i] = se++; k--; }
+          else ep[i] = oe++;
+        }
+      }
+
+      function kPermToRank(arr, n) {
+        let rank = 0;
+        for (let i = 0; i < n - 1; i++) {
+          let smaller = 0, v = arr[i];
+          for (let j = i + 1; j < n; j++) if (arr[j] < v) smaller++;
+          rank += smaller * K_FACT[n - 1 - i];
+        }
+        return rank;
+      }
+      function kRankToPerm(arr, n, rank) {
+        const avail = [];
+        for (let i = 0; i < n; i++) avail.push(i);
+        for (let i = 0; i < n; i++) {
+          const f = K_FACT[n - 1 - i], q = (rank / f) | 0;
+          rank %= f;
+          arr[i] = avail.splice(q, 1)[0];
+        }
+      }
+
+      function kCubieKey(cb) {
+        let s = '';
+        for (let i = 0; i < 8; i++) s += String.fromCharCode(48 + cb.cp[i] * 3 + cb.co[i]);
+        for (let i = 0; i < 12; i++) s += String.fromCharCode(48 + cb.ep[i] * 2 + cb.eo[i]);
+        return s;
+      }
+      function kInvertMoveIdx(mi) { return ((mi / 3) | 0) * 3 + (2 - (mi % 3)); }
+
+      
+      let kShortTable = null;
+      let kTables = null;
+
+      function ensureShortTable() {
+        if (kShortTable) return kShortTable;
+        kShortTable = new Map();
+        kShortTable.set(kCubieKey(K_SOLVED_CUBIE), []);
+        let frontier = [{ cb: K_SOLVED_CUBIE, path: [], lastFace: -1 }];
+        for (let d = 1; d <= 3; d++) {
+          const next = [];
+          for (const node of frontier) {
+            for (let m = 0; m < 18; m++) {
+              const f = (m / 3) | 0;
+              if (f === node.lastFace) continue;
+              if (node.lastFace !== -1 && (f % 3) === (node.lastFace % 3) && f < node.lastFace) continue;
+              const ncb = multiplyCubie(node.cb, K_MOVE_CUBIES[m]);
+              const key = kCubieKey(ncb);
+              if (!kShortTable.has(key)) {
+                const npath = node.path.concat(m);
+                kShortTable.set(key, npath);
+                if (d < 3) next.push({ cb: ncb, path: npath, lastFace: f });
+              }
+            }
+          }
+          frontier = next;
+        }
+        return kShortTable;
+      }
+
+      function solveExactShortCubie(startCubie) {
+        const tbl = ensureShortTable();
+        const startKey = kCubieKey(startCubie);
+        if (tbl.has(startKey)) {
+          return tbl.get(startKey).slice().reverse().map(kInvertMoveIdx).map((m) => K_MOVE_NAMES[m]);
+        }
+        let best = null;
+        let frontier = [{ cb: startCubie, path: [], lastFace: -1 }];
+        const visited = new Set([startKey]);
+        for (let d = 1; d <= 3; d++) {
+          const next = [];
+          for (const node of frontier) {
+            for (let m = 0; m < 18; m++) {
+              const f = (m / 3) | 0;
+              if (f === node.lastFace) continue;
+              if (node.lastFace !== -1 && (f % 3) === (node.lastFace % 3) && f < node.lastFace) continue;
+              const ncb = multiplyCubie(node.cb, K_MOVE_CUBIES[m]);
+              const key = kCubieKey(ncb);
+              const npath = node.path.concat(m);
+              if (tbl.has(key)) {
+                const full = npath.concat(tbl.get(key).slice().reverse().map(kInvertMoveIdx));
+                if (!best || full.length < best.length) best = full;
+              }
+              if (d < 3 && !visited.has(key)) {
+                visited.add(key);
+                next.push({ cb: ncb, path: npath, lastFace: f });
+              }
+            }
+          }
+          if (best && best.length <= d + 3) break;
+          frontier = next;
+        }
+        return best ? best.map((m) => K_MOVE_NAMES[m]) : null;
+      }
+
+      function ensureKociembaTables() {
+        if (kTables) return kTables;
+        const N_TWIST = 2187, N_FLIP = 2048, N_SLICE = 495, N_CP = 40320, N_EP = 40320, N_SP = 24;
+        const twistMove = new Uint16Array(N_TWIST * 18);
+        const flipMove = new Uint16Array(N_FLIP * 18);
+        const sliceMove = new Uint16Array(N_SLICE * 18);
+        const cpMove = new Uint16Array(N_CP * 10);
+        const epMove = new Uint16Array(N_EP * 10);
+        const spMove = new Uint8Array(N_SP * 10);
+
+        const co = new Uint8Array(8), nco = new Uint8Array(8);
+        for (let i = 0; i < N_TWIST; i++) {
+          kSetTwist(co, i);
+          for (let m = 0; m < 18; m++) {
+            const mc = K_MOVE_CUBIES[m];
+            for (let k = 0; k < 8; k++) nco[k] = (co[mc.cp[k]] + mc.co[k]) % 3;
+            twistMove[i * 18 + m] = kGetTwist(nco);
+          }
+        }
+        const eo = new Uint8Array(12), neo = new Uint8Array(12);
+        for (let i = 0; i < N_FLIP; i++) {
+          kSetFlip(eo, i);
+          for (let m = 0; m < 18; m++) {
+            const mc = K_MOVE_CUBIES[m];
+            for (let k = 0; k < 12; k++) neo[k] = eo[mc.ep[k]] ^ mc.eo[k];
+            flipMove[i * 18 + m] = kGetFlip(neo);
+          }
+        }
+        const ep = new Uint8Array(12), nep = new Uint8Array(12);
+        for (let i = 0; i < N_SLICE; i++) {
+          kSetSlice(ep, i);
+          for (let m = 0; m < 18; m++) {
+            const mc = K_MOVE_CUBIES[m];
+            for (let k = 0; k < 12; k++) nep[k] = ep[mc.ep[k]];
+            sliceMove[i * 18 + m] = kGetSlice(nep);
+          }
+        }
+        const p2Cubies = K_P2_MOVES.map((mi) => K_MOVE_CUBIES[mi]);
+        const arr8 = new Uint8Array(8), next8 = new Uint8Array(8);
+        for (let i = 0; i < N_CP; i++) {
+          kRankToPerm(arr8, 8, i);
+          for (let m = 0; m < 10; m++) {
+            const mc = p2Cubies[m];
+            for (let k = 0; k < 8; k++) next8[k] = arr8[mc.cp[k]];
+            cpMove[i * 10 + m] = kPermToRank(next8, 8);
+          }
+        }
+        for (let i = 0; i < N_EP; i++) {
+          kRankToPerm(arr8, 8, i);
+          for (let m = 0; m < 10; m++) {
+            const mc = p2Cubies[m];
+            for (let k = 0; k < 8; k++) next8[k] = arr8[mc.ep[k]];
+            epMove[i * 10 + m] = kPermToRank(next8, 8);
+          }
+        }
+        const arr4 = new Uint8Array(4), next4 = new Uint8Array(4);
+        for (let i = 0; i < N_SP; i++) {
+          kRankToPerm(arr4, 4, i);
+          for (let m = 0; m < 10; m++) {
+            const mc = p2Cubies[m];
+            for (let k = 0; k < 4; k++) next4[k] = arr4[mc.ep[8 + k] - 8];
+            spMove[i * 10 + m] = kPermToRank(next4, 4);
+          }
+        }
+
+        function buildPrune(nA, nB, moveA, moveB, nMoves) {
+          const total = nA * nB;
+          const dist = new Uint8Array(total);
+          dist.fill(255);
+          dist[0] = 0;
+          let depth = 0, filled = 1;
+          while (filled < total) {
+            let added = 0;
+            for (let idx = 0; idx < total; idx++) {
+              if (dist[idx] !== depth) continue;
+              const a = (idx / nB) | 0, b = idx - a * nB;
+              const aOff = a * nMoves, bOff = b * nMoves;
+              for (let m = 0; m < nMoves; m++) {
+                const nIdx = moveA[aOff + m] * nB + moveB[bOff + m];
+                if (dist[nIdx] === 255) { dist[nIdx] = depth + 1; added++; }
+              }
+            }
+            if (!added) break;
+            filled += added;
+            depth++;
+          }
+          return dist;
+        }
+
+        kTables = {
+          twistMove, flipMove, sliceMove, cpMove, epMove, spMove,
+          pruneTwistSlice: buildPrune(N_TWIST, N_SLICE, twistMove, sliceMove, 18),
+          pruneFlipSlice:  buildPrune(N_FLIP,  N_SLICE, flipMove,  sliceMove, 18),
+          pruneCpSp:       buildPrune(N_CP,    N_SP,    cpMove,    spMove,    10),
+          pruneEpSp:       buildPrune(N_EP,    N_SP,    epMove,    spMove,    10),
+        };
+        return kTables;
+      }
+
+      function solveShortestOptimal(rawState, timeBudgetMs = 140) {
+        const val = validateCubeState(rawState);
+        if (!val.valid) return { ok: false, error: val.reason };
+        if (isSolved(rawState)) return { ok: true, steps: [], stageNames: ['Solved'] };
+
+        const startCubie = faceletToCubie(rawState);
+
+        
+        const shortSol = solveExactShortCubie(startCubie);
+        if (shortSol) {
+          const steps = shortSol.map((m, i) => ({
+            move: m,
+            stage: 1,
+            stageTitle: 'Optimal Solution',
+            subGoal: `Exact shortest path (${shortSol.length} ${shortSol.length === 1 ? 'move' : 'moves'})`,
+            algName: `Optimal ${shortSol.length}-Move Solution`,
+            algMoves: shortSol,
+            algIndex: i,
+            explanation: `This cube is only ${shortSol.length} ${shortSol.length === 1 ? 'move' : 'moves'} away from solved — follow each move steadily without rotating the cube.`,
+          }));
+          return { ok: true, steps, stageNames: [`Optimal (${shortSol.length} moves)`] };
+        }
+
+        
+        const tbl = ensureKociembaTables();
+        const tStart = performance.now();
+        const twist0 = kGetTwist(startCubie.co);
+        const flip0 = kGetFlip(startCubie.eo);
+        const slice0 = kGetSlice(startCubie.ep);
+        const N_SLICE = 495, N_SP = 24;
+
+        let bestP1 = null, bestP2 = null, bestLen = 28;
+        const p1Buf = new Int32Array(30), p2Buf = new Int32Array(30);
+        let nodes = 0, timedOut = false;
+
+        function searchP2(cp, ep, sp, depthLeft, lastFace, p2Len) {
+          const h = Math.max(tbl.pruneCpSp[cp * N_SP + sp], tbl.pruneEpSp[ep * N_SP + sp]);
+          if (h > depthLeft) return false;
+          if (depthLeft === 0) return cp === 0 && ep === 0 && sp === 0;
+          const cpOff = cp * 10, epOff = ep * 10, spOff = sp * 10;
+          for (let m = 0; m < 10; m++) {
+            const f = K_P2_FACE[m];
+            if (f === lastFace) continue;
+            if (lastFace !== -1 && (f % 3) === (lastFace % 3) && f < lastFace) continue;
+            p2Buf[p2Len] = K_P2_MOVES[m];
+            if (searchP2(tbl.cpMove[cpOff + m], tbl.epMove[epOff + m], tbl.spMove[spOff + m], depthLeft - 1, f, p2Len + 1)) {
+              return true;
+            }
+          }
+          return false;
+        }
+
+        function searchP1(twist, flip, slice, depthLeft, lastFace, p1Len) {
+          if (timedOut) return;
+          if ((++nodes & 4095) === 0 && bestP1 && (performance.now() - tStart) > timeBudgetMs) {
+            timedOut = true;
+            return;
+          }
+          const h = Math.max(tbl.pruneTwistSlice[twist * N_SLICE + slice], tbl.pruneFlipSlice[flip * N_SLICE + slice]);
+          if (h > depthLeft) return;
+
+          if (depthLeft === 0) {
+            if (twist !== 0 || flip !== 0 || slice !== 0) return;
+            if (p1Len > 0 && K_IS_P2[p1Buf[p1Len - 1]]) return;
+
+            let cb = startCubie;
+            for (let i = 0; i < p1Len; i++) cb = multiplyCubie(cb, K_MOVE_CUBIES[p1Buf[i]]);
+            const cp = kPermToRank(cb.cp, 8);
+            const ep = kPermToRank(cb.ep, 8);
+            const sp = kPermToRank([cb.ep[8] - 8, cb.ep[9] - 8, cb.ep[10] - 8, cb.ep[11] - 8], 4);
+
+            const maxP2 = bestLen - 1 - p1Len;
+            const minP2 = Math.max(tbl.pruneCpSp[cp * N_SP + sp], tbl.pruneEpSp[ep * N_SP + sp]);
+            if (minP2 > maxP2) return;
+
+            for (let d2 = minP2; d2 <= maxP2; d2++) {
+              if (searchP2(cp, ep, sp, d2, lastFace, 0)) {
+                bestLen = p1Len + d2;
+                bestP1 = [];
+                for (let i = 0; i < p1Len; i++) bestP1.push(K_MOVE_NAMES[p1Buf[i]]);
+                bestP2 = [];
+                for (let i = 0; i < d2; i++) bestP2.push(K_MOVE_NAMES[p2Buf[i]]);
+                if (bestLen <= 20) timedOut = true;
+                return;
+              }
+            }
+            return;
+          }
+
+          const tOff = twist * 18, fOff = flip * 18, sOff = slice * 18;
+          for (let m = 0; m < 18; m++) {
+            const f = (m / 3) | 0;
+            if (f === lastFace) continue;
+            if (lastFace !== -1 && (f % 3) === (lastFace % 3) && f < lastFace) continue;
+            p1Buf[p1Len] = m;
+            searchP1(tbl.twistMove[tOff + m], tbl.flipMove[fOff + m], tbl.sliceMove[sOff + m], depthLeft - 1, f, p1Len + 1);
+            if (timedOut) return;
+          }
+        }
+
+        const minD1 = Math.max(tbl.pruneTwistSlice[twist0 * N_SLICE + slice0], tbl.pruneFlipSlice[flip0 * N_SLICE + slice0]);
+        for (let d1 = minD1; d1 < bestLen; d1++) {
+          searchP1(twist0, flip0, slice0, d1, -1, 0);
+          if (timedOut || (bestP1 && d1 + 1 >= bestLen)) break;
+        }
+
+        if (!bestP1) return solveBeginnerLBL(rawState); 
+
+        
+        let chk = rawState.slice();
+        const allMoves = bestP1.concat(bestP2);
+        for (const m of allMoves) chk = applyMove(chk, m);
+        if (!isSolved(chk)) return solveBeginnerLBL(rawState);
+
+        const steps = [];
+        const stageNames = [];
+        let stageNum = 0;
+        if (bestP1.length > 0) {
+          stageNum++;
+          stageNames.push(`1. Align Cube (${bestP1.length})`);
+          bestP1.forEach((m, i) => {
+            steps.push({
+              move: m, stage: stageNum, stageTitle: 'Phase 1: Align Cube',
+              subGoal: `Kociemba shortest solve (${allMoves.length} moves total)`,
+              algName: `Phase 1 · Align Orientation (${bestP1.length} moves)`,
+              algMoves: bestP1, algIndex: i,
+              explanation: `Phase 1 aligns all corner twists, edge flips, and middle-slice edges so the entire cube can be finished using half-turns and top/bottom moves.`,
+            });
+          });
+        }
+        if (bestP2.length > 0) {
+          stageNum++;
+          stageNames.push(`${stageNum}. Finish All Faces (${bestP2.length})`);
+          bestP2.forEach((m, i) => {
+            steps.push({
+              move: m, stage: stageNum, stageTitle: 'Phase 2: Finish All Faces',
+              subGoal: `Kociemba shortest solve (${allMoves.length} moves total)`,
+              algName: `Phase 2 · Solve Cube (${bestP2.length} moves)`,
+              algMoves: bestP2, algIndex: i,
+              explanation: `Phase 2 locks every piece into its solved home position using only U/D turns and 180° side turns — keep holding the cube steady!`,
+            });
+          });
+        }
+
+        return { ok: true, steps, stageNames };
       }
 
       
@@ -2212,40 +2634,83 @@ Cam: Fixed</button></div><div class=kbd-hint>Space / → Next move · ← Previo
         controls.update();
       }
 
+      let solverMode = 'shortest'; 
+      const btnSolveShortest = document.getElementById('solvemode-shortest');
+      const btnSolveBeginner = document.getElementById('solvemode-beginner');
+
+      function updateSolverModeButtons() {
+        btnSolveShortest.classList.toggle('active', solverMode === 'shortest');
+        btnSolveBeginner.classList.toggle('active', solverMode === 'beginner');
+      }
+
+      btnSolveShortest.addEventListener('click', () => {
+        solverMode = 'shortest';
+        updateSolverModeButtons();
+      });
+
+      btnSolveBeginner.addEventListener('click', () => {
+        solverMode = 'beginner';
+        updateSolverModeButtons();
+      });
+
       function launchTutorFromEditor() {
         const val = validateCubeState(editorState);
         if (!val.valid) return;
         stopWebcam();
         stopAutoPlay();
+        clearSettleTimer();
 
-        const oriented = orientCubeForTeaching(editorState);
-        const solved = solveBeginnerLBL(oriented);
-        if (!solved.ok) { alert(solved.error); return; }
+        
+        const needsInit = solverMode === 'shortest' && !kTables && !isSolved(editorState);
+        if (needsInit) {
+          btnStartTutor.disabled = true;
+          btnStartTutor.textContent = 'Finding shortest solution…';
+        }
 
-        tutorStartState = oriented;
-        tutorSteps = solved.steps;
-        tutorSnapshots = [oriented.slice()];
-        let cur = oriented.slice();
-        for (const st of tutorSteps) { cur = applyMove(cur, st.move); tutorSnapshots.push(cur); }
+        setTimeout(() => {
+          let startState, solved, stageNames;
+          if (solverMode === 'shortest') {
+            
+            startState = editorState.slice();
+            solved = solveShortestOptimal(startState);
+            stageNames = solved.stageNames || ['Shortest Solution'];
+          } else {
+            startState = orientCubeForTeaching(editorState);
+            solved = solveBeginnerLBL(startState);
+            stageNames = solved.ok ? [
+              `1. ${solved.dName} Cross`, `2. ${solved.dName} Corners`, `3. Middle Layer`,
+              `4. ${solved.uName} Cross`, `5. Align ${solved.uName} Edges`, `6. Position Corners`, `7. Twist Corners`,
+            ] : [];
+          }
 
-        tutorStageNames = [
-          `1. ${solved.dName} Cross`, `2. ${solved.dName} Corners`, `3. Middle Layer`,
-          `4. ${solved.uName} Cross`, `5. Align ${solved.uName} Edges`, `6. Position Corners`, `7. Twist Corners`,
-        ];
+          btnStartTutor.disabled = false;
+          btnStartTutor.textContent = 'Build 3D Cube & Solve Step by Step →';
 
-        const topCol = COLOR_DEFS[oriented[faceIdx('U', 4)]];
-        const frontCol = COLOR_DEFS[oriented[faceIdx('F', 4)]];
-        holdTopRowEl.innerHTML = `<span class="swatch-dot" style="background:${topCol.hex}"></span> Top (U): ${topCol.name}`;
-        holdFrontRowEl.innerHTML = `<span class="swatch-dot" style="background:${frontCol.hex}"></span> Front (F): ${frontCol.name}`;
-        mobileHoldInlineEl.innerHTML = `<span>Hold:</span><span class="hold-chip"><span class="swatch-dot" style="background:${topCol.hex}"></span>${topCol.name} Top</span><span class="hold-chip"><span class="swatch-dot" style="background:${frontCol.hex}"></span>${frontCol.name} Front</span>`;
+          if (!solved.ok) { alert(solved.error); return; }
 
-        tutorStepIdx = 0;
-        tutorBusy = false;
-        applyStateTo3DCube(tutorSnapshots[0]);
-        setAppMode('tutor');
-        syncCameraFrame();
-        camTargetDir = HOME_CAM_DIR.clone();
-        renderTutorUI();
+          tutorStartState = startState;
+          tutorSteps = solved.steps;
+          tutorSnapshots = [startState.slice()];
+          let cur = startState.slice();
+          for (const st of tutorSteps) { cur = applyMove(cur, st.move); tutorSnapshots.push(cur); }
+          tutorStageNames = stageNames;
+
+          const topCol = COLOR_DEFS[startState[faceIdx('U', 4)]];
+          const frontCol = COLOR_DEFS[startState[faceIdx('F', 4)]];
+          holdTopRowEl.innerHTML = `<span class="swatch-dot" style="background:${topCol.hex}"></span> Top (U): ${topCol.name}`;
+          holdFrontRowEl.innerHTML = `<span class="swatch-dot" style="background:${frontCol.hex}"></span> Front (F): ${frontCol.name}`;
+          mobileHoldInlineEl.innerHTML = `<span>Hold:</span><span class="hold-chip"><span class="swatch-dot" style="background:${topCol.hex}"></span>${topCol.name} Top</span><span class="hold-chip"><span class="swatch-dot" style="background:${frontCol.hex}"></span>${frontCol.name} Front</span>`;
+
+          tutorStepIdx = 0;
+          tutorBusy = false;
+          isPeekingBack = false;
+          updatePeekBackUI();
+          applyStateTo3DCube(tutorSnapshots[0]);
+          setAppMode('tutor');
+          syncCameraFrame();
+          camTargetDir = HOME_CAM_DIR.clone();
+          renderTutorUI();
+        }, needsInit ? 16 : 0);
       }
 
       function setAppMode(mode) {
@@ -2269,8 +2734,9 @@ Cam: Fixed</button></div><div class=kbd-hint>Space / → Next move · ← Previo
 
       function renderStageRibbon() {
         stageRibbonEl.innerHTML = '';
-        const activeStage = tutorStepIdx < tutorSteps.length ? tutorSteps[tutorStepIdx].stage : 8;
-        for (let s = 1; s <= 7; s++) {
+        const activeStage = tutorStepIdx < tutorSteps.length ? tutorSteps[tutorStepIdx].stage : tutorStageNames.length + 1;
+        const numStages = tutorStageNames.length;
+        for (let s = 1; s <= numStages; s++) {
           const firstIdx = tutorSteps.findIndex((st) => st.stage === s);
           const btn = document.createElement('button');
           btn.type = 'button';
@@ -2287,6 +2753,21 @@ Cam: Fixed</button></div><div class=kbd-hint>Space / → Next move · ← Previo
           }
           stageRibbonEl.appendChild(btn);
         }
+
+        
+        const switchBtn = document.createElement('button');
+        switchBtn.type = 'button';
+        switchBtn.className = 'stage-chip';
+        switchBtn.style.borderColor = 'rgba(255,255,255,0.16)';
+        switchBtn.style.color = '#bae6fd';
+        switchBtn.textContent = solverMode === 'shortest' ? 'Switch: Beginner Lesson' : 'Switch: Shortest (~20)';
+        switchBtn.title = 'Switch solving method for this cube';
+        switchBtn.addEventListener('click', () => {
+          solverMode = solverMode === 'shortest' ? 'beginner' : 'shortest';
+          updateSolverModeButtons();
+          launchTutorFromEditor();
+        });
+        stageRibbonEl.appendChild(switchBtn);
       }
 
       function renderTutorUI() {
@@ -2306,9 +2787,11 @@ Cam: Fixed</button></div><div class=kbd-hint>Space / → Next move · ← Previo
           moveHeroEl.classList.add('solved-hero');
           moveNotationEl.textContent = '✓';
           moveDescTitleEl.textContent = 'Rubik\'s Cube Solved!';
-          moveDescSubEl.textContent = total === 0 ? 'Your scanned cube is already solved.' : `Finished all ${total} guided beginner moves!`;
+          moveDescSubEl.textContent = total === 0
+            ? 'Your scanned cube is already solved.'
+            : `Solved in ${total} ${total === 1 ? 'move' : 'moves'} (${solverMode === 'shortest' ? 'Shortest mode' : 'Beginner method'})!`;
           algBoxEl.style.display = 'none';
-          lessonTextEl.textContent = 'Great job! Orbit around the 3D cube to admire it, step back to review any stage, or scan another cube.';
+          lessonTextEl.textContent = 'Great job! Orbit around the 3D cube to admire it, step back to review any move, or scan another cube.';
           clearArrow();
           stopAutoPlay();
           return;
@@ -2316,7 +2799,7 @@ Cam: Fixed</button></div><div class=kbd-hint>Space / → Next move · ← Previo
 
         const step = tutorSteps[tutorStepIdx];
         moveHeroEl.classList.remove('solved-hero');
-        tutorStageBadgeEl.textContent = `Stage ${step.stage} · ${step.stageTitle}`;
+        tutorStageBadgeEl.textContent = solverMode === 'shortest' ? step.stageTitle : `Stage ${step.stage} · ${step.stageTitle}`;
         tutorStepCounterEl.textContent = `Step ${tutorStepIdx + 1} / ${total}`;
 
         moveNotationEl.textContent = step.move;
