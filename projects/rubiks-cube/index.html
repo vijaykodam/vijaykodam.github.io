@@ -1,0 +1,934 @@
+<!doctype html><html lang=en class=cc--darkmode><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>3D Rubik's Cube · Vijay Kodam</title><meta name=description content="Interactive 3D 3×3 Rubik's Cube built with Three.js. Orbit freely, click and drag any face with animated 90° snapping, scramble, undo, and reset."><link rel=canonical href=https://vijay.eu/projects/rubiks-cube/><link rel=icon href=/images/favicon-32x32.png><meta property="og:type" content="website"><meta property="og:title" content="3D Rubik's Cube · Vijay Kodam"><meta property="og:description" content="Interactive 3D 3×3 Rubik's Cube built with Three.js. Orbit freely, click and drag any face with animated 90° snapping, scramble, undo, and reset."><meta property="og:url" content="https://vijay.eu/projects/rubiks-cube/"><meta property="og:image" content="https://vijay.eu/images/projects/rubiks-cube.webp"><meta name=twitter:card content="summary_large_image"><style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html,body{width:100%;height:100%;overflow:hidden;background:radial-gradient(circle at 50% 42%,#242936 0%,#141720 58%,#0b0d12 100%);font-family:-apple-system,BlinkMacSystemFont,segoe ui,Roboto,Inter,Helvetica,Arial,sans-serif;color:#eef1f7;user-select:none;-webkit-user-select:none;-webkit-font-smoothing:antialiased}#canvas-container{position:fixed;inset:0;width:100%;height:100%;touch-action:none}#canvas-container canvas{display:block;width:100%;height:100%;outline:none}.hud-top{position:fixed;top:max(16px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none;z-index:10}.back-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;background:rgba(16,19,27,.68);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:13px;font-weight:500;color:rgba(238,241,247,.86);text-decoration:none;pointer-events:auto;white-space:nowrap;transition:background .16s ease,border-color .16s ease,color .16s ease}.back-link:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff}.back-link:focus-visible,.btn:focus-visible{outline:2px solid #93c5fd;outline-offset:2px}.status-group{display:flex;align-items:center;gap:8px;min-width:0}.title-pill{min-height:44px;padding:0 14px;border-radius:999px;background:rgba(16,19,27,.6);border:1px solid rgba(255,255,255,8%);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(238,241,247,.78);display:inline-flex;align-items:center;gap:10px;white-space:nowrap}.move-count{font-variant-numeric:tabular-nums;color:rgba(238,241,247,.52);font-weight:500;letter-spacing:.04em}.solved-badge{min-height:44px;padding:0 12px;border-radius:999px;background:rgba(16,185,129,.18);border:1px solid rgba(52,211,153,.38);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6ee7b7;display:inline-flex;align-items:center;opacity:0;transform:translateY(-4px)scale(.96);transition:opacity .28s ease,transform .28s ease}.solved-badge.visible{opacity:1;transform:translateY(0)scale(1)}.hud-bottom{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:420px;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:10;pointer-events:none}.controls-bar{display:flex;align-items:center;justify-content:center;gap:6px;padding:6px;border-radius:16px;background:rgba(16,19,27,.74);border:1px solid rgba(255,255,255,.1);box-shadow:0 14px 36px rgba(0,0,0,.45),inset 0 1px rgba(255,255,255,6%);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);pointer-events:auto;max-width:100%}.btn{appearance:none;border:1px solid transparent;background:0 0;color:#e6eaf2;font-family:inherit;font-size:13px;font-weight:500;letter-spacing:.01em;min-height:44px;padding:0 16px;border-radius:11px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background .16s ease,border-color .16s ease,color .16s ease,transform .12s ease,opacity .16s ease;white-space:nowrap}.btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.85;flex-shrink:0}.btn:hover:not(:disabled){background:rgba(255,255,255,9%);border-color:rgba(255,255,255,8%);color:#fff}.btn:active:not(:disabled){transform:scale(.96);background:rgba(255,255,255,.13)}.btn:disabled{opacity:.34;cursor:not-allowed}.btn-primary{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.12)}.btn-primary:hover:not(:disabled){background:rgba(255,255,255,.17);border-color:rgba(255,255,255,.2)}.divider{width:1px;height:22px;background:rgba(255,255,255,9%);margin:0 2px;flex-shrink:0}.hint{font-size:11.5px;color:rgba(238,241,247,.42);letter-spacing:.02em;text-align:center;pointer-events:none}.error-banner{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);max-width:min(360px,calc(100vw - 32px));padding:18px 20px;border-radius:14px;background:rgba(20,23,31,.92);border:1px solid rgba(248,113,113,.35);color:#fecaca;font-size:14px;line-height:1.5;text-align:center;z-index:20}.error-banner[hidden]{display:none}@media(max-width:480px){.hud-top{top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}.title-label{display:none}.btn{padding:0 11px;font-size:12.5px;gap:5px}.controls-bar{gap:4px;padding:5px}.hint{font-size:10.5px}}@media(max-height:460px){.hud-top{top:max(10px,env(safe-area-inset-top))}.hud-bottom{bottom:max(10px,env(safe-area-inset-bottom));gap:4px}.hint{display:none}}</style><script type=importmap>
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script></head><body><div id=canvas-container role=application aria-label="Interactive 3D Rubik's Cube"></div><header class=hud-top><a class=back-link href=/projects/>← Projects</a><div class=status-group><div class=solved-badge id=solved-badge aria-live=polite>Solved</div><div class=title-pill><span class=title-label>Rubik's Cube</span>
+<span class=move-count id=move-count aria-live=polite>0 moves</span></div></div></header><div class=hud-bottom><div class=controls-bar role=toolbar aria-label="Cube controls"><button class="btn btn-primary" id=btn-scramble type=button title="Scramble cube (20 moves)">
+<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+Scramble</button><div class=divider aria-hidden=true></div><button class=btn id=btn-undo type=button title="Undo last turn (Ctrl/Cmd+Z)" disabled>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13"/></svg>
+Undo
+</button>
+<button class=btn id=btn-reset type=button title="Reset to solved state">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 103-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+Reset</button></div><div class=hint>Drag a face to turn · Drag background (or right-drag) to orbit</div></div><div class=error-banner id=error-banner role=alert hidden>Unable to load the 3D Rubik's Cube. Please check that WebGL is enabled and you have an internet connection, then reload.</div><script type=module>
+    const errorBanner = document.getElementById('error-banner');
+    function showError(err) {
+      console.error(err);
+      if (errorBanner) errorBanner.hidden = false;
+    }
+
+    try {
+      const [THREE, { OrbitControls }, { RoundedBoxGeometry }, { RoomEnvironment }] = await Promise.all([
+        import('three'),
+        import('three/addons/controls/OrbitControls.js'),
+        import('three/addons/geometries/RoundedBoxGeometry.js'),
+        import('three/addons/environments/RoomEnvironment.js'),
+      ]);
+
+      
+      
+      
+      const COLORS = {
+        U: 0xf4f5f7, 
+        D: 0xffd500, 
+        F: 0x009b48, 
+        B: 0x0046ad, 
+        R: 0xc41e3a, 
+        L: 0xff5800, 
+      };
+
+      const BODY_COLOR = 0x13151a;
+      const CORE_COLOR = 0x0b0c10;
+
+      const CUBIE_SIZE = 0.945;     
+      const CUBIE_RADIUS = 0.085;
+      const HALF_CUBIE = CUBIE_SIZE / 2;
+
+      const STATE = {
+        IDLE: 'IDLE',
+        DRAGGING: 'DRAGGING',
+        ANIMATING: 'ANIMATING',
+      };
+
+      const DRAG_THRESHOLD_PX = 6;
+      const SNAP_ANGLE_THRESHOLD = 0.22;       
+      const FLICK_ANGLE_THRESHOLD = 0.11;      
+      const FLICK_VELOCITY_THRESHOLD = 0.0022; 
+      const MAX_LIVE_DRAG_ANGLE = Math.PI * 0.56;
+      const TURN_DURATION_MS = 190;
+      const SCRAMBLE_STEP_MS = 88;
+      const SCRAMBLE_MOVES = 20;
+
+      
+      
+      
+      const container = document.getElementById('canvas-container');
+      if (!container) throw new Error('Missing #canvas-container');
+
+      const scene = new THREE.Scene();
+
+      const camera = new THREE.PerspectiveCamera(
+        38,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        100
+      );
+
+      function getTargetCameraDistance() {
+        const aspect = window.innerWidth / Math.max(window.innerHeight, 1);
+        const baseDist = 10.6;
+        if (aspect < 0.85) {
+          return baseDist * Math.min(1.65, 0.92 / Math.max(aspect, 0.48));
+        }
+        if (window.innerHeight < 460) {
+          return baseDist * 1.12;
+        }
+        return baseDist;
+      }
+
+      const initialDir = new THREE.Vector3(5.4, 4.3, 6.2).normalize();
+      camera.position.copy(initialDir.clone().multiplyScalar(getTargetCameraDistance()));
+
+      const renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance',
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.toneMapping = THREE.NeutralToneMapping;
+      renderer.toneMappingExposure = 1.08;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      container.appendChild(renderer.domElement);
+
+      
+      const pmremGenerator = new THREE.PMREMGenerator(renderer);
+      const envRT = pmremGenerator.fromScene(new RoomEnvironment(), 0.04);
+      scene.environment = envRT.texture;
+      scene.environmentIntensity = 0.55;
+      pmremGenerator.dispose();
+
+      
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.35);
+      scene.add(ambientLight);
+
+      const keyLight = new THREE.DirectionalLight(0xfffcf5, 1.35);
+      keyLight.position.set(6, 9, 7);
+      scene.add(keyLight);
+
+      const fillLight = new THREE.DirectionalLight(0xdbe8ff, 0.65);
+      fillLight.position.set(-7, -4, -6);
+      scene.add(fillLight);
+
+      const rimLight = new THREE.DirectionalLight(0xffffff, 0.45);
+      rimLight.position.set(-4, 6, -7);
+      scene.add(rimLight);
+
+      
+      
+      
+      const cubeGroup = new THREE.Group();
+      scene.add(cubeGroup);
+
+      const pivot = new THREE.Group();
+      cubeGroup.add(pivot);
+
+      
+      const coreMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(1.36, 24, 24),
+        new THREE.MeshStandardMaterial({
+          color: CORE_COLOR,
+          roughness: 0.85,
+          metalness: 0.05,
+        })
+      );
+      cubeGroup.add(coreMesh);
+
+      const cubieBodyGeo = new RoundedBoxGeometry(
+        CUBIE_SIZE,
+        CUBIE_SIZE,
+        CUBIE_SIZE,
+        4,
+        CUBIE_RADIUS
+      );
+
+      const cubieBodyMat = new THREE.MeshStandardMaterial({
+        color: BODY_COLOR,
+        roughness: 0.38,
+        metalness: 0.08,
+      });
+
+      function createStickerGeometry() {
+        const size = 0.76;
+        const r = 0.095;
+        const half = size / 2;
+        const shape = new THREE.Shape();
+        shape.moveTo(-half + r, -half);
+        shape.lineTo(half - r, -half);
+        shape.quadraticCurveTo(half, -half, half, -half + r);
+        shape.lineTo(half, half - r);
+        shape.quadraticCurveTo(half, half, half - r, half);
+        shape.lineTo(-half + r, half);
+        shape.quadraticCurveTo(-half, half, -half, half - r);
+        shape.lineTo(-half, -half + r);
+        shape.quadraticCurveTo(-half, -half, -half + r, -half);
+
+        const geo = new THREE.ExtrudeGeometry(shape, {
+          depth: 0.010,
+          bevelEnabled: true,
+          bevelThickness: 0.008,
+          bevelSize: 0.008,
+          bevelSegments: 2,
+        });
+        geo.computeVertexNormals();
+        return geo;
+      }
+
+      const stickerGeo = createStickerGeometry();
+
+      const stickerMaterials = {};
+      for (const [key, hex] of Object.entries(COLORS)) {
+        stickerMaterials[key] = new THREE.MeshPhysicalMaterial({
+          color: hex,
+          roughness: 0.24,
+          metalness: 0.02,
+          clearcoat: 0.45,
+          clearcoatRoughness: 0.18,
+        });
+      }
+
+      const FACE_CONFIGS = [
+        { key: 'R', axis: 'x', val:  1, pos: [ HALF_CUBIE, 0, 0], rot: [0,  Math.PI / 2, 0] },
+        { key: 'L', axis: 'x', val: -1, pos: [-HALF_CUBIE, 0, 0], rot: [0, -Math.PI / 2, 0] },
+        { key: 'U', axis: 'y', val:  1, pos: [0,  HALF_CUBIE, 0], rot: [-Math.PI / 2, 0, 0] },
+        { key: 'D', axis: 'y', val: -1, pos: [0, -HALF_CUBIE, 0], rot: [ Math.PI / 2, 0, 0] },
+        { key: 'F', axis: 'z', val:  1, pos: [0, 0,  HALF_CUBIE], rot: [0, 0, 0] },
+        { key: 'B', axis: 'z', val: -1, pos: [0, 0, -HALF_CUBIE], rot: [0, Math.PI, 0] },
+      ];
+
+      const cubies = [];
+      const pickables = [];
+      const stickers = [];
+
+      for (let x = -1; x <= 1; x++) {
+        for (let y = -1; y <= 1; y++) {
+          for (let z = -1; z <= 1; z++) {
+            if (x === 0 && y === 0 && z === 0) continue;
+
+            const cubie = new THREE.Group();
+            cubie.position.set(x, y, z);
+            cubie.userData = {
+              initialPos: { x, y, z },
+              pos: { x, y, z },
+            };
+
+            const bodyMesh = new THREE.Mesh(cubieBodyGeo, cubieBodyMat);
+            bodyMesh.userData = { cubie, isSticker: false };
+            cubie.add(bodyMesh);
+            pickables.push(bodyMesh);
+
+            const coords = { x, y, z };
+            for (const fc of FACE_CONFIGS) {
+              if (coords[fc.axis] === fc.val) {
+                const sticker = new THREE.Mesh(stickerGeo, stickerMaterials[fc.key]);
+                sticker.position.set(fc.pos[0], fc.pos[1], fc.pos[2]);
+                sticker.rotation.set(fc.rot[0], fc.rot[1], fc.rot[2]);
+                sticker.userData = {
+                  cubie,
+                  isSticker: true,
+                  colorKey: fc.key,
+                };
+                cubie.add(sticker);
+                pickables.push(sticker);
+                stickers.push(sticker);
+              }
+            }
+
+            cubeGroup.add(cubie);
+            cubies.push(cubie);
+          }
+        }
+      }
+
+      
+      
+      
+      let state = STATE.IDLE;
+      let moveHistory = [];
+      let hasBeenScrambledOrMoved = false;
+      let resetPulse = 0;
+
+      const btnScramble = document.getElementById('btn-scramble');
+      const btnUndo = document.getElementById('btn-undo');
+      const btnReset = document.getElementById('btn-reset');
+      const moveCountEl = document.getElementById('move-count');
+      const solvedBadgeEl = document.getElementById('solved-badge');
+
+      function updateUI() {
+        const locked = state !== STATE.IDLE;
+        if (btnScramble) btnScramble.disabled = locked;
+        if (btnReset) btnReset.disabled = locked;
+        if (btnUndo) btnUndo.disabled = locked || moveHistory.length === 0;
+
+        if (moveCountEl) {
+          const count = moveHistory.length;
+          moveCountEl.textContent = count === 1 ? '1 move' : `${count} moves`;
+        }
+
+        if (solvedBadgeEl) {
+          const solved = !locked && hasBeenScrambledOrMoved && isCubeSolved();
+          solvedBadgeEl.classList.toggle('visible', solved);
+        }
+      }
+
+      const _stickerNormal = new THREE.Vector3();
+      const _normalMat = new THREE.Matrix3();
+
+      function isCubeSolved() {
+        const faceColors = {
+          '+x': null, '-x': null,
+          '+y': null, '-y': null,
+          '+z': null, '-z': null,
+        };
+        cubeGroup.updateMatrixWorld(true);
+
+        for (const sticker of stickers) {
+          _normalMat.getNormalMatrix(sticker.matrixWorld);
+          _stickerNormal.set(0, 0, 1).applyMatrix3(_normalMat).normalize();
+
+          const ax = Math.abs(_stickerNormal.x);
+          const ay = Math.abs(_stickerNormal.y);
+          const az = Math.abs(_stickerNormal.z);
+
+          let faceKey;
+          if (ax >= ay && ax >= az) {
+            faceKey = _stickerNormal.x > 0 ? '+x' : '-x';
+          } else if (ay >= ax && ay >= az) {
+            faceKey = _stickerNormal.y > 0 ? '+y' : '-y';
+          } else {
+            faceKey = _stickerNormal.z > 0 ? '+z' : '-z';
+          }
+
+          const expected = faceColors[faceKey];
+          if (expected === null) {
+            faceColors[faceKey] = sticker.userData.colorKey;
+          } else if (expected !== sticker.userData.colorKey) {
+            return false;
+          }
+        }
+        return true;
+      }
+
+      
+      
+      
+      let activeSliceCubies = [];
+      const _snapMatrix = new THREE.Matrix4();
+
+      function attachSliceToPivot(axis, layer) {
+        pivot.position.set(0, 0, 0);
+        pivot.rotation.set(0, 0, 0);
+        pivot.scale.set(1, 1, 1);
+        pivot.updateMatrixWorld(true);
+
+        activeSliceCubies = cubies.filter((c) => c.userData.pos[axis] === layer);
+        for (const cubie of activeSliceCubies) {
+          pivot.attach(cubie);
+        }
+      }
+
+      function detachAndSnapSlice(axis, targetQuarterTurns) {
+        pivot.rotation[axis] = targetQuarterTurns * (Math.PI / 2);
+        pivot.updateMatrixWorld(true);
+
+        for (const cubie of activeSliceCubies) {
+          cubeGroup.attach(cubie);
+
+          cubie.position.x = Math.round(cubie.position.x);
+          cubie.position.y = Math.round(cubie.position.y);
+          cubie.position.z = Math.round(cubie.position.z);
+          cubie.userData.pos.x = cubie.position.x;
+          cubie.userData.pos.y = cubie.position.y;
+          cubie.userData.pos.z = cubie.position.z;
+
+          cubie.updateMatrix();
+          const e = cubie.matrix.elements;
+          _snapMatrix.set(
+            Math.round(e[0]), Math.round(e[4]), Math.round(e[8]),  0,
+            Math.round(e[1]), Math.round(e[5]), Math.round(e[9]),  0,
+            Math.round(e[2]), Math.round(e[6]), Math.round(e[10]), 0,
+            0, 0, 0, 1
+          );
+          cubie.quaternion.setFromRotationMatrix(_snapMatrix);
+          cubie.rotation.setFromQuaternion(cubie.quaternion);
+          cubie.scale.set(1, 1, 1);
+        }
+
+        activeSliceCubies = [];
+        pivot.rotation.set(0, 0, 0);
+        pivot.updateMatrixWorld(true);
+      }
+
+      
+      
+      
+      let activeAnim = null;
+      let queuedMoves = [];
+
+      function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+      }
+
+      function easeInOutQuad(t) {
+        return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      }
+
+      function startAnimation({
+        axis,
+        layer,
+        startAngle,
+        targetQuarterTurns,
+        duration,
+        recordMove,
+        alreadyAttached = false,
+        easing = easeOutCubic,
+      }) {
+        resetPulse = 0;
+        cubeGroup.scale.setScalar(1);
+        state = STATE.ANIMATING;
+
+        if (!alreadyAttached) {
+          attachSliceToPivot(axis, layer);
+          pivot.rotation[axis] = startAngle;
+        }
+
+        activeAnim = {
+          axis,
+          layer,
+          startAngle,
+          targetAngle: targetQuarterTurns * (Math.PI / 2),
+          targetQuarterTurns,
+          duration: Math.max(duration, 40),
+          startTime: performance.now(),
+          recordMove,
+          easing,
+        };
+        updateUI();
+      }
+
+      function pumpMoveQueue() {
+        if (queuedMoves.length === 0) {
+          state = STATE.IDLE;
+          updateUI();
+          return;
+        }
+
+        const next = queuedMoves.shift();
+        startAnimation({
+          axis: next.axis,
+          layer: next.layer,
+          startAngle: 0,
+          targetQuarterTurns: next.dir,
+          duration: next.duration,
+          recordMove: next.recordMove,
+          alreadyAttached: false,
+          easing: next.easing || easeInOutQuad,
+        });
+      }
+
+      function stepAnimation(now) {
+        if (!activeAnim) return;
+
+        const elapsed = now - activeAnim.startTime;
+        const t = Math.min(1, elapsed / activeAnim.duration);
+        const eased = activeAnim.easing(t);
+
+        pivot.rotation[activeAnim.axis] =
+          activeAnim.startAngle + (activeAnim.targetAngle - activeAnim.startAngle) * eased;
+
+        if (t >= 1) {
+          const finished = activeAnim;
+          activeAnim = null;
+
+          detachAndSnapSlice(finished.axis, finished.targetQuarterTurns);
+
+          if (finished.recordMove && finished.targetQuarterTurns !== 0) {
+            moveHistory.push({
+              axis: finished.axis,
+              layer: finished.layer,
+              dir: finished.targetQuarterTurns,
+            });
+            hasBeenScrambledOrMoved = true;
+          }
+
+          pumpMoveQueue();
+        }
+      }
+
+      
+      
+      
+      const raycaster = new THREE.Raycaster();
+      const pointerNDC = new THREE.Vector2();
+
+      const drag = {
+        pointerId: null,
+        cubie: null,
+        hitPoint: new THREE.Vector3(),
+        faceNormal: new THREE.Vector3(),
+        startX: 0,
+        startY: 0,
+        locked: false,
+        axis: null,
+        layer: 0,
+        axisSign: 1,
+        screenDir: new THREE.Vector2(),
+        pixelsPerUnit: 100,
+        currentAngle: 0,
+        lastAngle: 0,
+        lastTime: 0,
+        velocity: 0,
+      };
+
+      function getCanvasPoint(clientX, clientY) {
+        const rect = renderer.domElement.getBoundingClientRect();
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top,
+          width: rect.width,
+          height: rect.height,
+        };
+      }
+
+      function projectWorldToScreen(worldVec, width, height) {
+        const v = worldVec.clone().project(camera);
+        return new THREE.Vector2(
+          (v.x * 0.5 + 0.5) * width,
+          (-v.y * 0.5 + 0.5) * height
+        );
+      }
+
+      function raycastCube(clientX, clientY) {
+        const pt = getCanvasPoint(clientX, clientY);
+        pointerNDC.x = (pt.x / pt.width) * 2 - 1;
+        pointerNDC.y = -(pt.y / pt.height) * 2 + 1;
+        raycaster.setFromCamera(pointerNDC, camera);
+        const hits = raycaster.intersectObjects(pickables, false);
+        return hits.length > 0 ? hits[0] : null;
+      }
+
+      function snapVectorToCardinal(v) {
+        const ax = Math.abs(v.x);
+        const ay = Math.abs(v.y);
+        const az = Math.abs(v.z);
+        if (ax >= ay && ax >= az) return new THREE.Vector3(Math.sign(v.x), 0, 0);
+        if (ay >= ax && ay >= az) return new THREE.Vector3(0, Math.sign(v.y), 0);
+        return new THREE.Vector3(0, 0, Math.sign(v.z));
+      }
+
+      function getCardinalFaceNormal(hit) {
+        const normalMat = new THREE.Matrix3().getNormalMatrix(hit.object.matrixWorld);
+
+        if (hit.object.userData.isSticker) {
+          const n = new THREE.Vector3(0, 0, 1).applyMatrix3(normalMat).normalize();
+          return snapVectorToCardinal(n);
+        }
+
+        const rawNormal = hit.face.normal.clone().applyMatrix3(normalMat).normalize();
+        const p = hit.point;
+        const outerThreshold = 1.32;
+        const candidates = [];
+
+        if (Math.abs(p.x) > outerThreshold) candidates.push({ axis: 'x', sign: Math.sign(p.x), score: Math.abs(rawNormal.x) });
+        if (Math.abs(p.y) > outerThreshold) candidates.push({ axis: 'y', sign: Math.sign(p.y), score: Math.abs(rawNormal.y) });
+        if (Math.abs(p.z) > outerThreshold) candidates.push({ axis: 'z', sign: Math.sign(p.z), score: Math.abs(rawNormal.z) });
+
+        if (candidates.length > 0) {
+          candidates.sort((a, b) => b.score - a.score);
+          const best = candidates[0];
+          const v = new THREE.Vector3();
+          v[best.axis] = best.sign;
+          return v;
+        }
+
+        return snapVectorToCardinal(rawNormal);
+      }
+
+      function getFaceTangents(normal) {
+        if (Math.abs(normal.x) > 0.5) {
+          return [new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)];
+        }
+        if (Math.abs(normal.y) > 0.5) {
+          return [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 1)];
+        }
+        return [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0)];
+      }
+
+      let isOrbiting = false;
+
+      function resetDragState() {
+        drag.pointerId = null;
+        drag.cubie = null;
+        drag.locked = false;
+        drag.axis = null;
+        drag.layer = 0;
+        drag.currentAngle = 0;
+        drag.velocity = 0;
+      }
+
+      function onPointerDown(e) {
+        if (state === STATE.DRAGGING && drag.pointerId !== e.pointerId) {
+          if (!drag.locked) {
+            resetDragState();
+            controls.enabled = true;
+          }
+          return;
+        }
+
+        const isPrimaryNoShift = e.button === 0 && !e.shiftKey;
+        if (!isPrimaryNoShift) {
+          isOrbiting = true;
+          return;
+        }
+
+        
+        if (state !== STATE.IDLE) {
+          return;
+        }
+
+        const hit = raycastCube(e.clientX, e.clientY);
+        if (!hit) {
+          isOrbiting = true;
+          renderer.domElement.style.cursor = 'grabbing';
+          return;
+        }
+
+        resetPulse = 0;
+        cubeGroup.scale.setScalar(1);
+        controls.enabled = false;
+        state = STATE.DRAGGING;
+
+        drag.pointerId = e.pointerId;
+        drag.cubie = hit.object.userData.cubie;
+        drag.hitPoint.copy(hit.point);
+        drag.faceNormal.copy(getCardinalFaceNormal(hit));
+        drag.startX = e.clientX;
+        drag.startY = e.clientY;
+        drag.locked = false;
+        drag.currentAngle = 0;
+        drag.lastAngle = 0;
+        drag.lastTime = performance.now();
+        drag.velocity = 0;
+
+        renderer.domElement.setPointerCapture(e.pointerId);
+        renderer.domElement.style.cursor = 'grabbing';
+        updateUI();
+      }
+
+      function onPointerMove(e) {
+        if (state === STATE.DRAGGING) {
+          if (e.pointerId !== drag.pointerId) return;
+
+          const dx = e.clientX - drag.startX;
+          const dy = e.clientY - drag.startY;
+          const dist = Math.hypot(dx, dy);
+
+          if (!drag.locked) {
+            if (dist < DRAG_THRESHOLD_PX) return;
+
+            const rect = renderer.domElement.getBoundingClientRect();
+            const [t1, t2] = getFaceTangents(drag.faceNormal);
+
+            const p0 = projectWorldToScreen(drag.hitPoint, rect.width, rect.height);
+            const v1 = projectWorldToScreen(drag.hitPoint.clone().add(t1), rect.width, rect.height).sub(p0);
+            const v2 = projectWorldToScreen(drag.hitPoint.clone().add(t2), rect.width, rect.height).sub(p0);
+
+            const len1 = v1.length();
+            const len2 = v2.length();
+            if (len1 < 1e-3 && len2 < 1e-3) return;
+
+            const u1 = len1 > 1e-3 ? v1.clone().divideScalar(len1) : new THREE.Vector2(0, 0);
+            const u2 = len2 > 1e-3 ? v2.clone().divideScalar(len2) : new THREE.Vector2(0, 0);
+
+            const deltaVec = new THREE.Vector2(dx, dy);
+            const dot1 = Math.abs(deltaVec.dot(u1));
+            const dot2 = Math.abs(deltaVec.dot(u2));
+
+            const chosenTangent = dot1 >= dot2 ? t1 : t2;
+            const chosenUnit = dot1 >= dot2 ? u1 : u2;
+            const chosenPixels = dot1 >= dot2 ? len1 : len2;
+
+            const rotVec = drag.faceNormal.clone().cross(chosenTangent);
+            let axisName = 'x';
+            let axisSign = 1;
+            if (Math.abs(rotVec.x) > 0.5) {
+              axisName = 'x';
+              axisSign = Math.sign(rotVec.x);
+            } else if (Math.abs(rotVec.y) > 0.5) {
+              axisName = 'y';
+              axisSign = Math.sign(rotVec.y);
+            } else {
+              axisName = 'z';
+              axisSign = Math.sign(rotVec.z);
+            }
+
+            drag.locked = true;
+            drag.axis = axisName;
+            drag.axisSign = axisSign;
+            drag.layer = drag.cubie.userData.pos[axisName];
+            drag.screenDir.copy(chosenUnit);
+            drag.pixelsPerUnit = Math.max(chosenPixels, 45);
+            drag.lastTime = performance.now();
+            drag.lastAngle = 0;
+            drag.velocity = 0;
+
+            attachSliceToPivot(drag.axis, drag.layer);
+          }
+
+          const projPx = dx * drag.screenDir.x + dy * drag.screenDir.y;
+          const rawAngle = drag.axisSign * (projPx / drag.pixelsPerUnit) * 1.15;
+          const clampedAngle = Math.max(
+            -MAX_LIVE_DRAG_ANGLE,
+            Math.min(MAX_LIVE_DRAG_ANGLE, rawAngle)
+          );
+
+          const now = performance.now();
+          const dt = Math.max(now - drag.lastTime, 1);
+          const instantVel = (clampedAngle - drag.lastAngle) / dt;
+          drag.velocity = drag.velocity * 0.55 + instantVel * 0.45;
+          drag.lastAngle = clampedAngle;
+          drag.lastTime = now;
+          drag.currentAngle = clampedAngle;
+
+          pivot.rotation[drag.axis] = clampedAngle;
+          return;
+        }
+
+        if (state === STATE.IDLE && !isOrbiting) {
+          const hit = raycastCube(e.clientX, e.clientY);
+          renderer.domElement.style.cursor = hit ? 'grab' : 'default';
+        }
+      }
+
+      function finishDragGesture() {
+        if (state !== STATE.DRAGGING) return;
+
+        const wasLocked = drag.locked;
+        const axis = drag.axis;
+        const layer = drag.layer;
+        const currentAngle = drag.currentAngle;
+        const velocity = drag.velocity;
+        const pointerId = drag.pointerId;
+
+        if (pointerId !== null && renderer.domElement.hasPointerCapture(pointerId)) {
+          renderer.domElement.releasePointerCapture(pointerId);
+        }
+
+        resetDragState();
+        controls.enabled = true;
+        renderer.domElement.style.cursor = 'default';
+
+        if (!wasLocked) {
+          state = STATE.IDLE;
+          updateUI();
+          return;
+        }
+
+        let targetQuarterTurns = 0;
+        const absAngle = Math.abs(currentAngle);
+        const flickAligned =
+          Math.sign(velocity) === Math.sign(currentAngle) &&
+          Math.abs(velocity) >= FLICK_VELOCITY_THRESHOLD;
+
+        if (absAngle >= SNAP_ANGLE_THRESHOLD || (absAngle >= FLICK_ANGLE_THRESHOLD && flickAligned)) {
+          targetQuarterTurns = Math.sign(currentAngle);
+        }
+
+        const targetAngle = targetQuarterTurns * (Math.PI / 2);
+        const remaining = Math.abs(targetAngle - currentAngle);
+        const duration = Math.max(85, Math.min(TURN_DURATION_MS, (remaining / (Math.PI / 2)) * TURN_DURATION_MS));
+
+        startAnimation({
+          axis,
+          layer,
+          startAngle: currentAngle,
+          targetQuarterTurns,
+          duration,
+          recordMove: targetQuarterTurns !== 0,
+          alreadyAttached: true,
+          easing: easeOutCubic,
+        });
+      }
+
+      function onPointerUp(e) {
+        isOrbiting = false;
+        if (state === STATE.DRAGGING) {
+          if (e.pointerId !== drag.pointerId) return;
+          finishDragGesture();
+        } else {
+          renderer.domElement.style.cursor = 'default';
+        }
+      }
+
+      
+      renderer.domElement.addEventListener('pointerdown', onPointerDown, { capture: true });
+      window.addEventListener('pointermove', onPointerMove);
+      window.addEventListener('pointerup', onPointerUp);
+      window.addEventListener('pointercancel', onPointerUp);
+      window.addEventListener('blur', () => {
+        isOrbiting = false;
+        if (state === STATE.DRAGGING) finishDragGesture();
+      });
+      renderer.domElement.addEventListener('contextmenu', (e) => e.preventDefault());
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.target.set(0, -0.15, 0);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.08;
+      controls.enablePan = false;
+      controls.rotateSpeed = 0.78;
+      controls.zoomSpeed = 0.85;
+      controls.minDistance = 4.6;
+      controls.maxDistance = 20.0;
+      controls.mouseButtons = {
+        LEFT: THREE.MOUSE.ROTATE,
+        MIDDLE: THREE.MOUSE.DOLLY,
+        RIGHT: THREE.MOUSE.ROTATE,
+      };
+
+      
+      
+      
+      function scrambleCube() {
+        if (state !== STATE.IDLE) return;
+
+        const axes = ['x', 'y', 'z'];
+        const layers = [-1, 1];
+        const dirs = [-1, 1];
+
+        let prevAxis = null;
+        let prevLayer = null;
+        let prevPrevAxis = null;
+
+        queuedMoves = [];
+        for (let i = 0; i < SCRAMBLE_MOVES; i++) {
+          let axis, layer, dir;
+          for (let attempt = 0; attempt < 20; attempt++) {
+            axis = axes[Math.floor(Math.random() * axes.length)];
+            layer = layers[Math.floor(Math.random() * layers.length)];
+            dir = dirs[Math.floor(Math.random() * dirs.length)];
+
+            if (axis === prevAxis && layer === prevLayer) continue;
+            if (axis === prevAxis && axis === prevPrevAxis) continue;
+            break;
+          }
+
+          prevPrevAxis = prevAxis;
+          prevAxis = axis;
+          prevLayer = layer;
+
+          queuedMoves.push({
+            axis,
+            layer,
+            dir,
+            duration: SCRAMBLE_STEP_MS,
+            recordMove: true,
+            easing: easeInOutQuad,
+          });
+        }
+
+        hasBeenScrambledOrMoved = true;
+        pumpMoveQueue();
+      }
+
+      function undoLastMove() {
+        if (state !== STATE.IDLE || moveHistory.length === 0) return;
+
+        const last = moveHistory.pop();
+        startAnimation({
+          axis: last.axis,
+          layer: last.layer,
+          startAngle: 0,
+          targetQuarterTurns: -last.dir,
+          duration: TURN_DURATION_MS,
+          recordMove: false,
+          alreadyAttached: false,
+          easing: easeOutCubic,
+        });
+      }
+
+      function resetCube() {
+        if (state !== STATE.IDLE) return;
+
+        queuedMoves = [];
+        moveHistory = [];
+        hasBeenScrambledOrMoved = false;
+
+        pivot.rotation.set(0, 0, 0);
+        pivot.updateMatrixWorld(true);
+
+        for (const cubie of cubies) {
+          const { x, y, z } = cubie.userData.initialPos;
+          cubeGroup.add(cubie);
+          cubie.position.set(x, y, z);
+          cubie.quaternion.identity();
+          cubie.rotation.set(0, 0, 0);
+          cubie.scale.set(1, 1, 1);
+          cubie.userData.pos.x = x;
+          cubie.userData.pos.y = y;
+          cubie.userData.pos.z = z;
+        }
+
+        resetPulse = 1.0;
+        updateUI();
+      }
+
+      if (btnScramble) btnScramble.addEventListener('click', scrambleCube);
+      if (btnUndo) btnUndo.addEventListener('click', undoLastMove);
+      if (btnReset) btnReset.addEventListener('click', resetCube);
+
+      window.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
+          e.preventDefault();
+          undoLastMove();
+        }
+      });
+
+      
+      
+      
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        const dir = camera.position.clone().sub(controls.target).normalize();
+        camera.position.copy(controls.target).addScaledVector(dir, getTargetCameraDistance());
+      });
+
+      function animate(now) {
+        requestAnimationFrame(animate);
+
+        stepAnimation(now);
+
+        if (resetPulse > 0) {
+          resetPulse = Math.max(0, resetPulse - 0.08);
+          const s = 1 - Math.sin(resetPulse * Math.PI) * 0.045;
+          cubeGroup.scale.setScalar(s);
+        } else if (cubeGroup.scale.x !== 1) {
+          cubeGroup.scale.setScalar(1);
+        }
+
+        controls.update();
+        renderer.render(scene, camera);
+      }
+
+      updateUI();
+      requestAnimationFrame(animate);
+    } catch (err) {
+      showError(err);
+    }
+  </script><link rel=stylesheet href=/css/cookieconsent.css><script src=/js/cookieconsent.umd.js></script><script>(function(){var t,n="G-9L86XBXWE8";window.dataLayer=window.dataLayer||[];function e(){dataLayer.push(arguments)}window.gtag=e,e("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",wait_for_update:500}),e("js",new Date),t=document.createElement("script"),t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id="+n,document.head.appendChild(t),e("config",n)})()</script><script>document.addEventListener("DOMContentLoaded",function(){console.log("Cookie consent script loaded"),setTimeout(function(){if(typeof CookieConsent!="undefined"){console.log("CookieConsent available");try{function e(){var e=CookieConsent.acceptedCategory("analytics");typeof window.gtag=="function"&&window.gtag("consent","update",{analytics_storage:e?"granted":"denied"}),console.log("Analytics consent updated to:",e?"granted":"denied")}CookieConsent.run({categories:{necessary:{name:"Necessary cookies",description:"These cookies are essential for the proper functioning of the website.",enabled:!0,readOnly:!0},analytics:{name:"Analytics cookies",description:"These cookies collect information about how you use our website.",enabled:!1,readOnly:!1}},cookie:{name:"cc_cookie",expiresAfterDays:182,domain:window.location.hostname==="localhost"||window.location.hostname==="127.0.0.1"?"":"vijay.eu",path:"/",secure:window.location.protocol==="https:"},language:{default:"en",translations:{en:{consentModal:{title:"We use cookies",description:"This website uses cookies to enhance your browsing experience and analyze our traffic.",acceptAllBtn:"Accept all",acceptNecessaryBtn:"Reject all",showPreferencesBtn:"Customize"},preferencesModal:{title:"Cookie Settings",acceptAllBtn:"Accept all",acceptNecessaryBtn:"Reject all",savePreferencesBtn:"Save preferences",sections:[{title:"Your Privacy Choices",description:"When you visit our website, we store cookies on your browser to collect information."},{title:"Strictly Necessary cookies",description:"These cookies are essential for the proper functioning of the website.",linkedCategory:"necessary"},{title:"Analytics cookies",description:"We use Google Analytics to understand how visitors interact with our website. All data is anonymized.",linkedCategory:"analytics",cookieTable:{headers:{name:"Cookie",domain:"Domain",desc:"Description",exp:"Expiration"},body:[{name:"_ga",domain:window.location.hostname==="localhost"||window.location.hostname==="127.0.0.1"?"localhost":"vijay.eu",desc:"Used to distinguish users",exp:"2 years"},{name:"_ga_*",domain:window.location.hostname==="localhost"||window.location.hostname==="127.0.0.1"?"localhost":"vijay.eu",desc:"Used to maintain session status",exp:"2 years"}]}}]}}}},guiOptions:{consentModal:{layout:"cloud",position:"bottom center",equalWeightButtons:!0},preferencesModal:{layout:"box",position:"right",equalWeightButtons:!0}},onFirstConsent:({cookie:e})=>{console.log("First consent given:",e)},onConsent:({cookie:t})=>{console.log("Consent updated:",t),e()},onChange:({changedCategories:t,cookie:n})=>{console.log("Consent preferences changed:",t),e()}}),console.log("CookieConsent initialized")}catch(e){console.error("Error initializing cookie consent:",e)}}else console.error("CookieConsent not available - script not loaded correctly")},500)})</script></body></html>
